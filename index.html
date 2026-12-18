@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poker math lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="A loud, sticker-style poker math app: a fifteen-lesson tutorial on outs, pot odds, implied odds, expected value, minimum defense frequency and bluff ratios, an endless multiple-choice trainer, and a Call or Fold game that deals real hands to decide on. Neo-brutalist look with thick black outlines, hard shadows and bright flat colors. Like poker math flashcards or a pot odds quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf3e1,#1c1c1f);--card:light-dark(#ffffff,#2a2a30);--ink:light-dark(#151515,#f6eedf);--mut:light-dark(#4d4a44,#c4bcae);--y:#ffd23f;--p:#ff4f9a;--b:#3b6cff;--m:#3ddc97;--o:#ff8a2b;--dk:#151515}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px dashed var(--p);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.mono{font-family:'Space Mono',monospace;font-weight:700;font-size:13px}
+.hl{background:var(--y);color:var(--dk);padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--y);color:var(--dk);border-radius:6px;min-height:48px;padding:0 18px;font-weight:700;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px 5px;line-height:1.25;font-weight:600}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+.pc{display:inline-flex;align-items:center;gap:1px;background:#fff;color:#151515;border:2px solid var(--dk);border-radius:4px;padding:0 5px;font:700 15px/1.5 'Space Mono',monospace;box-shadow:2px 2px 0 var(--dk);margin:0 2px;vertical-align:1px}
+.pc.r{color:#d3142d}
+[hidden]{display:none!important}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-1deg)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;background:var(--y);color:var(--dk);border-bottom:4px solid var(--ink);overflow:hidden}
+header .wrap{position:relative;padding-top:26px;padding-bottom:22px}
+header h1{font-size:clamp(40px,9vw,76px);text-transform:uppercase}
+header h1 span{background:var(--p);border:3px solid var(--dk);padding:0 .15em;display:inline-block;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--dk)}
+header p{margin:14px 0 0;font-size:18px;max-width:34em;font-weight:500}
+.badge{display:inline-block;background:#fff;border:3px solid var(--dk);border-radius:999px;padding:3px 14px;box-shadow:3px 3px 0 var(--dk);transform:rotate(-2deg);margin-bottom:14px}
+.deco{position:absolute;pointer-events:none}
+nav.tabs{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+nav.tabs a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:3px solid var(--dk);background:#fff;color:var(--dk);text-decoration:none;font:400 19px 'Archivo Black',sans-serif;text-transform:uppercase;border-radius:6px;box-shadow:4px 4px 0 var(--dk);transition:transform .08s,box-shadow .08s}
+nav.tabs a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--dk)}
+nav.tabs a[aria-current]{background:var(--dk);color:var(--y)}
+.termsbtn{min-height:50px;padding:0 18px;border:3px solid var(--dk);background:var(--m);color:var(--dk);font:400 17px 'Archivo Black',sans-serif;text-transform:uppercase;border-radius:999px;box-shadow:4px 4px 0 var(--dk);transform:rotate(2deg);transition:transform .08s,box-shadow .08s}
+.termsbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--dk)}
+.term{background:none;border:0;padding:0;font:inherit;color:inherit;font-weight:inherit;text-decoration:underline dotted 3px var(--p);text-underline-offset:4px;cursor:pointer}
+.term:hover{background:var(--y);color:var(--dk)}
+.newb{background:var(--y);color:var(--dk);border:2.5px solid var(--ink);padding:8px 12px;border-radius:6px;transform:rotate(-.5deg);font-size:16px}
+.sheet{position:fixed;left:50%;bottom:16px;translate:-50% 0;width:min(520px,calc(100% - 24px));z-index:30;animation:pop .2s}
+.shin{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);padding:16px 18px;max-height:70vh;overflow:auto}
+.shin h3{font-size:24px;text-transform:uppercase;margin:4px 54px 6px 0}
+.shin p{margin:0}
+.shx{position:absolute;right:12px;top:12px;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--p);color:var(--dk);font:700 22px/1 'Space Mono',monospace;display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink)}
+.gl{margin:0}.gl dt{font-weight:700;margin-top:12px}.gl dd{margin:2px 0 0}
+</style>
+<header>
+  <svg class="deco star" aria-hidden="true" style="right:4%;top:18px;width:90px" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38" fill="#ff4f9a" stroke="#151515" stroke-width="5"/></svg>
+  <svg class="deco big" aria-hidden="true" style="right:16%;bottom:26px;width:64px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#3b6cff" stroke="#151515" stroke-width="6"/></svg>
+  <svg class="deco big" aria-hidden="true" style="right:2%;bottom:10px;width:150px" viewBox="0 0 150 30"><polyline points="2,26 20,4 38,26 56,4 74,26 92,4 110,26 128,4 146,26" fill="none" stroke="#151515" stroke-width="6"/></svg>
+  <svg class="deco big" aria-hidden="true" style="right:28%;top:22px;width:46px" viewBox="0 0 100 100"><polygon points="50,6 94,90 6,90" fill="#3ddc97" stroke="#151515" stroke-width="7"/></svg>
+  <div class="wrap">
+    <span class="badge mono">OUTS ● POT ODDS ● EV</span>
+    <h1>Poker math <span>lab</span></h1>
+    <p>Poker math for live players: learn it, drill it, then use it on real hands.</p>
+    <nav class="tabs" aria-label="Sections"><a href="#home" data-v="home">Home</a><a href="#learn" data-v="learn">Tutorial</a><a href="#train" data-v="train">Trainer</a><a href="#play" data-v="play">Call or Fold</a><button type="button" class="termsbtn" id="termsBtn">Terms</button></nav>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 70px}
+.tut{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:960px){.tut{grid-template-columns:280px minmax(0,1fr)}}
+.map{display:grid;gap:14px;align-content:start}
+.unit{border:3px solid var(--ink);background:var(--card);border-radius:6px;box-shadow:4px 4px 0 var(--ink);padding:12px}
+.unit h3{font-size:16px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.unit h3 i{width:14px;height:14px;border:2px solid var(--ink);display:inline-block;flex:none}
+.dots{display:flex;flex-wrap:wrap;gap:8px}
+.dot{width:44px;height:44px;border:3px solid var(--ink);border-radius:6px;background:var(--bg);font:700 15px 'Space Mono',monospace;display:grid;place-items:center;position:relative;transition:transform .08s}
+.dot:hover{transform:translate(-2px,-2px)}
+.dot.done{background:var(--c);color:var(--dk)}
+.dot.cur{box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg)}
+.dot.done::after{content:'✓';position:absolute;right:-8px;top:-10px;background:var(--dk);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center;border:2px solid var(--bg)}
+.prog{font-size:15px;color:var(--mut);margin:0}
+.mapwrap{position:relative}
+.swipe{display:none}
+.arr{position:absolute;top:calc(50% + 12px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--y);color:var(--dk);font:700 22px/1 'Space Mono',monospace;box-shadow:3px 3px 0 var(--ink);z-index:2;display:grid;place-items:center;padding:0}
+.arr.r{right:-6px;animation:nudge 1s ease-in-out 3}
+.arr.l{left:-6px}
+.arr:active{transform:translate(3px,calc(-50% + 3px));box-shadow:0 0 0 var(--ink)}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:6px 0}}
+@media(max-width:959px){.swipe{display:block;margin:0 0 8px;color:var(--ink)}.swipe span{display:inline-block;background:var(--p);color:var(--dk);border:2px solid var(--ink);padding:0 6px;margin-left:4px}
+.map{position:relative;scroll-behavior:smooth}
+.map{display:flex;gap:12px;overflow-x:auto;padding:0 6px 8px 0;align-items:stretch}.unit{flex:none;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}.unit h3{font-size:13px;margin-bottom:6px}.dots{flex-wrap:nowrap}.prog{flex:none;align-self:center;width:6.5em}}
+.prog b{color:var(--ink)}
+.lesson{border:4px solid var(--ink);background:var(--card);border-radius:8px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.lband{background:var(--c);color:var(--dk);border-bottom:4px solid var(--ink);padding:18px 92px 20px 22px;position:relative}
+.lband .mono{display:inline-block;background:#fff;border:2.5px solid var(--dk);border-radius:999px;padding:2px 12px;transform:rotate(-1.5deg)}
+.lband h2{font-size:clamp(30px,5vw,46px);margin-top:12px;text-transform:uppercase}
+.lband .num{position:absolute;right:18px;top:14px;width:62px;height:62px;border-radius:50%;background:var(--dk);color:#fff;display:grid;place-items:center;font:400 26px 'Archivo Black',sans-serif;transform:rotate(8deg);border:3px solid #fff}
+.lbody{padding:20px 22px 24px}
+.lbody p{margin:0 0 12px;max-width:40em}
+.lbody ul{margin:0 0 12px;padding-left:22px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:18px;margin:12px 0;padding:10px 14px;border:3px dashed var(--ink);border-radius:6px;background:var(--bg)}
+.ticket{display:flex;border:3px solid var(--ink);border-radius:6px;box-shadow:5px 5px 0 var(--ink);margin:18px 0;transform:rotate(-.6deg);background:var(--card)}
+.ticket .tag{flex:none;background:var(--c);color:var(--dk);border-right:3px dashed var(--ink);padding:14px 12px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.ticket .tb{padding:14px 16px}
+.ticket .tb p:last-child{margin-bottom:0}
+.rows{display:grid;gap:8px;margin:8px 0 14px}
+.rows>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:600}
+.rows .trk{height:22px;border:2.5px solid var(--ink);border-radius:4px;background:var(--bg);overflow:hidden}
+.rows .trk span{display:block;height:100%;background:var(--c);border-right:2.5px solid var(--ink)}
+.rows b{font-family:'Space Mono',monospace;text-align:end}
+.lbody h3{font-size:19px;text-transform:uppercase;margin:20px 0 6px}
+.tries{display:flex;gap:6px;margin:10px 0;max-width:420px}
+.tries span{flex:1 1 0;height:44px;padding:0;border:2.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;font:700 13px 'Space Mono',monospace;background:var(--p);color:var(--dk);box-shadow:2px 2px 0 var(--ink)}
+.tries.be span{height:58px;line-height:1.25;text-align:center}
+.cmp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 14px}
+.cmp2>div{border:3px solid var(--ink);border-radius:6px;background:var(--card);padding:10px 12px;box-shadow:3px 3px 0 var(--ink)}
+.cmp2>div:first-child{transform:rotate(-.8deg)}.cmp2>div:last-child{transform:rotate(.8deg)}
+.cmp2 .mono{display:inline-block;background:var(--c);color:var(--dk);padding:1px 8px;border:2px solid var(--ink);border-radius:4px}
+.cmp2 .eqs{margin-top:8px;font-size:17px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+@media(max-width:520px){.cmp2{grid-template-columns:minmax(0,1fr)}}
+.tries.parts span.pt{background:var(--y)}
+.tries span.hit{background:var(--m);transform:rotate(-4deg)}
+.cmp{border-collapse:collapse;width:100%;max-width:520px;margin:6px 0 12px;font-size:15px;border:3px solid var(--ink)}
+.cmp th,.cmp td{border:2px solid var(--ink);padding:6px 8px;text-align:center}
+.cmp th{background:var(--c);color:var(--dk);font:700 13px 'Space Mono',monospace}
+.cmp td{font-family:'Space Mono',monospace;font-weight:700;background:var(--card)}
+.cmp td:first-child{text-align:start;font-family:'Work Sans',sans-serif}
+.cmp td.x{color:var(--mut);font-weight:400}
+.tapme{display:inline-block;background:var(--dk);color:#fff;padding:3px 10px;margin:4px 0 8px;transform:rotate(-1deg)}
+.draws{display:grid;gap:10px;margin:0 0 16px}
+.draws details{border:2.5px solid var(--ink);border-radius:6px;background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.draws details[open]{animation:pop .25s;box-shadow:5px 5px 0 var(--c)}
+.draws summary{list-style:none;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 1.8em 30px;gap:10px;align-items:center;padding:7px 10px;min-height:48px;cursor:pointer;font-weight:600;line-height:1.25}
+.draws summary::-webkit-details-marker{display:none}
+.draws .trk{height:20px;border:2.5px solid var(--ink);border-radius:4px;background:var(--bg);overflow:hidden}
+.draws .trk span{display:block;height:100%;background:var(--c);border-right:2.5px solid var(--ink)}
+.draws summary b{font-family:'Space Mono',monospace;text-align:end}
+.draws .pl{width:28px;height:28px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 18px/1 'Space Mono',monospace;background:var(--y);color:var(--dk);transition:transform .15s}
+.draws details[open] .pl{transform:rotate(45deg);background:var(--p)}
+.draws .dx{border-top:2.5px dashed var(--ink);padding:4px 12px 12px;font-size:16px}
+.draws .dx p{margin:8px 0 0}
+.draws .aka{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--mut)}
+.check{border-top:4px solid var(--ink);padding:18px 22px 22px;background:var(--bg)}
+.check .mono{background:var(--dk);color:#fff;padding:3px 10px;display:inline-block;transform:rotate(-1deg)}
+.check .qq{font-size:19px;font-weight:600;margin:12px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{min-height:58px;border:3px solid var(--ink);background:var(--card);border-radius:6px;box-shadow:4px 4px 0 var(--ink);font:700 19px 'Space Mono',monospace;color:var(--ink);transition:transform .08s,box-shadow .08s;padding:6px 10px}
+.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.opt:active:not(:disabled){transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--m);color:var(--dk);animation:pop .3s}
+.opt.no{background:var(--p);color:var(--dk);animation:shake .3s}
+.opt.close{background:var(--o);color:var(--dk);animation:shake .3s}
+.fb{margin-top:16px;padding:14px 16px;border:3px solid var(--ink);border-radius:6px;background:var(--card);animation:pop .3s}
+.fb h3{font-size:22px;text-transform:uppercase;margin-bottom:6px}
+.fb.ok h3{color:var(--dk);background:var(--m);display:inline-block;padding:0 8px}
+.fb.no h3{color:var(--dk);background:var(--p);display:inline-block;padding:0 8px}
+.fb.close h3{color:var(--dk);background:var(--o);display:inline-block;padding:0 8px}
+.fb p{margin:6px 0 0}
+.lnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.lnav .btn.p{background:var(--p)}
+</style>
+<main class="wrap">
+<style>
+.hm{display:grid;gap:34px}
+.hm h2{font-size:clamp(28px,5vw,40px);text-transform:uppercase}
+.why{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
+@media(min-width:900px){.why{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.why p{font-size:18px;margin:12px 0 0;max-width:34em}
+.qs{border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:16px 18px;transform:rotate(-.8deg)}
+.qs .mono{display:inline-block;background:var(--dk);color:#fff;padding:3px 10px}
+.qs ol{margin:10px 0 0;padding-left:22px;font-size:16px}
+.qs li{margin:6px 0}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:900px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tool{border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.tool:nth-child(2){transform:rotate(.6deg)}
+.tool header{all:unset;display:block;background:var(--c);color:var(--dk);border-bottom:4px solid var(--ink);padding:14px 18px}
+.tool header .mono{display:inline-block;background:#fff;border:2.5px solid var(--dk);border-radius:999px;padding:1px 10px}
+.tool h3{font-size:28px;text-transform:uppercase;margin-top:8px}
+.tool .tb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tool .tb p{margin:0}
+.tool h4{font:400 14px 'Archivo Black',sans-serif;text-transform:uppercase;margin:4px 0 0}
+.tool ul{margin:0;padding-left:20px;font-size:16px}
+.tool li{margin:3px 0}
+.tool .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border:3px solid var(--ink);border-radius:6px;background:var(--c);color:var(--dk);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.tool .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.tool .go:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.prog3{font:700 13px 'Space Mono',monospace;color:var(--mut)}
+.path{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;counter-reset:p}
+@media(min-width:900px){.path{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.path div{border:3px solid var(--ink);border-radius:6px;background:var(--card);padding:22px 14px 14px;margin-top:12px;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.path div::before{counter-increment:p;content:counter(p);position:absolute;top:-14px;left:-10px;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--dk);border:3px solid var(--ink);display:grid;place-items:center;font:400 16px 'Archivo Black',sans-serif}
+.path b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:16px;margin:4px 0 2px}
+.path p{margin:0;font-size:15px}
+.note2{display:flex;border:3px solid var(--ink);border-radius:6px;box-shadow:5px 5px 0 var(--ink);background:var(--card);transform:rotate(-.5deg)}
+.note2 .tag{flex:none;background:var(--y);color:var(--dk);border-right:3px dashed var(--ink);padding:12px;display:grid;place-items:center;font:400 22px 'Archivo Black',sans-serif}
+.note2 p{margin:0;padding:12px 16px;font-size:16px}
+</style>
+<section id="v-home" class="hm" hidden>
+  <div class="why">
+    <div>
+      <h2>Make the <span class="hl">right call</span> at the table</h2>
+      <p>Every time you face a bet with a drawing hand, the math says call or fold. This app teaches that math in plain English, drills it until it's quick, and then has you use it on real hands, so you can do it in your head in the few seconds you get at a live table.</p>
+    </div>
+    <div class="qs"><span class="mono">THE DECISION IN 3 QUESTIONS</span><ol><li><b>How many outs do I have?</b> Cards that make my hand.</li><li><b>How often will I hit?</b> Outs × 2 or × 4.</li><li><b>What's the price?</b> The break-even % from the bet. If my chance is higher, I call.</li></ol></div>
+  </div>
+  <div>
+    <h2 style="margin-bottom:18px">Three tools</h2>
+    <div class="tools">
+      <article class="tool" style="--c:var(--p)"><header><span class="mono">1 · LEARN</span><h3>Tutorial</h3></header><div class="tb">
+        <p>15 short lessons in 4 modules: outs, pot odds, implied odds, and EV and bluffing. Each takes a few minutes.</p>
+        <h4>How to use it</h4><ul><li>Read the lesson and its worked example.</li><li>Answer the quick check at the bottom.</li><li>Tap any <span style="text-decoration:underline dotted 3px var(--p);text-underline-offset:4px">underlined word</span> for a definition.</li><li>Jump to any lesson from the lesson map.</li></ul>
+        <p class="prog3" id="hT"></p><a class="go" href="#learn" id="hTgo">Start lesson 1 →</a></div></article>
+      <article class="tool" style="--c:var(--b)"><header><span class="mono" >2 · DRILL</span><h3 style="color:#fff">Trainer</h3></header><div class="tb">
+        <p>Quick multiple-choice questions that never run out: count outs, convert odds, find the break-even %, implied odds, EV, MDF and bluffs.</p>
+        <h4>How to use it</h4><ul><li>Turn topics on or off with the chips at the top.</li><li>Pick an answer. A wrong pick tells you the likely mistake, then shows the worked solution.</li><li>Use keys 1–4 and Enter on a computer.</li></ul>
+        <p class="prog3" id="hQ"></p><a class="go" href="#train" style="color:#fff">Start drilling →</a></div></article>
+      <article class="tool" style="--c:var(--m)"><header><span class="mono">3 · PLAY</span><h3>Call or Fold</h3></header><div class="tb">
+        <p>Real deals: your cards, the board, the pot and villain's bet. Work out the math and make the decision.</p>
+        <h4>How to use it</h4><ul><li><b>Guided steps</b> walks you through outs, equity and price before you decide. <b>Decision only</b> is the real thing.</li><li>Each hand tells you what villain has (top pair, two pair, a set, a flush or a straight). Your outs are the cards that beat it. Some cards that improve you are <b>dead</b>.</li><li>Choose which spots get dealt: turn, flop all-in or flop facing a bet, plus implied-odds hands.</li><li><b>EV won</b> scores the decision, not the luck: a good call earns its average value even if the card never comes.</li></ul>
+        <p class="prog3" id="hG"></p><a class="go" href="#play">Deal a hand →</a></div></article>
+    </div>
+  </div>
+  <div>
+    <h2 style="margin-bottom:22px">Suggested path</h2>
+    <div class="path">
+      <div><b>Learn the basics</b><p>Tutorial modules 1 and 2: outs, the rule of 2 and 4, and pot odds.</p></div>
+      <div><b>Drill them</b><p>Trainer with just “Outs &amp; equity” and “Pot odds” turned on, until you're getting most right.</p></div>
+      <div><b>Play guided</b><p>Call or Fold in Guided steps, then switch to Decision only when it feels easy.</p></div>
+      <div><b>Go deeper</b><p>Modules 3 and 4 (implied odds, EV, bluffing), then turn those topics on in the Trainer.</p></div>
+    </div>
+  </div>
+  <div class="note2"><span class="tag">!</span><p>This app assumes you know the hand rankings (pair, straight, flush…). Everything else is explained, and the <b>Terms</b> button at the top lists every poker word used. Progress and scores are saved on this device.</p></div>
+</section>
+<section id="v-learn" hidden>
+  <div class="tut">
+    <div class="mapwrap">
+      <p class="swipe mono" id="swipe">SWIPE FOR ALL 15 LESSONS <span>→</span></p>
+      <aside class="map" id="map" aria-label="Lessons"></aside>
+      <button class="arr l" id="arrL" aria-label="Scroll lessons left" hidden>←</button>
+      <button class="arr r" id="arrR" aria-label="Scroll lessons right" hidden>→</button>
+    </div>
+    <div>
+      <article class="lesson" id="lesson"></article>
+      <div class="lnav"><button class="btn" id="prev">← Back</button><button class="btn p" id="next">Next lesson →</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:960px){.tr{grid-template-columns:minmax(0,1fr) 300px}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:999px;background:var(--card);font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.chip[aria-pressed=true]{background:var(--c);color:var(--dk)}
+.chip:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.qcard{border:4px solid var(--ink);background:var(--card);border-radius:8px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.qtop{background:var(--c);color:var(--dk);border-bottom:4px solid var(--ink);padding:12px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.qtop .mono{background:#fff;border:2.5px solid var(--dk);border-radius:999px;padding:2px 12px}
+.qbody{padding:22px 18px}
+.qtext{font-size:21px;font-weight:600;line-height:1.45;margin:0 0 18px}
+.money{background:var(--y);color:var(--dk);padding:0 5px;border:2px solid var(--dk);border-radius:3px;font-family:'Space Mono',monospace;font-size:18px;white-space:nowrap}
+.side{display:grid;gap:16px;align-content:start}
+.stat{border:3px solid var(--ink);border-radius:6px;background:var(--card);box-shadow:4px 4px 0 var(--ink);padding:12px 14px}
+.stat:nth-child(2){transform:rotate(1.2deg)}
+.stat .mono{color:var(--mut)}
+.stat b{display:block;font:400 40px/1.1 'Archivo Black',sans-serif}
+.tip{border:3px solid var(--ink);border-radius:6px;background:var(--y);color:var(--dk);padding:12px 14px;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--ink);font-size:15px}
+.tip b{font-family:'Archivo Black',sans-serif;font-weight:400;display:block;font-size:17px;text-transform:uppercase}
+.reset{background:none;border:0;text-decoration:underline;color:var(--mut);font-size:14px;min-height:44px;justify-self:start}
+.fb .why{background:var(--bg);border-left:5px solid var(--ink);padding:8px 12px;margin:10px 0}
+.confetti{position:fixed;width:14px;height:14px;border:2px solid #151515;z-index:20;pointer-events:none}
+</style>
+<section id="v-train" hidden>
+  <p class="mono chiplab">DRILL THESE TOPICS · TAP TO TURN ON OR OFF</p>
+  <div class="chips" id="cats"></div>
+  <div class="tr">
+    <div class="qcard" id="qcard">
+      <div class="qtop"><span class="mono" id="qcat"></span><span class="mono" id="qnum"></span></div>
+      <div class="qbody">
+        <p class="qtext" id="qtext"></p>
+        <div class="opts" id="qopts"></div>
+        <div id="qfb"></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="stat"><span class="mono">CORRECT</span><b id="sC">0 / 0</b></div>
+      <div class="stat"><span class="mono">STREAK · BEST</span><b id="sS">0 · 0</b></div>
+      <div class="tip" aria-live="polite"><b id="tipT">Live table tip</b><span id="tipB"></span></div>
+      <a class="cta" href="#play">Play real hands: Call or Fold →</a>
+      <button class="reset" id="reset">Reset score</button>
+    </aside>
+  </div>
+</section>
+<style>
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;margin:0 0 20px;background:var(--card)}
+.seg button{min-height:46px;padding:0 16px;border:0;background:transparent;font-weight:700;font-size:15px}
+.seg button+button{border-left:3px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:960px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.gstats div{border:3px solid var(--ink);border-radius:6px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:8px 10px}
+.gstats div:nth-child(3){transform:rotate(1deg)}
+.gstats span{display:block;font:700 13px 'Space Mono',monospace;color:var(--mut)}
+.gstats b{font:400 26px/1.15 'Archivo Black',sans-serif}
+.gstats .pos{color:light-dark(#0b7a46,var(--m))}.gstats .neg{color:light-dark(#c4124f,var(--p))}
+#felt{background:var(--b);color:#fff;border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);padding:16px 16px 20px;display:grid;gap:12px;justify-items:center;text-align:center}
+.frow{justify-self:stretch;display:flex;justify-content:center}
+.spill{background:#fff;color:var(--dk);border:2.5px solid var(--dk);border-radius:999px;padding:3px 12px;transform:rotate(-1deg)}
+.vill{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.who{background:var(--dk);color:#fff;padding:3px 10px;border-radius:4px}
+.bet{background:var(--p);color:var(--dk);border:3px solid var(--dk);border-radius:6px;padding:2px 12px;font:400 22px 'Archivo Black',sans-serif;box-shadow:3px 3px 0 var(--dk);transform:rotate(1.5deg)}
+.read{margin:0;font-size:15px;color:#fff;max-width:28em}
+.bcards{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bc{width:58px;height:80px;border-radius:7px;background:#fff;color:#151515;border:3px solid var(--dk);box-shadow:3px 3px 0 var(--dk);display:grid;place-content:center;justify-items:center;font:700 26px/1 'Space Mono',monospace}
+.bc i{font-style:normal;font-size:24px;line-height:1.1}
+.bc.r{color:#d3142d}
+.bcards.hero .bc{width:64px;height:88px;--rot:rotate(-3deg)}
+.bcards.hero .bc+.bc{--rot:rotate(4deg)}
+.bc{transform:var(--rot,none);animation:deal .45s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:var(--d,0ms)}
+@keyframes deal{0%{opacity:0;transform:translateY(-70px) rotate(-20deg) scale(.6)}70%{opacity:1;transform:translateY(5px) rotate(3deg) scale(1.05)}100%{opacity:1;transform:var(--rot,none)}}
+.bc.back{background:var(--p);color:var(--dk);font-size:30px}
+.bc.flip{animation:flipin .4s ease-out both}
+@keyframes flipin{0%{transform:rotateY(90deg) scale(1.15)}100%{transform:rotateY(0) scale(1)}}
+.bc.hit{outline:4px solid var(--m);outline-offset:3px}
+.bc.miss{filter:grayscale(.2)}
+.bet{animation:slam .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--d,0ms)}
+@keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-12deg)}60%{opacity:1;transform:scale(.9) rotate(4deg)}100%{opacity:1;transform:rotate(1.5deg)}}
+.pot{animation:popin .4s both;animation-delay:var(--d,0ms)}
+@keyframes popin{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.pot.bump{animation:bump .6s both}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.28) rotate(-4deg);background:var(--m)}100%{transform:scale(1)}}
+.read,.potnote,.spill{animation:fadein .4s both;animation-delay:var(--d,0ms)}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.bcards.hero.mucked .bc{animation:muck .55s ease-in forwards}
+.bcards.hero.mucked .bc+.bc{animation-delay:70ms}
+@keyframes muck{to{opacity:.3;transform:translate(30px,34px) rotate(28deg) scale(.8)}}
+.runcap{margin:0;background:#fff;color:var(--dk);border:3px solid var(--dk);border-radius:6px;padding:6px 12px;font-size:15px;box-shadow:3px 3px 0 var(--dk);animation:popin .35s both;max-width:30em}
+.runcap b{font-family:'Archivo Black',sans-serif;font-weight:400}
+.stepin{animation:slidein .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes slidein{from{opacity:0;transform:translateX(30px)}}
+.fb.verdict{animation:stamp .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-7deg)}100%{opacity:1;transform:rotate(-1deg)}}
+.outs .pc{animation:popin .3s both;animation-delay:calc(var(--i,0) * 35ms + 250ms)}
+.gstats b{display:inline-block}
+.gstats b.fp{animation:flashp .7s}.gstats b.fn{animation:flashn .7s}
+@keyframes flashp{30%{transform:scale(1.25);background:var(--m);color:var(--dk)}}
+@keyframes flashn{30%{transform:scale(1.25);background:var(--p);color:var(--dk)}}
+.potrow{display:flex;gap:8px;align-items:center}
+.pot{background:var(--y);color:var(--dk);border:3px solid var(--dk);border-radius:999px;padding:2px 16px;font:400 22px 'Archivo Black',sans-serif;box-shadow:3px 3px 0 var(--dk)}
+.potnote{color:#dfe7ff}
+.hrow{display:flex;gap:12px;align-items:center;margin-top:4px}
+#gpanel{border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:18px}
+.stepn{color:var(--mut)}
+.steph{font-size:26px;text-transform:uppercase;margin:4px 0 6px}
+.stepq{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt.big{min-height:66px;font:400 22px 'Archivo Black',sans-serif}
+.dec .opt[data-d=call]{background:var(--m);color:var(--dk)}
+.dec .opt[data-d=fold]{background:var(--fold,var(--bg))}
+.dec .opt.no{background:var(--p)}
+.dec .opt.ok{background:var(--m);color:var(--dk)}
+.bd h4{font:400 16px 'Archivo Black',sans-serif;text-transform:uppercase;margin:16px 0 2px}
+.bd p{margin:0}
+.outs{display:grid;gap:10px;margin-top:8px}
+.og{display:inline-block;padding:2px 8px;border:2px solid var(--ink);border-radius:4px;color:var(--dk)}
+.og.ok{background:var(--m)}.og.tn{background:var(--o)}.og.dd{background:#b9b4aa}
+.outs .cards.dead .pc{opacity:.55;text-decoration:line-through}
+.outs .cards{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:6px}
+.tw{margin:6px 0 0;padding-left:20px;font-size:15px}
+.verdict h3{font-size:26px}
+.greset{background:none;border:0;text-decoration:underline;color:var(--mut);font-size:14px;min-height:44px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:3px solid var(--ink);border-radius:6px;background:var(--m);color:var(--dk);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink);margin-top:6px}
+@media(max-width:599px){.gstats{gap:6px;margin-bottom:14px}.gstats div{padding:6px 7px;box-shadow:2px 2px 0 var(--ink)}.gstats div:nth-child(3){transform:none}.gstats b{font-size:19px}
+#gst{flex-wrap:nowrap;overflow-x:auto;padding:0 6px 8px 0;margin-bottom:16px}#gst .chip{flex:none}
+#gmode{display:flex;margin-bottom:14px}#gmode button{flex:1}.bc{width:50px;height:70px;font-size:22px}.bc i{font-size:20px}.bcards.hero .bc{width:56px;height:78px}#felt{padding:14px 10px 18px}}
+</style>
+<section id="v-play" hidden>
+  <div class="seg" id="gmode" role="group" aria-label="Game mode"><button type="button" data-g="guided" aria-pressed="true">Guided steps</button><button type="button" data-g="fast" aria-pressed="false">Decision only</button></div>
+  <p class="mono chiplab">DEAL THESE SPOTS · TAP TO TURN ON OR OFF</p>
+  <div class="chips" id="gst"></div>
+  <div class="pgrid">
+    <div>
+      <div class="gstats"><div><span>HANDS</span><b id="gH">0</b></div><div><span>CORRECT</span><b id="gR">—</b></div><div><span>EV WON</span><b id="gE">$0</b></div><div><span>STEPS</span><b id="gS">—</b></div></div>
+      <div id="felt"></div>
+    </div>
+    <div>
+      <div id="gpanel"></div>
+      <button class="greset" id="greset">Reset score</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+/* ---- layout pass ---- */
+main.wrap{padding:32px 16px 84px}
+.maph{display:none;font-size:22px;text-transform:uppercase}
+@media(min-width:960px){
+  .tut{grid-template-columns:304px minmax(0,1fr);gap:32px}
+  .map{position:sticky;top:16px;padding:2px 8px 8px 2px}
+  .maph{display:block}
+  .lbody,.check{padding-left:28px;padding-right:28px}
+  .lband{padding-left:28px}
+}
+.lnav{margin-top:26px}
+.chiplab{margin:0 0 10px;color:var(--mut)}
+.chips{margin-bottom:24px}
+.side .tip{margin-top:4px}
+@media(max-width:899px){
+  header .deco.big{display:none}
+  header .deco.star{width:52px!important;top:12px!important;right:14px!important}
+  header .wrap{padding-top:20px;padding-bottom:18px}
+  header p{font-size:16px;margin-top:10px}
+  nav.tabs{gap:10px;margin-top:16px}
+  nav.tabs a{min-height:46px;padding:0 14px;font-size:16px}
+  .termsbtn{min-height:46px;padding:0 14px;font-size:15px}
+}
+@media(max-width:480px){
+  nav.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  nav.tabs a,.termsbtn{justify-content:center;padding:0 10px;font-size:14px}
+}
+@media(max-width:599px){
+  .un{display:none}
+  .lband{padding:16px 84px 18px 18px}
+  .lband .num{width:54px;height:54px;font-size:22px;right:14px;top:12px}
+  .lbody{padding:18px 18px 22px}
+  .check{padding:18px 18px 22px}
+  .qtext{font-size:19px}
+  .side{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .side .tip,.side .reset{grid-column:1/-1}
+  .stat b{font-size:30px}
+  .stat:nth-child(2){transform:rotate(1deg)}
+}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-labelledby="shT"><div class="shin"><button type="button" class="shx" id="shX" aria-label="Close">×</button><h3 id="shT"></h3><div id="shB"></div></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const SYM={s:'♠',h:'♥',d:'♦',c:'♣'};
+const C=s=>s.split(' ').map(c=>`<span class="pc ${'hd'.includes(c[1])?'r':''}">${c[0]==='T'?'10':c[0]}<i style="font-style:normal">${SYM[c[1]]}</i></span>`).join('');
+const pct=x=>Math.round(x*100)+'%';
+const $m=n=>`<span class="money">$${n}</span>`;
+const sign=n=>(n>0?'+':n<0?'−':'')+'$'+Math.abs(Math.round(n));
+
+const GLOSS={
+villain:['Villain','The opponent you’re up against in the hand. You’re the “hero.”'],
+board:['Board','The shared cards in the middle that every player can use.'],
+flop:['Flop','The first three shared cards, dealt face up together.'],
+turn:['Turn','The fourth shared card.'],
+river:['River','The fifth and last shared card.'],
+street:['Street','Each betting round: preflop, flop, turn and river.'],
+draw:['Draw','A hand that isn’t good yet but can become strong if the right card comes.'],
+equity:['Equity','Your chance of winning the hand by the end. For a draw, it’s about your chance of hitting.'],
+allin:['All-in','Betting all your chips. No more betting can happen, so you see every remaining card for that one price.'],
+nuts:['The nuts','The best possible hand on the current board. A “nut flush” is the highest flush possible.'],
+wheel:['Wheel','The lowest straight, A-2-3-4-5. The ace counts as a 1.'],
+overcard:['Overcard','A card higher than every card on the board.'],
+kicker:['Kicker','Your side card. It breaks the tie when two players have the same pair.'],
+set:['Set','Three of a kind made from a pocket pair plus one matching card on the board.'],
+pot:['Pot-size bet','A bet equal to everything already in the pot. A half-pot bet is half that, and an overbet is more than the pot.'],
+range:['Range','All the hands a player could have in a spot, not just the one they actually hold.'],
+polar:['Polarized range','A range made of very strong hands and bluffs, with nothing in between.'],
+catcher:['Bluff-catcher','A hand that only beats bluffs. It loses to any real value bet.'],
+value:['Value bet','A bet you make because you expect worse hands to call it.'],
+bluff:['Bluff','A bet with a weak hand, hoping better hands fold.'],
+dead:['Dead out','A card that improves your hand but still loses, like a flush card that gives villain a full house. It counts as zero.'],
+pool:['Player pool','The typical players in your games, taken as a group.']};
+const TM=(k,txt)=>`<button type="button" class="term" data-g="${k}">${txt||GLOSS[k][0].toLowerCase()}</button>`;
+const UNITS=[{n:'Outs & drawing odds',c:'var(--p)'},{n:'Pot odds',c:'var(--b)'},{n:'Implied odds',c:'var(--m)'},{n:'EV, MDF & bluffs',c:'var(--o)'}];
+
+/* ---------- tutorial content ---------- */
+const L=[
+{u:0,t:['What counts as an','out'],b:`<p class="newb">New to the lingo? Tap any underlined word for a quick definition, or open <b>Terms</b> at the top.</p><p>An <b>out</b> is an unseen card that turns your hand into the likely winner. Most of the time you're counting the cards that complete a ${TM('draw')}.</p><p>Count unseen cards from your point of view: on the ${TM('flop')} you've seen 5 (your 2 + the 3 on the ${TM('board')}), so <b>47</b> are unseen. On the ${TM('turn')} it's <b>46</b>. Cards in other players' hands still count as unseen, because you don't know what they are.</p>`,
+ex:`<p>You hold ${C('9h 8h')} on ${C('Kh 4h 2c')}.</p><p>There are 13 hearts. You can see 4 of them, so <b>9 hearts</b> are left. That's 9 outs to a flush.</p>`,
+q:{p:`You hold ${C('9c 8d')} on ${C('7h 6s 2c')}. How many outs to a straight?`,o:['4','6','8','9'],a:2,w:`Any 5 or any 10 makes a straight. There are 4 of each, so 8 outs. This is an open-ended straight draw.`}},
+{u:0,t:['Draws to know','cold'],b:`<p>You'll see the same draws over and over. Know these counts instantly:</p><span class="tapme mono">TAP A DRAW TO SEE WHAT IT LOOKS LIKE</span><div class="draws" id="drawRows"></div><p>When you have two draws at once, <b>don't count a card twice</b>. With a flush draw plus an open-ender, two of the eight straight cards are also flush cards: 9 + 6 = 15, not 17.</p>`,
+ex:`<p>${C('Jh Th')} on ${C('9h 8c 2h')}: 9 hearts make a flush. Any 7 or queen makes a straight, but two of those eight cards are hearts you already counted. 9 + 6 = <b>15 outs</b>.</p>`,
+q:{p:`You hold ${C('Ah 5h')} on ${C('4h 3c Kh')}. How many outs to a flush or straight?`,o:['9','12','13','15'],a:1,w:`9 hearts make a flush. Any 2 makes the ${TM('wheel')} (A-2-3-4-5), but the 2♥ is already counted as a heart. 9 + 3 = 12.`}},
+{u:0,t:['The rule of','2 and 4'],b:`<p>You know your outs. Now: how often will you actually hit? That chance is your ${TM('equity')}. The shortcut is simple:</p>
+<div class="eq"><b>Each out is worth about 2% for every card still to come.</b></div>
+<h3>On the flop: × 4</h3><p>Two cards are still to come (the turn and the ${TM('river')}), so multiply your outs by <b>4</b>.</p><div class="eq">Gutshot on the flop: 4 outs × 4 = 16%</div>
+<p><b>Only use × 4 when you'll see both cards for one price</b>, usually when you or your opponent is ${TM('allin')} and no more betting can happen. If you call a flop bet and could face another bet on the turn, you're really only paying for one card. Use × 2.</p>
+<h3>On the turn: × 2</h3><p>Only the river is left, so multiply by <b>2</b>.</p><div class="eq">Gutshot on the turn: 4 outs × 2 = 8%</div>
+<h3>Why 2?</h3><p>On the flop there are 47 unseen cards. One out is ${F(1,47)} ≈ 2.1%, so each out is worth about 2% per card. Two cards to come is about double that.</p>
+<h3>Big draws: subtract the extra</h3><p>With more than 8 outs, × 4 runs a little high. Fix it by subtracting the outs over 8:</p><div class="eq">outs × 4 − (outs − 8)</div><p>15 outs on the flop: 15 × 4 = 60, minus 7 = 53%.</p>
+<h3>How close is it?</h3><div class="scroll"><table class="cmp" id="ruleTbl"></table></div><p>The shortcut is always within about 3 points of the exact odds, which is plenty for a decision at the table.</p>`,
+ex:`<p>You flop an open-ender (8 outs), and the ${TM('villain')} moves all-in.</p><p>You'll see the turn and the river for one price: 8 × 4 = <b>32%</b>. The exact figure is 31.5%.</p><p>Now suppose villain only bet small and you called. The turn misses and you face another bet. You're down to one card: 8 × 2 = <b>16%</b>. Exact: ${F(8,46)} ≈ 17.4%.</p>`,
+q:{p:`You call an all-in on the flop with a flush draw (9 outs). About how often do you hit by the river?`,o:['18%','27%','35%','46%'],a:2,w:`9 × 4 = 36, minus 1 because you have one out over 8: <b>35%</b>. The exact figure is 35.0%. (18% would be the turn answer, with one card to come.)`}},
+{u:0,t:['Discount','tainted outs'],b:`<p>Some outs improve your hand but make someone else's hand even better. Those are <b>tainted</b>, and you shouldn't count them fully.</p><ul><li>A straight card that also completes a possible flush</li><li>A flush card that pairs the board, which can give someone a full house</li><li>Pairing an ${TM('overcard')} when your opponent may already hold a bigger pair or two pair</li></ul><p>A simple habit: count a risky out as <b>half an out</b>.</p><p><b>Dead outs</b> are worse: cards that improve you but still lose. If villain has a set, the flush card that pairs the board gives him a full house, so it's worth <b>zero</b>. What villain holds decides which outs are live.</p>`,
+ex:`<p>${C('Js Ts')} on ${C('9h 8h 2c')} is an open-ender with 8 outs. But the Q♥ and 7♥ also put a third heart on the board. So you have 6 clean outs, plus 2 risky ones counted as half each: 6 + 1 = about <b>7 outs</b>.</p>`,
+q:{p:`You hold ${C('As Kd')} on ${C('Qh Jh 4s')}. Any 10 gives you the ${TM('nuts','nut straight')}, but the 10♥ puts a third heart on the board. How many clean straight outs?`,o:['2','3','4','8'],a:1,w:`Four 10s make your straight. The 10♥ is tainted: anyone holding two hearts makes a flush. That leaves 3 clean outs (or 3½ if you count the 10♥ as half).`}},
+{u:0,t:['Odds vs.','percentages'],b:`<p>Poker players describe chances in two ways. A <b>percentage</b> says how often you hit out of 100 tries. <b>Odds</b> compare how often you <b>miss</b> to how often you <b>hit</b>.</p>
+<h3>What “4 to 1” means</h3><p>At the table, drawing odds are always said misses first, then hits. “4 to 1” means for every 4 times you miss, you hit once. That's 5 tries in all, and 1 of them hits:</p>
+<div class="tries"><span>MISS</span><span>MISS</span><span>MISS</span><span>MISS</span><span class="hit">HIT</span></div>
+<div class="eq">1 hit out of 5 tries = ${F(1,5)} = 20%</div>
+<p><b>Watch out:</b> 4&nbsp;:&nbsp;1 is <b>not</b> 25%. Add both sides of the ratio to get the total number of tries, then put the hits over that total.</p>
+<h3>Odds → percentage</h3><div class="eq">x&nbsp;:&nbsp;1 → ${F(1,'x + 1')}</div>
+<h3>Percentage → odds</h3><div class="eq">Odds = (100 − %)&nbsp;:&nbsp;%</div><p>Then divide both sides by the smaller number. For 20%: 80&nbsp;:&nbsp;20 = 4&nbsp;:&nbsp;1.</p>
+<h3>From your outs</h3><div class="eq">Odds = (unseen cards − outs)&nbsp;:&nbsp;outs</div>
+<h3>Worth memorizing</h3><div class="rows" id="oddsRows"></div>
+<p><b>Why bother with odds?</b> Pot odds (next module) are usually said as a ratio too (“the pot is laying me 3 to 1”). If your drawing odds are <b>shorter</b> (a smaller first number) than the pot odds, the call is good. Compare ratio to ratio, or percent to percent. Never mix the two.</p>`,
+ex:`<p>Flush draw on the turn: 46 unseen cards, 9 hit and 37 miss.</p><p>Odds: 37&nbsp;:&nbsp;9. Divide both sides by 9: about <b>4.1&nbsp;:&nbsp;1</b>.</p><p>As a percentage: ${F(1,'4.1 + 1')} ≈ 19.6%. That matches ${F(9,46)} = 19.6%.</p><p>If the pot is laying you 3&nbsp;:&nbsp;1, your 4.1&nbsp;:&nbsp;1 is longer, so on pot odds alone you fold.</p>`,
+q:{p:`You have a gutshot (4 outs) on the turn. What are your odds of hitting?`,o:['4.2&nbsp;:&nbsp;1','8.5&nbsp;:&nbsp;1','10.5&nbsp;:&nbsp;1','11.5&nbsp;:&nbsp;1'],a:2,w:`46 − 4 = 42 misses and 4 hits. 42&nbsp;:&nbsp;4, and dividing both sides by 4 gives 10.5&nbsp;:&nbsp;1. As a percentage: ${F(1,'10.5 + 1')} ≈ 8.7%.`}},
+{u:1,t:['Pot odds as a','ratio'],b:`<p><b>Pot odds</b> compare the money in the pot, including your opponent's bet, to the amount you have to call.</p><div class="eq">Pot odds = (pot + bet)&nbsp;:&nbsp;call</div><p>Here “pot” means what was in the middle <b>before</b> the ${TM('villain')} bet. The bigger the first number compared with the second, the cheaper your call.</p>`,
+ex:`<p>The pot is $100 and villain bets $50. There's $150 in the middle and it costs you $50: 150&nbsp;:&nbsp;50 = <b>3&nbsp;:&nbsp;1</b>.</p><p>The next lesson turns this same price into a percentage, the break-even %.</p>`,
+q:{p:`The pot is ${$m(80)} and villain bets ${$m(40)}. What pot odds are you getting?`,o:['1.5&nbsp;:&nbsp;1','2&nbsp;:&nbsp;1','3&nbsp;:&nbsp;1','4&nbsp;:&nbsp;1'],a:2,w:`$80 + $40 = $120 in the middle against a $40 call. 120&nbsp;:&nbsp;40 = 3&nbsp;:&nbsp;1.`}},
+{u:1,t:['Break-even','percentage'],b:`<p><b>Break even</b> means that over many repeats of this exact spot, calling neither makes nor loses money. The <b>break-even percentage</b> is how often you have to win for that to happen.</p><ul><li>Win <b>more</b> often than that → calling makes money</li><li>Win <b>less</b> often → calling loses money</li></ul>
+<h3>See it: play the spot 4 times</h3><p>The pot is $100 and villain bets $50. You call $50 each time and win 1 time out of 4:</p>
+<div class="tries be"><span class="hit">WIN<br>+$150</span><span>LOSE<br>−$50</span><span>LOSE<br>−$50</span><span>LOSE<br>−$50</span></div>
+<div class="eq">+$150 − $50 − $50 − $50 = <b>$0</b></div>
+<p>When you win, you take the $150 that was already out there. When you lose, you lose your $50. Winning 1 time in 4, which is 25%, comes out exactly even.</p>
+<h3>The formula</h3><div class="eq">Break-even % = ${F('your call','pot after you call')}</div><p>The “pot after you call” is the original pot, plus villain's bet, plus your call. That's everything you could win, and the fraction says what share of it you're paying.</p><p><b>Watch out:</b> your own call goes in the bottom too. ${F('$50','$100 + $50')} = 33% is the classic mistake. When you win you get your own $50 back as part of the pot, so the right fraction is ${F('$50','$200')} = 25%.</p>
+<h3>Same price, two ways</h3><p>Pot odds and the break-even % describe the same price. Pot odds says it as a <b>ratio</b>; the break-even % says it as a <b>percentage</b>. With a $100 pot and a $50 bet:</p>
+<div class="cmp2"><div><span class="mono">POT ODDS · RATIO</span><div class="eqs">(pot + bet) : call</div><div class="eqs">$150 : $50 = <b>3&nbsp;:&nbsp;1</b></div></div><div><span class="mono">BREAK-EVEN · PERCENTAGE</span><div class="eqs">${F('call','pot after you call')}</div><div class="eqs">${F('$50','$200')} = <b>25%</b></div></div></div>
+<p><b>Converting:</b> 3&nbsp;:&nbsp;1 means 3 parts for the pot and 1 part for you. That's 4 parts in all, and 1 of them is yours:</p>
+<div class="tries parts"><span class="pt">POT</span><span class="pt">POT</span><span class="pt">POT</span><span class="hit">YOU</span></div>
+<div class="eq">3&nbsp;:&nbsp;1 → ${F(1,'3 + 1')} = 25%</div>
+<p><b>The only real difference is the bottom.</b> The ratio compares your call with the pot <b>before</b> you call. The percentage puts your call over the pot <b>after</b> you call, so your call shows up on top and on the bottom.</p>
+<p><b>Use whichever matches how you think about your draw.</b> If you think in drawing odds (“my flush draw is about 4 to 1”), compare them with the pot odds. If you think in equity (the rule of 2 and 4), compare it with the break-even %. Never compare a ratio with a percentage.</p>`,
+ex:`<p>Pot $100, villain bets $50: ${F('$50','$100 + $50 + $50')} = ${F(50,200)} = <b>25%</b>.</p><p>Same price as pot odds of 3&nbsp;:&nbsp;1, written as a percentage.</p>`,
+q:{p:`The pot is ${$m(90)} and villain bets ${$m(60)}. How often do you need to win to call?`,o:['20%','29%','33%','40%'],a:1,w:`${F('$60','$90 + $60 + $60')} = ${F(60,210)} ≈ 29%.`}},
+{u:1,t:['Call or','fold?'],b:`<p>Now put the two halves together. Compare your ${TM('equity')} (from your outs) with the <b>break-even %</b> (from the bet):</p><p style="font-size:16px">(Or compare your drawing odds with the pot odds, ratio to ratio. Same answer either way.)</p><ul><li>Equity higher → calling makes money</li><li>Equity lower → fold, unless implied odds make up the gap (next module)</li></ul><p>This is the decision that matters most at the table. Practice it on real deals in the <b>Call or Fold</b> game.</p><a class="cta" href="#play">Try it on real hands →</a>`,
+ex:`<p>Turn, flush draw: about 19.6%. Villain bets $100 into $100. You need ${F(100,300)} = 33%.</p><p>19.6% &lt; 33%, so on pot odds alone this is a <b>fold</b>.</p>`,
+q:{p:`Turn, open-ender (8 outs ≈ 17%). Villain bets ${$m(20)} into ${$m(100)}. Call or fold?`,o:['Call','Fold'],a:0,w:`You need ${F(20,140)} ≈ 14%, and you have about 17%. The small bet gives you a profitable call.`}},
+{u:1,t:['The bet-size','cheat sheet'],b:`<p>Here's a shortcut: the break-even % only depends on how big the bet is <b>compared to the pot</b>, not on the dollar amounts. Call that ratio <b>b</b>:</p><div class="eq"><b>b</b> = ${F('bet','pot')}</div><p>A half-pot bet is b = ½ (or 0.5), a pot-size bet is b = 1, and a 2× overbet is b = 2. Then:</p><div class="eq">Break-even % = ${F('b','1 + 2b')}</div><h3>Where it comes from</h3><p>Start with the dollar version, ${F('bet','pot + 2 × bet')}, and divide the top and bottom by the pot. Bet ÷ pot becomes b and pot ÷ pot becomes 1:</p><div class="eq">${F('bet','pot + 2 × bet')} = ${F('b','1 + 2b')}</div><p>The pot cancels out, which is why only the bet's size compared to the pot matters.</p><h3>Memorize these</h3><div class="rows" id="sizeRows"></div><p>Memorize this table. Then you only have to work out your equity at the table.</p>`,
+ex:`<p>Villain bets $60 into $90, which is ⅔ of the pot: ${F('$60','$90 + $60 + $60')} = ${F(60,210)} ≈ <b>29%</b>, the same as the table says for any ⅔-pot bet.</p><p>A flush draw on the turn (19.6%) can't call that on pot odds alone.</p>`,
+q:{p:`Villain bets ¾ of the pot. What's your break-even %?`,o:['25%','30%','33%','43%'],a:1,w:`${F('0.75','1 + 1.5')} = ${F(0.75,2.5)} = 30%.`}},
+{u:2,t:['Implied','odds'],b:`<p>When pot odds say fold, the money you win on <b>later ${TM('street','streets')} when you hit</b> can make the call right. Work backward to the final pot you'd need:</p><div class="eq">Final pot needed = ${F('your call','your equity')}</div><p>Why? To break even, your equity times the final pot has to pay back your call. Write your equity as a decimal (19.6% = 0.196).</p><p>Subtract what will already be in the pot after you call. The rest is what you must win later.</p><p>Implied odds are best when stacks are deep, your draw is well hidden, and your opponent pays off. They're worst when the draw is obvious, like a third flush card hitting the board.</p>`,
+ex:`<p>Turn, flush draw (19.6%). Pot $100, villain bets $50, so the pot is $200 after you call.</p><p>Final pot needed: ${F('$50','0.196')} ≈ $255. You need to win about <b>$55 more</b> on the river when you hit.</p>`,
+q:{p:`Turn, open-ender (17.4%). The pot is ${$m(60)} and villain bets ${$m(30)}. About how much more must you win on the river when you hit?`,o:['$12','$30','$52','$90'],a:2,w:`The pot is $120 after you call. Final pot needed: ${F('$30','0.174')} ≈ $172. $172 − $120 ≈ $52 more.`}},
+{u:2,t:['Reverse implied','odds'],b:`<p>This is the flip side: hands that <b>win small pots and lose big ones</b>. You hit your draw, but someone has a better version and you pay them off.</p><ul><li>The low end of a straight</li><li>A flush that isn't the ${TM('nuts','nut flush')}</li><li>Top pair with a weak ${TM('kicker')}</li></ul><p>When reverse implied odds are bad, count fewer outs or play the pot smaller.</p>`,
+ex:`<p>${C('7h 6h')} on ${C('Ah Jh 3c')}: any heart gives you a flush, but every bigger heart beats you. When the flush comes and a big bet follows, you're often the one paying off.</p>`,
+q:{p:`Which draw has the worst reverse implied odds?`,o:['A♥K♥ on Q♥7♥2♣','Q♠J♠ on 10♦9♣2♥','8♣7♣ on 6♦5♠2♥','7♥6♥ on A♥J♥3♣'],a:3,w:`7♥6♥ makes a low flush that loses to any bigger heart. A♥K♥ draws to the nut flush, and Q♠J♠ and 8♣7♣ draw to mostly strong straights.`}},
+{u:3,t:['Expected value','(EV)'],b:`<p><b>EV</b> is what a decision earns on average if you repeated it many times:</p><div class="eq">EV = (win % × amount won) − (lose % × amount lost)</div><p>When you call, the amount won is everything already in the middle, and the amount lost is your call.</p><p>Positive EV makes money over time, even when this particular hand loses.</p>`,
+ex:`<p>River: the pot is $150 after villain's $50 bet, and you win 30% of the time when you call.</p><p>EV = 0.30 × $150 − 0.70 × $50 = $45 − $35 = <b>+$10</b>.</p>`,
+q:{p:`The pot is ${$m(120)} after villain's bet. You call ${$m(40)} and win 20% of the time. What's the EV of calling?`,o:['+$8','−$8','+$16','−$16'],a:1,w:`0.20 × $120 − 0.80 × $40 = $24 − $32 = −$8. Fold.`}},
+{u:3,t:['EV of a','bluff'],b:`<p>A ${TM('bluff')} wins the pot when villain folds and loses your bet when villain calls:</p><div class="eq">EV = fold % × pot − call % × bet</div><p>Set EV to zero and you get how often villain must fold:</p><div class="eq">Break-even fold % = ${F('bet','pot + bet')}</div>`,
+ex:`<p>You bluff $50 into $100. It needs ${F(50,150)} = 33% folds.</p><p>If villain folds 40%: 0.40 × $100 − 0.60 × $50 = <b>+$10</b>.</p>`,
+q:{p:`You bluff ${$m(75)} into a pot of ${$m(75)}. How often must villain fold for you to break even?`,o:['33%','43%','50%','60%'],a:2,w:`${F('$75','$75 + $75')} = 50%. A pot-size bluff has to work half the time.`}},
+{u:3,t:['Minimum defense','frequency'],b:`<p><b>MDF</b> is the bluffer's math turned around. To keep villain from profiting by bluffing with any two cards, you have to continue (call or raise) with at least this share of your ${TM('range')}:</p><div class="eq">MDF = ${F('pot','pot + bet')}</div><p><b>Live adjustment:</b> most low-stakes players don't bluff enough with big bets, so folding more than MDF is usually fine against them. Against small bets, defend closer to MDF.</p>`,
+ex:`<p>$50 into $100: ${F(100,150)} = <b>67%</b>. Fold more than a third of your hands here and a bluff with any two cards makes money.</p>`,
+q:{p:`Villain overbets ${$m(100)} into ${$m(50)}. What's your MDF?`,o:['33%','50%','67%','75%'],a:0,w:`${F('$50','$50 + $100')} = 33%. Big bets let you fold a lot.`}},
+{u:3,t:['Bluff-to-value','ratio'],b:`<p>When you bet a ${TM('polar','polarized range')} on the river (strong hands and bluffs), choose the mix so villain's ${TM('catcher','bluff-catchers')} make the same money calling or folding:</p><div class="eq">Share of bluffs = ${F('bet','pot + 2 × bet')}</div><p>Or, with <b>b</b> = ${F('bet','pot')} (from lesson 9):</p><div class="eq">Share of bluffs = ${F('b','1 + 2b')}</div><p>That's the same number as villain's break-even %. Bigger bets get to include more bluffs.</p>`,
+ex:`<p>Pot-size bet (b = 1): ${F(1,'1 + 2 × 1')} = ${F(1,3)} ≈ 33% bluffs, or 1 bluff for every 2 ${TM('value','value hands')}.</p><p>Half-pot bet (b = 0.5): ${F('0.5','1 + 2 × 0.5')} = ${F('0.5',2)} = 25%, or 1 bluff for every 3 value hands.</p><p><b>Live adjustment:</b> low-stakes ${TM('pool','player pools')} call too much, so bluff less and value-bet more.</p>`,
+q:{p:`You bet 2× the pot on the river. What share of your bets should be bluffs?`,o:['25%','33%','40%','50%'],a:2,w:`A 2× pot bet means b = 2. ${F('2','1 + 2 × 2')} = ${F(2,5)} = 40%. That's 2 bluffs for every 3 value hands.`}}
+];
+const DRAWS=[
+['Pair → set',2,'Set-mining','You hold a pocket pair (two cards of the same rank) and need the board to bring the third one.','5s 5d','Kh 9c 2s','Only two 5s are left in the deck.'],
+['Gutshot',4,'Inside straight draw','You have four cards to a straight with a gap in the middle. Only one rank fills the gap.','9c 8d','Jh 7s 2c','You need exactly a 10 for J-10-9-8-7. Four 10s = 4 outs.'],
+['Two overcards',6,'Overs','Both your cards are higher than every card on the board, so pairing either one likely gives you top pair.','Ac Kd','9h 6s 2c','Three aces + three kings = 6 outs (if top pair is good enough to win).'],
+['Open-ender',8,'Open-ended straight draw · OESD','Four cards in a row with room on both ends. A card on either end makes the straight.','9c 8d','7h 6s 2c','Any 5 (9-8-7-6-5) or any 10 (10-9-8-7-6): 4 + 4 = 8 outs.'],
+['Double gutshot',8,'Double belly-buster','Two different inside cards each complete a straight. It has as many outs as an open-ender, but it’s much harder to spot, for you and for your opponents.','Jc 9d','Kh Ts 7c','A queen makes K-Q-J-10-9. An 8 makes J-10-9-8-7. 4 + 4 = 8 outs.'],
+['Flush draw',9,'Four-flush','Four cards of the same suit between your hand and the board. Any card of that suit completes the flush.','9h 8h','Kh 4h 2c','13 hearts minus the 4 you can see = 9 outs.'],
+['Flush + gutshot',12,'Combo draw','A flush draw and an inside straight draw at once.','Ah 5h','4h 3c Kh','9 hearts, plus the three 2s that aren’t hearts (the 2♥ is already counted) = 12 outs.'],
+['Flush + open-ender',15,'Combo draw · monster draw','A flush draw and an open-ended straight draw together. On the flop it’s often a favorite even against a made hand.','Jh Th','9h 8c 2h','9 hearts, plus the six 7s and queens that aren’t hearts = 15 outs.']];
+const SIZES=[['¼ pot',.25],['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['¾ pot',.75],['Pot',1],['1½ pot',1.5],['2× pot',2]];
+
+let T=Object.assign({i:0,done:[]},LS.get('po.tut',{}));
+const saveT=()=>LS.set('po.tut',T);
+function drawMap(){
+  $('#map').innerHTML='<h2 class="maph">Lessons</h2>'+UNITS.map((u,ui)=>`<div class="unit" style="--c:${u.c}"><h3><i style="background:${u.c}"></i>${u.n}</h3><div class="dots">${L.map((l,i)=>l.u===ui?`<button class="dot${T.done.includes(i)?' done':''}${i===T.i?' cur':''}" data-i="${i}" aria-label="Lesson ${i+1}: ${l.t.join(' ')}">${i+1}</button>`:'').join('')}</div></div>`).join('')+`<p class="prog"><b>${T.done.length} of ${L.length}</b> lessons checked off</p>`;
+}
+function drawLesson(){
+  const l=L[T.i],u=UNITS[l.u];
+  $('#lesson').style.setProperty('--c',u.c);
+  $('#lesson').innerHTML=`<div class="lband"><span class="mono">MODULE ${l.u+1}<span class="un"> · ${u.n.toUpperCase()}</span></span><h2>${l.t[0]} <span class="hl" style="background:#fff">${l.t[1]}</span></h2><span class="num">${T.i+1}</span></div>
+  <div class="lbody">${l.b}<div class="ticket"><div class="tag mono">EXAMPLE</div><div class="tb">${l.ex}</div></div></div>
+  <div class="check"><span class="mono">QUICK CHECK</span><p class="qq">${l.q.p}</p><div class="opts">${l.q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div id="lfb"></div></div>`;
+  const dr=$('#drawRows');if(dr)dr.innerHTML=DRAWS.map(([n,v,aka,def,h,b,why])=>`<details><summary><span>${n}</span><div class="trk"><span style="width:${v/15*100}%"></span></div><b>${v}</b><span class="pl" aria-hidden="true">+</span></summary><div class="dx"><span class="aka">ALSO CALLED: ${aka.toUpperCase()}</span><p>${def}</p><p>Example: ${C(h)} on ${C(b)}</p><p><b>${why}</b></p></div></details>`).join('');
+  const orw=$('#oddsRows');if(orw)orw.innerHTML=[1,2,3,4,5,9].map(x=>`<div><span>${x} : 1</span><div class="trk"><span style="width:${100/(x+1)/50*100}%"></span></div><b>${Math.round(100/(x+1))}%</b></div>`).join('');
+  const rt=$('#ruleTbl');if(rt)rt.innerHTML='<tr><th>Draw</th><th>Flop ×4</th><th>Exact</th><th>Turn ×2</th><th>Exact</th></tr>'+[['Gutshot',4],['Open-ender',8],['Flush draw',9],['Flush + gutshot',12],['Flush + open-ender',15]].map(([nm,n])=>{const est=n>8?4*n-(n-8):4*n,ex=1-(47-n)*(46-n)/2162;return `<tr><td>${nm} (${n})</td><td>${est}%</td><td class="x">${(ex*100).toFixed(1)}%</td><td>${2*n}%</td><td class="x">${(n/46*100).toFixed(1)}%</td></tr>`}).join('');
+  const sr=$('#sizeRows');if(sr)sr.innerHTML=SIZES.map(([n,b])=>{const v=b/(1+2*b);return `<div><span>${n}</span><div class="trk"><span style="width:${v/.4*100}%"></span></div><b>${pct(v)}</b></div>`}).join('');
+  $('#prev').disabled=T.i===0;
+  $('#next').textContent=T.i===L.length-1?'Go to the trainer →':'Next lesson →';
+  drawMap();centerCur();
+}
+$('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const l=L[T.i],i=+b.dataset.o,ok=i===l.q.a;
+  document.querySelectorAll('#lesson .opt').forEach((x,j)=>{x.disabled=true;if(j===l.q.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+  $('#lfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'Nailed it':'Not quite'}</h3><p>${l.q.w}</p></div>`;
+  if(ok)confetti(b);
+  if(!T.done.includes(T.i)){T.done.push(T.i);saveT();drawMap()}
+});
+function arrows(){const m=$('#map'),max=m.scrollWidth-m.clientWidth;const can=max>4&&getComputedStyle(m).display==='flex';
+  $('#arrL').hidden=!can||m.scrollLeft<8;$('#arrR').hidden=!can||m.scrollLeft>max-8;$('#swipe').style.visibility=can?'visible':'hidden'}
+function centerCur(){const m=$('#map'),d=m.querySelector('.dot.cur');if(d&&getComputedStyle(m).display==='flex')m.scrollTo({left:Math.max(0,d.offsetLeft-m.clientWidth/2+22)});arrows()}
+$('#map').addEventListener('scroll',arrows,{passive:true});
+addEventListener('resize',arrows);
+$('#arrL').addEventListener('click',()=>{const m=$('#map');m.scrollBy({left:-m.clientWidth*.7})});
+$('#arrR').addEventListener('click',()=>{const m=$('#map');m.scrollBy({left:m.clientWidth*.7})});
+$('#map').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;T.i=+b.dataset.i;saveT();drawLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#prev').addEventListener('click',()=>{if(T.i>0){T.i--;saveT();drawLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})}});
+$('#next').addEventListener('click',()=>{if(T.i===L.length-1){location.hash='train';return}T.i++;saveT();drawLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})});
+
+/* ---------- trainer ---------- */
+const SPOTS=[
+{h:'9h 8h',b:'Kh 4h 2c',n:9,ask:'How many outs to a flush?',w:'13 hearts minus the 4 you can see = 9.',miss:[[13,'That counts every heart in the deck. Subtract the 4 you can already see.'],[11,'Subtract all 4 visible hearts (2 in your hand, 2 on the board): 13 − 4 = 9.'],[8,null]]},
+{h:'9c 8d',b:'7h 6s 2c',n:8,ask:'How many outs to a straight?',w:'Any 5 or any 10: 4 + 4 = 8.',miss:[[4,'That counts only one end. An open-ender completes on either end: a 5 or a 10.'],[6,null],[9,null]]},
+{h:'9c 8d',b:'Jh 7s 2c',n:4,ask:'How many outs to a straight?',w:'Only a 10 fills the gutshot: 4 outs.',miss:[[8,'That’s the count for an open-ender. With J-9-8-7 there’s a gap, and only a 10 fills it.'],[3,'All four 10s are still unseen, so all four count.'],[6,null]]},
+{h:'9h 8h',b:'7h 6c 2h',n:15,ask:'How many outs to a flush or straight?',w:'9 hearts, plus the 5s and 10s that aren’t hearts (6) = 15.',miss:[[17,'Two of the straight cards are hearts you already counted as flush outs. Don’t count them twice.'],[9,'That’s only the flush. The 5s and 10s that aren’t hearts add 6 more.'],[8,'That’s only the straight. Add the 9 hearts, minus the 2 you’d count twice.']]},
+{h:'Ac Kd',b:'9h 6s 2c',n:6,ask:'How many outs to top pair or better?',w:'Three aces and three kings = 6.',miss:[[8,'You hold one ace and one king, so only 3 of each are left: 3 + 3 = 6.'],[3,'That counts only one overcard. Both an ace and a king give you top pair: 3 + 3.'],[4,null]]},
+{h:'5s 5d',b:'Kh 9c 2s',n:2,ask:'How many outs to a set?',w:'Two fives left in the deck.',miss:[[4,'There are four 5s in the deck, but you hold two of them.'],[3,'You hold two 5s, so only 2 are left.'],[1,null]]},
+{h:'Ac Qd',b:'Jh Ts 4c',n:10,ask:'How many outs to a straight or a pair of aces or queens?',w:'Four kings for the straight, plus three aces and three queens = 10.',miss:[[4,'That’s only the kings for the straight. Pairing your ace or queen adds 6 more.'],[6,'That’s only your overcards. Add the four kings for the straight.'],[12,'You hold an ace and a queen, so only 3 of each are left: 4 + 3 + 3 = 10.']]},
+{h:'7s 7d',b:'7h Kc 2s',n:7,ask:'How many outs to a full house or quads by the turn?',w:'Three kings, three deuces and the last 7 = 7.',miss:[[6,'Don’t forget the last 7 for quads: 3 kings + 3 deuces + 1 seven.'],[1,'The last 7 gives quads, but pairing the board (a king or a deuce) also makes a full house.'],[9,null]]},
+{h:'Ah 5h',b:'4h 3c Kh',n:12,ask:'How many outs to a flush or straight?',w:'9 hearts, plus the three 2s that aren’t hearts = 12.',miss:[[13,'The 2♥ is both a flush card and a straight card. Count it once.'],[9,'That’s only the flush. Any 2 that isn’t a heart also makes the wheel.'],[4,'That’s only the straight. Add the 9 hearts.']]},
+{h:'Jc 9d',b:'Kh Ts 7c',n:8,ask:'How many outs to a straight?',w:'A queen (K-Q-J-10-9) or an 8 (J-10-9-8-7): 4 + 4 = 8, a double gutshot.',miss:[[4,'There are two different gaps that work here: a queen or an 8.'],[6,null],[12,null]]},
+{h:'Kd Qd',b:'Jd Tc 3d',n:15,ask:'How many outs to a flush or straight?',w:'9 diamonds, plus the aces and 9s that aren’t diamonds (6) = 15.',miss:[[17,'Two of the aces and 9s are diamonds you already counted. Don’t count them twice.'],[9,'That’s only the flush. The aces and 9s that aren’t diamonds add 6.'],[8,'That’s only the straight. Add the 9 diamonds, minus the 2 overlap.']]},
+{h:'6c 5c',b:'Kc 8c 2h',n:9,ask:'How many outs to a flush?',w:'13 clubs minus the 4 you can see = 9.',miss:[[13,'That counts every club in the deck. Subtract the 4 you can already see.'],[11,'Subtract all 4 visible clubs: 13 − 4 = 9.'],[8,'That’s the open-ender count. Flush draws have 9 outs.']]}];
+const remap=(s,m)=>s.split(' ').map(c=>c[0]+m[c[1]]).join(' ');
+const POT=()=>5*(8+Math.floor(Math.random()*40));
+const BSZ=[.25,1/3,.5,2/3,.75,1,1.5,2];
+const BET=P=>Math.max(5,Math.round(P*pick(BSZ)/5)*5);
+const fr=x=>(Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'')+' : '+'1';
+const KIND={
+pct:{fmt:x=>Math.round(x)+'%',ok:1.5,close:4,suf:'%'},
+ratio:{fmt:fr,ok:.15,close:.5,suf:': 1'},
+usd:{fmt:x=>'$'+Math.round(x),pre:'$'},
+ev:{fmt:x=>sign(x),ok:2.5,close:8,pre:'$',signed:true},
+count:{fmt:x=>String(Math.round(x)),ok:0,close:1,suf:'outs'}};
+const TIPS={
+outs:['Count your outs on every flop you call. Most players guess; you won’t.','Count risky outs as half: a straight card that also puts three of a suit on the board isn’t clean.','Know these by heart: gutshot 4, open-ender 8, flush draw 9, flush + open-ender 15.'],
+eq:['Use × 4 on the flop only when you’re all-in. Facing more betting, you’re buying one card: use × 2.','Each out is worth about 2% for every card still to come.','With more than 8 outs, × 4 runs high: subtract the outs over 8.'],
+odds:['Drawing odds are said misses to hits. A flush draw on the turn is about 4 to 1.','On the turn: flush draw ≈ 4 to 1, open-ender ≈ 5 to 1, gutshot ≈ 10½ to 1.'],
+ratio:['Pot odds count everything in the middle, including villain’s bet, against your call.','A ½-pot bet lays you 3 to 1. A pot-size bet lays you 2 to 1.'],
+be:['Bet-size cheat sheet: ⅓ pot needs 20%, ½ pot 25%, ⅔ pot 29%, pot 33%.','Your own call always goes in the bottom of the fraction.'],
+decide:['A flush draw on the turn (about 20%) can call roughly a ⅓-pot bet on pot odds alone.','Facing a big bet with only a draw? Fold, unless implied odds make up the gap.'],
+implied:['Implied odds are best when your draw is hidden (a gutshot) and worst when it’s obvious (a third flush card).','Live players pay off big with top pair. That’s where your implied odds come from.'],
+ev:['Judge a call by its EV, not by whether it won this time.','A losing-EV call that gets there is still a bad call.'],
+bluff:['A ⅓-pot bluff only needs to work 25% of the time. Small bluffs are cheap.','Low-stakes players fold too little to big bluffs. Pick spots where their range is weak.'],
+mdf:['Live players rarely bluff big river bets, so folding more than MDF is usually fine.','Against small bets, defend closer to MDF. Those are the bets people bluff with.'],
+share:['Pot-size river bet: 1 bluff for every 2 value hands. Half-pot: 1 for every 3.','Low-stakes pools call too much: bluff less, value-bet more.']};
+const GEN={
+outs(){const s=pick(SPOTS),p=shuffle(['s','h','d','c']),m={s:p[0],h:p[1],d:p[2],c:p[3]};
+  return{k:'outs',u:0,cat:'Count the outs',kind:'count',ans:s.n,cands:s.miss.concat([[s.n+2,null],[s.n-2,null],[s.n+3,null]]).filter(c=>c[0]>0),q:`You hold ${C(remap(s.h,m))} on ${C(remap(s.b,m))}. ${s.ask}`,ex:s.w};},
+eq(){const n=pick([2,4,5,6,8,9,10,12,15]),flop=Math.random()<.5;
+  const est=flop?(n>8?4*n-(n-8):4*n):2*n;const ex=flop?1-(47-n)*(46-n)/(47*46):n/46;
+  const cands=flop?[[2*n,'That’s the turn shortcut (× 2). With two cards to come, use × 4.']].concat(n>8?[[4*n,'Right idea, but with more than 8 outs, subtract the extra: outs × 4 − (outs − 8).']]:[]).concat([[n,'That’s just your number of outs. Multiply by 4 to turn outs into a percentage.']])
+    :[[4*n,'That’s the flop shortcut (× 4). With one card to come, use × 2.'],[n,'That’s just your number of outs. Multiply by 2 to turn outs into a percentage.']];
+  return{k:'eq',u:0,cat:'Rule of 2 and 4',kind:'pct',ans:est,alt:[ex*100],cands:cands.concat([[3*n,null],[est+10,null]]),
+  q:flop?`You're ${TM('allin')} on the flop with <b>${n} outs</b>, so you'll see the turn and river. Using the rule of 4, about what's your equity?`:`You have <b>${n} outs</b> on the turn. Using the rule of 2, about what's your chance to hit on the river?`,
+  ex:flop?`${n} × 4 = ${4*n}%${n>8?`, minus ${n-8} for having more than 8 outs = ${est}%`:''}. The exact figure is 1 − ${F(`${47-n} × ${46-n}`,'47 × 46')} ≈ ${(ex*100).toFixed(1)}%.`:`${n} × 2 = ${est}%. Exact: ${F(n,46)} ≈ ${(ex*100).toFixed(1)}%.`};},
+odds(){const n=pick([4,6,8,9,12,15]),ans=(46-n)/n;
+  return{k:'odds',u:0,cat:'Drawing odds',kind:'ratio',ans,cands:[[46/n,'Only the misses go on the left: 46 − outs, not all 46 unseen cards.'],[(47-n)/n,'On the turn there are 46 unseen cards, not 47.'],[n/(46-n),'That’s flipped. Drawing odds are said misses first, then hits.'],[ans*2,null]],
+  q:`You have <b>${n} outs</b> on the turn. What are your odds of hitting the river?`,ex:`${46-n} misses to ${n} hits: ${F(46-n,n)} ≈ ${fr(ans)}.`};},
+ratio(){const P=POT(),B=BET(P),ans=(P+B)/B;
+  return{k:'ratio',u:1,cat:'Pot odds ratio',kind:'ratio',ans,cands:[[P/B,'You left villain’s bet out. Pot odds count everything in the middle: pot + bet.'],[(P+2*B)/B,'That counts your own call on the left. Pot odds compare what’s out there now to what you have to call.'],[B/(P+B),'That’s flipped. Say the money in the middle first, then your call.'],[ans+1,null]],
+  q:`The pot is ${$m(P)} and villain bets ${$m(B)}. What pot odds are you getting?`,ex:`$${P} + $${B} = $${P+B} in the middle against a $${B} call: ${F(P+B,B)} = ${fr(ans)}.`};},
+be(){const P=POT(),B=BET(P),ans=100*B/(P+2*B);
+  return{k:'be',u:1,cat:'Break-even %',kind:'pct',ans,cands:[[100*B/(P+B),'Your own call belongs in the bottom too: pot + bet + your call.'],[100*B/P,'The bottom should be the whole pot after you call, not just the starting pot.'],[100*P/(P+B),'That’s the MDF formula (pot on top). For a call, your call goes on top.'],[100*(P+B)/(P+2*B),'That’s the share of the final pot you’d win. Flip it: your call goes on top.'],[ans+8,null]],
+  q:`The pot is ${$m(P)} and villain bets ${$m(B)}. How often must your call win to break even?`,ex:`${F('$'+B,`$${P} + $${B} + $${B}`)} = ${F(B,P+2*B)} ≈ ${Math.round(ans)}%.`};},
+decide(){let n,P,B,eq,need;do{n=pick([4,8,9,12,15]);P=POT();B=BET(P);eq=n/46;need=B/(P+2*B)}while(Math.abs(eq-need)<.03);
+  const call=eq>need,E=Math.round(eq*100),N=Math.round(need*100);
+  return{k:'decide',u:1,cat:'Call or fold',kind:'choice',opts:['Call','Fold'],a:call?0:1,
+  msgs:[`Your draw hits about ${E}% of the time, but this bet needs ${N}%. Calling here loses money over time.`,`You need only ${N}% and your draw hits about ${E}%. Folding gives up a profitable call.`],
+  q:`Turn. You have <b>${n} outs</b>. The pot is ${$m(P)} and villain bets ${$m(B)}. On pot odds alone, call or fold?`,
+  ex:`Your equity: ${F(n,46)} ≈ ${E}%. You need ${F(B,P+2*B)} ≈ ${N}%. ${call?'Equity is higher: call.':'Equity is lower: fold (unless implied odds cover the gap).'}`};},
+implied(){let n,P,B,eq,X;do{n=pick([4,8,9]);P=POT();B=BET(P);eq=n/46;X=B/eq-(P+2*B)}while(X<10);
+  const ans=X,R=Math.round(X);
+  return{k:'implied',u:2,cat:'Implied odds',kind:'usd',ans,ok:Math.max(3,X*.06),close:Math.max(8,X*.2),
+  cands:[[B/eq,`That’s the whole final pot you need. Subtract what’s already in it after you call ($${P+2*B}).`],[B/eq-(P+B),`Count your own call too: the pot after you call is $${P+2*B}, not $${P+B}.`],[X/2,null],[X*1.6,null]],
+  q:`Turn. You have <b>${n} outs</b> (${(eq*100).toFixed(1)}%). The pot is ${$m(P)} and villain bets ${$m(B)}. About how much more must you win on the river when you hit to make this call break even?`,
+  ex:`The pot is $${P+2*B} after you call. Final pot needed: ${F('$'+B,eq.toFixed(3))} ≈ $${Math.round(B/eq)}. $${Math.round(B/eq)} − $${P+2*B} ≈ $${R} more.`};},
+ev(){const P=POT(),Cc=BET(P),e=pick([.15,.2,.25,.3,.35,.4,.45]),a1=Math.round(e*P),a2=Math.round((1-e)*Cc),ans=a1-a2;
+  return{k:'ev',u:3,cat:'EV of a call',kind:'ev',ans,cands:[[-ans,'The sign is flipped. Win % × pot is your gain; lose % × call is your loss.'],[Math.round(e*(P+Cc))-a2,'When you win, you gain only what was already in the middle. Don’t add your own call to the winnings.'],[a1,'You left out the losses: subtract lose % × your call.'],[a1-Math.round(e*Cc),'Multiply your call by the lose %, not the win %.'],[ans+Math.round(Cc/2),null]],
+  q:`River. The pot is ${$m(P)} after villain's bet. You call ${$m(Cc)} and win ${Math.round(e*100)}% of the time. What's the EV of calling?`,
+  ex:`${e} × $${P} − ${(1-e).toFixed(2)} × $${Cc} ≈ $${a1} − $${a2} = ${sign(ans)}. ${ans>=0?'A profitable call.':'Losing call: fold.'}`};},
+bluff(){const P=POT(),B=BET(P),ans=100*B/(P+B);
+  return{k:'bluff',u:3,cat:'Bluff break-even',kind:'pct',ans,cands:[[100*B/(P+2*B),'That’s the caller’s break-even. A bluff risks the bet to win the pot: bet ÷ (pot + bet).'],[100*P/(P+B),'That’s MDF, how often villain must continue. You want how often he folds, with the bet on top.'],[100*B/P,'The bottom should be pot + bet, not just the pot.'],[ans+9,null]],
+  q:`You ${TM('bluff')} ${$m(B)} into ${$m(P)}. How often must villain fold for you to break even?`,ex:`${F('$'+B,`$${P} + $${B}`)} = ${F(B,P+B)} ≈ ${Math.round(ans)}%.`};},
+mdf(){const P=POT(),B=BET(P),ans=100*P/(P+B);
+  return{k:'mdf',u:3,cat:'MDF',kind:'pct',ans,cands:[[100*B/(P+B),'That’s how often a bluff needs to work. MDF is the flip side: pot on top.'],[100*B/(P+2*B),'That’s the caller’s break-even %. MDF is pot ÷ (pot + bet).'],[100*(P+B)/(P+2*B),null],[ans-9,null]],
+  q:`Villain bets ${$m(B)} into ${$m(P)}. What's your minimum defense frequency?`,ex:`${F('$'+P,`$${P} + $${B}`)} = ${F(P,P+B)} ≈ ${Math.round(ans)}%. Live, most players under-bluff big bets, so folding a bit more than this is usually fine.`};},
+share(){const f=pick([[.25,'¼-pot'],[1/3,'⅓-pot'],[.5,'½-pot'],[2/3,'⅔-pot'],[.75,'¾-pot'],[1,'pot-size'],[1.5,'1½× pot'],[2,'2× pot']]),b=f[0],ans=100*b/(1+2*b);
+  return{k:'share',u:3,cat:'Bluff share',kind:'pct',ans,cands:[[100*b/(1+b),'That’s how often a bluff needs folds. The bluff share uses 1 + 2b in the bottom.'],[100/(1+b),'That’s MDF. The bluff share is b ÷ (1 + 2b).'],[ans+10,null],[ans-7,null]],
+  q:`You make a ${f[1]} bet on the river with a ${TM('polar','polarized range')}. What share of your bets should be bluffs?`,ex:`b = ${+b.toFixed(3)}, so ${F('b','1 + 2b')} ≈ ${Math.round(ans)}%. Against low-stakes calling stations, bluff less than this.`};}};
+function prep(q){
+  if(q.kind==='choice')return q;
+  const K=KIND[q.kind],fmt=K.fmt;q.ok=q.ok??K.ok;q.close=q.close??K.close;
+  const out=[{v:q.ans,m:null,c:true}];
+  for(const [v,m] of q.cands)if(out.length<4&&isFinite(v)&&(K.signed||v>0)&&!out.some(o=>fmt(o.v)===fmt(v)))out.push({v,m});
+  let k=1;while(out.length<4){const v=K.signed?q.ans+k*7*(k%2?1:-1):q.kind==='count'?q.ans+k+1:q.ans*(1+k*.37)+k;if((K.signed||v>0)&&!out.some(o=>fmt(o.v)===fmt(v)))out.push({v,m:null});k++}
+  shuffle(out);q.opts=out.map(o=>fmt(o.v));q.vals=out.map(o=>o.v);q.msgs=out.map(o=>o.m);q.a=out.findIndex(o=>o.c);return q;
+}
+const CATS=[['Outs & equity',0,['outs','eq','odds']],['Pot odds',1,['ratio','be','decide']],['Implied odds',2,['implied']],['EV & bluffs',3,['ev','bluff','mdf','share']]];
+const S=Object.assign({on:[true,true,true,true]},LS.get('po.set',{}));
+const ST=Object.assign({n:0,c:0,s:0,best:0},LS.get('po.stats',{}));
+let Q=null,qn=0,done=false;
+function drawCats(){$('#cats').innerHTML=CATS.map(([n,u],i)=>`<button class="chip" style="--c:${UNITS[u].c}" data-c="${i}" aria-pressed="${!!S.on[i]}">${n}</button>`).join('')}
+function drawStats(){$('#sC').textContent=`${ST.c} / ${ST.n}`;$('#sS').textContent=`${ST.s} · ${ST.best}`}
+function newQ(){const pool=CATS.filter((c,i)=>S.on[i]).flatMap(c=>c[2]);Q=prep(GEN[pick(pool.length?pool:['be'])]());qn++;done=false;
+  $('#qcard').style.setProperty('--c',UNITS[Q.u].c);$('#qcat').textContent=Q.cat.toUpperCase();$('#qnum').textContent='Q'+qn;
+  $('#qtext').innerHTML=Q.q;$('#qfb').innerHTML='';
+  $('#tipT').textContent='Live table tip · '+Q.cat;$('#tipB').textContent=pick(TIPS[Q.k]);
+  $('#qopts').innerHTML=Q.opts.map((o,i)=>`<button class="opt" data-q="${i}">${o}</button>`).join('');
+}
+function finish(st,msg,from){
+  done=true;const ok=st==='ok';
+  ST.n++;if(ok){ST.c++;ST.s++;ST.best=Math.max(ST.best,ST.s)}else ST.s=0;LS.set('po.stats',ST);drawStats();
+  const head=ok?(ST.s>0&&ST.s%5===0?`${ST.s} in a row!`:'Correct'):st==='close'?'So close':'Not quite';
+  $('#qfb').innerHTML=`<div class="fb ${st}"><h3>${head}</h3>${msg&&!ok?`<p class="why"><b>What probably happened:</b> ${msg}</p>`:''}<p>${Q.ex}</p></div><div class="lnav" style="margin-top:16px"><span></span><button class="btn" id="qnext" style="background:var(--p)">Next question →</button></div>`;
+  if(ok)confetti(from,ST.s%5===0?36:14);
+  $('#qnext').focus({preventScroll:true});
+}
+$('#qopts').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled||done)return;const i=+b.dataset.q,ok=i===Q.a;
+  const close=!ok&&Q.kind!=='choice'&&Q.close>0&&Math.abs(Q.vals[i]-Q.vals[Q.a])<=Q.close&&!Q.msgs[i];
+  document.querySelectorAll('#qopts .opt').forEach((x,j)=>{x.disabled=true;if(j===Q.a)x.classList.add('ok');else if(j===i)x.classList.add(close?'close':'no')});
+  finish(ok?'ok':close?'close':'no',ok?null:Q.msgs[i]||(close?'You’re within a few points. Probably rounding or a small arithmetic slip.':null),b);
+});
+$('#qfb').addEventListener('click',e=>{if(e.target.id==='qnext')newQ()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;S.on[i]=!S.on[i];if(!S.on.some(Boolean))S.on[i]=true;LS.set('po.set',S);drawCats();newQ()});
+$('#reset').addEventListener('click',()=>{Object.assign(ST,{n:0,c:0,s:0,best:0});LS.set('po.stats',ST);drawStats()});
+addEventListener('keydown',e=>{if($('#v-train').hidden||e.target.closest('input,textarea'))return;const n=+e.key;
+  const btns=document.querySelectorAll('#qopts .opt');if(n>=1&&n<=btns.length&&!done){btns[n-1].click();e.preventDefault()}
+  else if(e.key==='Enter'&&done&&document.activeElement!==$('#qnext')){newQ();e.preventDefault()}});
+
+/* ---------- call or fold game ---------- */
+const RK='23456789TJQKA';
+const rv=c=>RK.indexOf(c[0]);
+const DECK=[...RK].flatMap(r=>[...'shdc'].map(s=>r+s));
+function straightIn(cards){const s=new Set(cards.map(rv));if(s.has(12))s.add(-1);for(let lo=-1;lo<=8;lo++){let ok=true;for(let k=0;k<5;k++)if(!s.has(lo+k)){ok=false;break}if(ok)return true}return false}
+function flushIn(cards){const n={};for(const c of cards){if(c[1]==='x')continue;n[c[1]]=(n[c[1]]||0)+1;if(n[c[1]]>=5)return true}return false}
+const CATN=['high card','a pair','two pair','three of a kind','a straight','a flush','a full house','four of a kind','a straight flush'];
+const PRIM=[0,1,2,1,1,5,2,1,1];
+function topStraight(rs){const s=new Set(rs);if(s.has(12))s.add(-1);for(let hi=12;hi>=3;hi--){let ok=true;for(let k=0;k<5;k++)if(!s.has(hi-k)){ok=false;break}if(ok)return hi}return null}
+function ev7(cards){
+  const cnt=Array(13).fill(0),suits={};
+  for(const c of cards){const r=rv(c);cnt[r]++;if(c[1]!=='x')(suits[c[1]]=suits[c[1]]||[]).push(r)}
+  let fl=null;for(const s in suits)if(suits[s].length>=5)fl=[...new Set(suits[s])].sort((a,b)=>b-a);
+  if(fl){const sf=topStraight(fl);if(sf!==null)return[8,sf]}
+  const q=[],t=[],p=[];for(let r=12;r>=0;r--){if(cnt[r]>=4)q.push(r);else if(cnt[r]===3)t.push(r);else if(cnt[r]===2)p.push(r)}
+  if(q.length)return[7,q[0]];
+  if(t.length&&(t.length>1||p.length))return[6,t[0],t.length>1?t[1]:p[0]];
+  if(fl)return[5,...fl.slice(0,5)];
+  const st=topStraight(cnt.map((n,r)=>n?r:null).filter(x=>x!==null));if(st!==null)return[4,st];
+  if(t.length)return[3,t[0]];
+  if(p.length>=2)return[2,p[0],p[1]];
+  if(p.length)return[1,p[0]];
+  return[0];
+}
+function beats(a,b){if(a[0]!==b[0])return a[0]>b[0];for(let i=1;i<=PRIM[a[0]];i++){const x=a[i]??-1,y=b[i]??-1;if(x!==y)return x>y}return false}
+const PLR={A:'aces',K:'kings',Q:'queens',J:'jacks',T:'tens',9:'nines',8:'eights',7:'sevens',6:'sixes',5:'fives',4:'fours',3:'threes',2:'twos'};
+function makeReads(hero,board){
+  const br=[...new Set(board.map(c=>c[0]))].sort((a,b)=>RK.indexOf(b)-RK.indexOf(a)),R={};
+  R.top={k:'top',desc:'top pair',ph:[br[0]+'x']};
+  if(br.length>=2)R.two={k:'two',desc:'two pair (the top two cards on the board)',ph:[br[0]+'x',br[1]+'x']};
+  const sr=br.filter(r=>!hero.some(h=>h[0]===r));if(sr.length){const r=pick(sr);R.set={k:'set',desc:`a set of ${PLR[r]}`,ph:[r+'x',r+'x']}}
+  const used=new Set([...hero,...board]),sc={};board.forEach(c=>sc[c[1]]=(sc[c[1]]||0)+1);
+  for(const s in sc)if(sc[s]>=3){const av=[...RK].reverse().filter(r=>!used.has(r+s)&&!board.some(b=>b[0]===r));if(av.length>=2)R.flush={k:'flush',desc:'a made flush',ph:[av[0]+s,av[1]+s]}}
+  const bv=new Set(board.map(rv)),brr=board.map(rv);
+  let combos=0;if(topStraight(brr)===null)for(let a=0;a<13;a++)for(let b=a;b<13;b++)if(topStraight([...brr,a,b])!==null)combos++;
+  if(combos>=3)for(let hi=12;hi>=3&&!R.straight;hi--){const miss=[];for(let k=0;k<5;k++){const v=hi-k,vv=v<0?12:v;if(!bv.has(vv))miss.push(vv)}
+    if(miss.length>=1&&miss.length<=2)R.straight={k:'straight',desc:'a straight',ph:miss.map(v=>RK[v]+'x')}}
+  return R;
+}
+function analyze(hero,board,read){
+  const all=[...hero,...board],seen=new Set(all),unseen=DECK.filter(c=>!seen.has(c)&&!read.ph.includes(c));
+  const Hc=ev7(all),Vc=ev7([...read.ph,...board]);
+  const o={clean:[],taint:[],dead:[],why:{},fl:[],st:[],Hc,Vc};
+  for(const c of unseen){const A=[...all,c],Bd=[...board,c],H1=ev7(A),V1=ev7([...read.ph,...Bd]);
+    if(flushIn(A)&&!flushIn(Bd)&&!flushIn(all))o.fl.push(c);
+    if(straightIn(A)&&!straightIn(Bd)&&!straightIn(all))o.st.push(c);
+    if(beats(H1,V1)){let t=null;
+      if(H1[0]===1)t='only gives you one pair, and villain could easily have two pair or better';
+      else if(H1[0]===4&&read.k!=='flush'&&read.k!=='straight'&&Bd.filter(x=>x[1]===c[1]).length>=3)t='puts three of one suit on the board, so a flush is possible';
+      if(t){o.taint.push(c);o.why[c]=t}else o.clean.push(c)}
+    else if(H1[0]>Hc[0]&&H1[0]>=2&&(hero.some(h=>h[0]===c[0])||(flushIn(A)&&!flushIn(Bd))||(straightIn(A)&&!straightIn(Bd))||(Hc[0]>=2&&H1[0]>=6))){o.dead.push(c);o.why[c]=V1[0]>Vc[0]||(V1[0]===Vc[0]&&beats(V1,Vc))?`improves you, but also gives villain ${CATN[V1[0]]}`:`improves you to ${CATN[H1[0]]}, which still loses to villain's ${CATN[Vc[0]].replace(/^an? /,'')}`}}
+  o.eff=o.clean.length+o.taint.length/2;o.all=o.clean.length+o.taint.length;
+  const names=[],brs=[...new Set(board.map(c=>c[0]))].sort((a,b)=>RK.indexOf(b)-RK.indexOf(a));
+  if(Hc[0]===1){const pr=RK[Hc[1]];if(hero[0][0]===hero[1][0])names.push(Hc[1]<RK.indexOf(brs[0])?'underpair':'overpair');else{const i=brs.indexOf(pr);names.push(i===0?'top pair':i===brs.length-1?'bottom pair':'middle pair')}}
+  else if(Hc[0]===2)names.push('two pair');else if(Hc[0]===3)names.push(hero[0][0]===hero[1][0]?'a set':'trips');
+  if(o.fl.length)names.push('flush draw');
+  const sr=[...new Set(o.st.map(c=>c[0]))];
+  if(sr.length===1)names.push('gutshot');
+  else if(sr.length===2){const v=sr.map(r=>RK.indexOf(r)),lo=v.map(x=>x===12?-1:x);const open=Math.abs(v[0]-v[1])===5||Math.abs(lo[0]-lo[1])===5;names.push(open?'open-ended straight draw':'double gutshot')}
+  else if(sr.length>2)names.push('straight draw');
+  if(Hc[0]===0&&hero.every(h=>rv(h)>RK.indexOf(brs[0])))names.push('two overcards');
+  o.names=names;return o;
+}
+const STREETS={turn:['Turn','One card to come'],allin:['Flop · all-in','Two cards to come, no more betting'],flopbet:['Flop','Facing a bet, more betting can follow']};
+const G=Object.assign({mode:'guided',st:{turn:true,allin:true,flopbet:true},imp:true},LS.get('po.game',{}));
+const GS=Object.assign({hands:0,right:0,ev:0,steps:0,stepsRight:0},LS.get('po.gstats',{}));
+const r5=x=>Math.max(5,Math.round(x/5)*5);
+const FAM=[['draw',50],['pair',30],['set',10],['two',10]];
+const RW={draw:[['top',75],['two',12],['set',13]],pair:[['top',65],['two',35]],set:[['flush',30],['straight',30],['set',40]],two:[['flush',25],['straight',25],['two',30],['set',20]]};
+const wpick=l=>{const tot=l.reduce((s,x)=>s+x[1],0);let r=Math.random()*tot;for(const x of l){r-=x[1];if(r<0)return x[0]}return l[l.length-1][0]};
+function dealCards(fam,n){
+  const d=shuffle(DECK.slice()),take=f=>{const i=d.findIndex(f);return i<0?null:d.splice(i,1)[0]};
+  let hero,req=[];
+  if(fam==='set'){const a=d.shift();hero=[a,take(c=>c[0]===a[0])];req=[take(c=>c[0]===a[0])]}
+  else if(fam==='two'){const a=d.shift(),b=take(c=>c[0]!==a[0]);hero=[a,b];req=[take(c=>c[0]===a[0]),take(c=>c[0]===b[0])]}
+  else if(fam==='pair'){const a=d.shift(),b=take(c=>c[0]!==a[0]);hero=[a,b];req=[take(c=>c[0]===a[0])]}
+  else{const a=d.shift(),b=take(c=>c[0]!==a[0]);hero=[a,b]}
+  const board=shuffle(req.concat(d.splice(0,n-req.length)));
+  return{hero,board};
+}
+function dealHand(force){
+  const streets=Object.keys(STREETS).filter(k=>G.st[k]),want=Math.random()<.45,fam=force||wpick(FAM);
+  for(let tries=0;tries<30000;tries++){
+    const street=pick(streets.length?streets:['turn']);
+    const {hero,board}=dealCards(fam,street==='turn'?4:3),br=board.map(c=>c[0]);
+    if(new Set(br).size<br.length)continue;
+    const hr=hero.map(c=>c[0]),Hc=ev7([...hero,...board]);
+    if(fam==='draw'&&(hr[0]===hr[1]||hr.some(r=>br.includes(r))))continue;
+    if(fam==='pair'&&(hr[0]===hr[1]||Hc[0]!==1))continue;
+    if(fam==='set'&&Hc[0]!==3)continue;
+    if(fam==='two'&&Hc[0]!==2)continue;
+    const reads=makeReads(hero,board),rk=wpick(RW[fam]),read=reads[rk];
+    if(!read)continue;
+    if(!beats(ev7([...read.ph,...board]),Hc))continue;
+    const o=analyze(hero,board,read);
+    if(fam==='draw'&&o.fl.length+o.st.length===0&&Math.random()<.75)continue;
+    if(o.eff<2||o.eff>15)continue;
+    const e=o.eff,P=r5(30+Math.random()*270);
+    const B=street==='allin'?r5(P*pick([.5,.75,1,1.5,2])):r5(P*pick(want?[.2,.25,1/3,.5]:[.25,1/3,.5,2/3,.75,1]));
+    const eqx=street==='allin'?1-(47-e)*(46-e)/2162:street==='turn'?e/46:e/47;
+    const est=street==='allin'?(e>8?4*e-(e-8):4*e):2*e;
+    const need=B/(P+2*B);let imp=null,call;
+    if(G.imp&&street!=='allin'&&eqx<need&&Math.random()<.45){
+      const Sv=r5(P*pick([2,3,4,6])),station=Math.random()<.55,fr=station?.5:.15,E=Math.round(fr*Sv),X=B/eqx-(P+2*B);
+      if(Math.abs(X-E)<Math.max(10,X*.2))continue;
+      imp={Sv,station,fr,E,X};call=X<=E;
+    }else{
+      if(Math.abs(eqx-need)<.025)continue;
+      if((est/100>=need)!==(eqx>=need))continue;
+      call=eqx>=need;
+    }
+    if(call!==want&&tries<22000)continue;
+    const EV=eqx*(P+B)-(1-eqx)*B+(imp?eqx*imp.E:0);
+    return{street,hero,board,read,fam,o,P,B,need,eqx,est,imp,call,EV};
+  }
+  return dealHand('draw');
+}
+const fo=x=>{const w=Math.floor(x),h=x-w>.25;return w===0&&h?'½':w+(h?'½':'')};
+function opts(ans,cands,fmt){const out=[{v:ans,m:null,c:true}];
+  for(const [v,m] of cands)if(out.length<4&&isFinite(v)&&v>0&&!out.some(o=>fmt(o.v)===fmt(v)))out.push({v,m});
+  let k=1;while(out.length<4){const v=ans+(k%2?1:-1)*Math.ceil(k/2)*Math.max(1,Math.round(ans*.2));if(v>0&&!out.some(o=>fmt(o.v)===fmt(v)))out.push({v,m:null});k++}
+  return shuffle(out)}
+function buildSteps(H){const o=H.o,e=o.eff,P=H.P,B=H.B,steps=[];
+  const oc=[];if(o.taint.length){oc.push([o.all,'You counted the risky outs fully. Count tainted outs as half.']);oc.push([o.clean.length,'Don’t drop risky outs completely. Count each one as half.'])}
+  if(o.dead.length)oc.push([e+o.dead.length,`Some cards that improve you still lose to ${H.read.desc.replace(/ \(.*\)/,'')}. Those are dead outs and count as zero.`]);
+  {const dbl=o.fl.filter(c=>o.st.includes(c)).length;if(dbl)oc.push([e+dbl,'Some cards complete both your flush and your straight. Count each card only once.'])}
+  steps.push({t:'Count your outs',q:`How many outs do you have? Count tainted outs as half.`,fmt:fo,ans:e,o:opts(e,oc,fo),ex:outsLine(H)});
+  const ec=H.street==='turn'?[[4*e,'That’s the flop shortcut (× 4). With one card to come, use × 2.'],[e,'That’s just your outs. Multiply by 2 to turn them into a percentage.']]
+    :H.street==='allin'?[[2*e,'You’re all-in, so you see both the turn and the river for one price. Use × 4.']].concat(e>8?[[4*e,'Right idea, but with more than 8 outs subtract the extra: × 4 − (outs − 8).']]:[]).concat([[e,'That’s just your outs. Multiply by 4 to turn them into a percentage.']])
+    :[[4*e,'Facing a flop bet with more betting to come, you’re only buying one card. Use × 2.'],[e,'That’s just your outs. Multiply by 2 to turn them into a percentage.']];
+  steps.push({t:'Estimate your equity',q:H.street==='allin'?'You’re all-in, so you’ll see both cards. About what’s your equity?':'About what’s your chance to hit on the next card?',fmt:x=>Math.round(x)+'%',ans:H.est,o:opts(H.est,ec,x=>Math.round(x)+'%'),ex:eqLine(H)});
+  const n=100*H.need;
+  steps.push({t:'Find your break-even %',q:'How often does this call have to win to break even?',fmt:x=>Math.round(x)+'%',ans:n,o:opts(n,[[100*B/(P+B),'Your own call belongs in the bottom too: pot + bet + your call.'],[100*B/P,'The bottom is the whole pot after you call, not just the starting pot.'],[100*P/(P+B),'That’s MDF (pot on top). For a call, your call goes on top.']],x=>Math.round(x)+'%'),ex:beLine(H)});
+  if(H.imp){const X=H.imp.X;steps.push({t:'Check implied odds',q:'Pot odds alone say fold. How much more must you win later, when you hit, to make calling break even?',fmt:x=>'$'+Math.round(x),ans:X,o:opts(X,[[B/H.eqx,`That’s the whole final pot you need. Subtract what’s already in it after you call ($${P+2*B}).`],[B/H.eqx-(P+B),`Count your own call too: the pot after you call is $${P+2*B}.`]],x=>'$'+Math.round(x)),ex:impLine(H)})}
+  return steps}
+const pct1=x=>(x*100).toFixed(1)+'%';
+function outsLine(H){const o=H.o;return (o.taint.length?`${o.clean.length} clean + ½ × ${o.taint.length} tainted = <b>${fo(o.eff)} outs</b>.`:`<b>${o.clean.length} clean outs</b>.`)+(o.dead.length?` ${o.dead.length} more card${o.dead.length>1?'s':''} would improve you but still lose: dead, so they count as zero.`:'')}
+function eqLine(H){const e=H.o.eff;return H.street==='allin'?`${fo(e)} × 4${e>8?` − ${fo(e-8)}`:''} ≈ <b>${Math.round(H.est)}%</b>. Exact: ${pct1(H.eqx)}.`:`${fo(e)} × 2 ≈ <b>${Math.round(H.est)}%</b>. Exact: ${F(fo(e),H.street==='turn'?46:47)} ≈ ${pct1(H.eqx)}.`}
+function beLine(H){return `${F('$'+H.B,`$${H.P} + $${H.B} + $${H.B}`)} = ${F(H.B,H.P+2*H.B)} ≈ <b>${Math.round(100*H.need)}%</b>.`}
+function impLine(H){const i=H.imp;return `<b>What you need:</b> final pot needed = ${F('$'+H.B,H.eqx.toFixed(3))} ≈ $${Math.round(H.B/H.eqx)}. Minus the $${H.P+2*H.B} already in = <b>$${Math.round(i.X)} more</b> when you hit.<br><br><b>What you can expect:</b> this part is an estimate from the read. Villain has $${i.Sv} left. ${i.station?'A calling station rarely folds a decent hand, so when you hit you can usually get a big bet or two paid. He won’t pay his whole stack every time (sometimes he calls small or folds), so on average figure about <b>half his stack</b>':'A tight player often folds when your draw comes in, or only calls a small bet, so on average figure only about <b>15% of his stack</b>'}: ${i.station?'½':'0.15'} × $${i.Sv} ≈ <b>$${i.E}</b>.<br><br>$${i.E} is ${i.E>=i.X?'more':'less'} than the $${Math.round(i.X)} you need${i.E>=i.X?', so the implied odds make the call worth it.':', so even counting future winnings, calling loses money.'}`}
+let H=null,steps=[],si=0;
+const SC=[['turn','Turn'],['allin','Flop all-in'],['flopbet','Flop, facing a bet']];
+function drawGameCtl(){
+  document.querySelectorAll('#gmode [data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.mode));
+  $('#gst').innerHTML=SC.map(([k,l])=>`<button class="chip" style="--c:var(--b)" data-s="${k}" aria-pressed="${!!G.st[k]}">${l}</button>`).join('')+`<button class="chip" style="--c:var(--m)" data-imp="1" aria-pressed="${!!G.imp}">Implied odds hands</button>`;
+}
+let shownEV=null;
+const evTxt=v=>(v>0?'+':v<0?'−':'')+'$'+Math.abs(v);
+function drawGStats(){const ev=Math.round(GS.ev);$('#gH').textContent=GS.hands;$('#gR').textContent=GS.hands?Math.round(100*GS.right/GS.hands)+'%':'—';const g=$('#gE');
+  const from=shownEV;shownEV=ev;g.className=ev>0?'pos':ev<0?'neg':'';
+  if(from===null||from===ev||RM.matches||!g.animate){g.textContent=evTxt(ev)}
+  else{const t0=performance.now(),dur=550;const tick=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(from+(ev-from)*(1-Math.pow(1-k,3)));g.textContent=evTxt(v);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+    g.classList.add(ev>from?'fp':'fn');setTimeout(()=>g.classList.remove('fp','fn'),750)}
+  $('#gS').textContent=GS.steps?`${GS.stepsRight}/${GS.steps}`:'—'}
+const bc=(c,d=0)=>`<span class="bc ${'hd'.includes(c[1])?'r':''}" style="--d:${d}ms">${c[0]==='T'?'10':c[0]}<i>${SYM[c[1]]}</i></span>`;
+const back=(d,k)=>`<span class="bc back" style="--d:${d}ms" data-run="${k}" aria-label="Card to come">★</span>`;
+function drawTable(){const s=STREETS[H.street],i=H.imp;
+  $('#felt').innerHTML=`<div class="frow"><span class="spill mono">${s[0].toUpperCase()} · ${s[1].toUpperCase()}</span></div>
+  <div class="vill"><span class="who mono">VILLAIN</span><span class="bet" style="--d:${120*(H.board.length+H.run.length)+350}ms">${H.street==='allin'?'All-in':'Bets'} $${H.B}</span></div>
+  <p class="read" style="--d:${120*(H.board.length+H.run.length)+600}ms">${i?`<b>Assume villain has ${H.read.desc}.</b> ${i.station?`Calling station: when you hit, expect him to pay about half of his <b>$${i.Sv}</b> stack.`:`Tight player: when you hit, expect only about 15% of his <b>$${i.Sv}</b> stack.`}`:`<b>Assume villain has ${H.read.desc}.</b> ${H.read.k==='top'?'You need to improve to win. Ties and kickers don’t count.':'You need to beat it.'}`}</p>
+  <div class="bcards" id="brd" aria-label="Board">${H.board.map((c,i)=>bc(c,300+i*120)).join('')}${H.run.map((c,k)=>back(300+(H.board.length+k)*120,k)).join('')}</div>
+  <div class="potrow"><span class="pot" id="potv" style="--d:${120*(H.board.length+H.run.length)+450}ms">Pot $${H.P}</span><span class="mono potnote" id="potn" style="--d:${120*(H.board.length+H.run.length)+450}ms">before the bet</span></div>
+  <div class="hrow"><span class="who mono">YOU</span><div class="bcards hero" id="herocards">${H.hero.map((c,i)=>bc(c,i*120)).join('')}</div></div>
+  <div id="runcap"></div>`}
+function newHand(){H=dealHand();{const used=new Set([...H.hero,...H.board,...H.read.ph]),rest=shuffle(DECK.filter(c=>!used.has(c)));H.run=rest.slice(0,H.street==='allin'?2:1)}steps=G.mode==='guided'?buildSteps(H):[];si=0;drawTable();drawPanel()}
+function drawPanel(){
+  const p=$('#gpanel');
+  if(si<steps.length){const s=steps[si];
+    p.innerHTML=`<div class="stepin"><div class="stepn mono">STEP ${si+1} OF ${steps.length+1}</div><h3 class="steph">${s.t}</h3><p class="stepq">${s.q}</p><div class="opts" id="gopts">${s.o.map((x,i)=>`<button class="opt" data-i="${i}">${s.fmt(x.v)}</button>`).join('')}</div><div id="gfb"></div></div>`;return}
+  p.innerHTML=`<div class="stepin">${steps.length?`<div class="stepn mono">STEP ${steps.length+1} OF ${steps.length+1}</div>`:''}<h3 class="steph">Call or fold?</h3>${steps.length?'':'<p class="stepq">Count your outs, estimate your equity, check the price, and decide.</p>'}<div class="opts dec"><button class="opt big" data-d="call">Call $${H.B}</button><button class="opt big" data-d="fold">Fold</button></div><div id="gfb"></div></div>`;
+}
+$('#gpanel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.id==='gnext'){si++;drawPanel();$('#gpanel .opt')?.focus({preventScroll:true});return}
+  if(b.id==='ghand'){newHand();$('#v-play').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(b.dataset.i!==undefined){const s=steps[si],i=+b.dataset.i,ok=s.o[i].c;
+    GS.steps++;if(ok)GS.stepsRight++;LS.set('po.gstats',GS);drawGStats();
+    document.querySelectorAll('#gopts .opt').forEach((x,j)=>{x.disabled=true;if(s.o[j].c)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    $('#gfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'Yes':'Not quite'}</h3>${!ok&&s.o[i].m?`<p class="why"><b>What probably happened:</b> ${s.o[i].m}</p>`:''}<p>${s.ex}</p>${si===0?outsGroups(H):''}</div><div class="lnav"><span></span><button class="btn" id="gnext" style="background:var(--p)">${si+1<steps.length?'Next step →':'Make your decision →'}</button></div>`;
+    if(ok)confetti(b,10);$('#gnext').focus({preventScroll:true});return}
+  if(b.dataset.d){const callPick=b.dataset.d==='call',ok=callPick===H.call,val=Math.abs(H.EV);
+    GS.hands++;if(ok)GS.right++;GS.ev+=ok?val:-val;LS.set('po.gstats',GS);drawGStats();
+    document.querySelectorAll('#gpanel .dec .opt').forEach(x=>{x.disabled=true;const isCall=x.dataset.d==='call';if(isCall===H.call)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    $('#gfb').innerHTML=breakdown(H,ok,callPick);runItOut(callPick);
+    if(ok)confetti(b,GS.right%5===0?30:14);$('#ghand').focus({preventScroll:true})}
+});
+function runItOut(callPick){
+  if(callPick){const pv=$('#potv');pv.textContent='Pot $'+(H.P+2*H.B);pv.classList.remove('bump');void pv.offsetWidth;pv.classList.add('bump');$('#potn').textContent='after your call'}
+  else $('#herocards').classList.add('mucked');
+  const outs=new Set([...H.o.clean,...H.o.taint]),names=H.street==='allin'?['Turn','River']:H.street==='turn'?['River']:['Turn'];
+  let hit=false;
+  H.run.forEach((c,k)=>setTimeout(()=>{const el=document.querySelector(`#brd [data-run="${k}"]`);if(!el)return;const isOut=outs.has(c);if(isOut)hit=true;
+    el.outerHTML=bc(c).replace('class="bc','class="bc flip '+(isOut?'hit':'miss'));
+    if(k===H.run.length-1){const cards=H.run.map(x=>C(x)).join(' ');
+      $('#runcap').innerHTML=`<p class="runcap"><b>${names.join(' and ')}:</b> ${cards}. ${hit?'You hit':'You missed'}${callPick?'':' (you folded)'}. Either way, the right decision was to ${H.call?'call':'fold'}. Results vary; decisions are what you control.</p>`}},
+    RM.matches?0:450+k*450));
+}
+function outsGroups(H){const o=H.o;
+  const rs=list=>[...new Set(list.map(c=>o.why[c]))].map(r=>`<li>A card that ${r}.</li>`).join('');
+  const cards=(list,off)=>list.map((c,i)=>C(c).replace('class="pc','style="--i:'+(off+i)+'" class="pc')).join('');
+  return `<div class="outs"><div><span class="mono og ok">CLEAN OUTS · ${o.clean.length}</span><div class="cards">${cards(o.clean,0)||'<span class="empty">None</span>'}</div></div>
+  ${o.taint.length?`<div><span class="mono og tn">TAINTED · ${o.taint.length} (½ EACH)</span><div class="cards">${cards(o.taint,o.clean.length)}</div><ul class="tw">${rs(o.taint)}</ul></div>`:''}
+  ${o.dead.length?`<div><span class="mono og dd">DEAD · ${o.dead.length} (COUNT AS 0)</span><div class="cards dead">${cards(o.dead,o.clean.length+o.taint.length)}</div><ul class="tw">${rs(o.dead)}</ul></div>`:''}</div>`;}
+function breakdown(H,ok,callPick){const o=H.o,ev=Math.round(H.EV),abs=Math.abs(ev);
+  const verdict=ok?(H.call?'Good call':'Good fold'):(H.call?'This was a call':'This was a fold');
+  const evline=H.call?`Calling here is worth about <b>+$${abs}</b> on average.${ok?'':' Folding gave that up.'}`:`Calling here loses about <b>$${abs}</b> on average.${ok?' You saved it.':''}`;
+  const groups=outsGroups(H);
+  const dec=H.imp?`Pot odds need ${Math.round(100*H.need)}% and you have ${pct1(H.eqx)}, so pot odds alone say fold. You need about $${Math.round(H.imp.X)} more when you hit, and villain should pay about $${H.imp.E}. ${H.call?'The implied odds cover the gap: <b>call</b>.':'Not enough: <b>fold</b>.'}`
+    :`Your equity (${pct1(H.eqx)}) is ${H.call?'higher':'lower'} than the ${Math.round(100*H.need)}% you need: <b>${H.call?'call':'fold'}</b>.`;
+  return `<div class="fb ${ok?'ok':'no'} verdict"><h3>${verdict}</h3><p>${evline}</p></div>
+  <div class="bd"><h4>Your hand</h4><p>${o.names.length?o.names.map(n=>n[0].toUpperCase()+n.slice(1)).join(' + '):'Drawing hand'}</p>${groups}
+  <h4>Outs</h4><p>${outsLine(H)}</p><h4>Equity</h4><p>${eqLine(H)}</p><h4>Break-even</h4><p>${beLine(H)}</p>${H.imp?`<h4>Implied odds</h4><p>${impLine(H)}</p>`:''}<h4>Decision</h4><p>${dec}</p></div>
+  <div class="lnav"><span></span><button class="btn" id="ghand" style="background:var(--p)">Deal next hand →</button></div>`}
+$('#gmode').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===G.mode)return;G.mode=b.dataset.g;LS.set('po.game',G);drawGameCtl();newHand()});
+$('#gst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.imp){G.imp=!G.imp}else{const k=b.dataset.s;G.st[k]=!G.st[k];if(!Object.values(G.st).some(Boolean))G.st[k]=true}
+  LS.set('po.game',G);drawGameCtl();newHand()});
+$('#greset').addEventListener('click',()=>{Object.assign(GS,{hands:0,right:0,ev:0,steps:0,stepsRight:0});LS.set('po.gstats',GS);drawGStats()});
+
+/* ---------- confetti ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function confetti(el,count=14){if(RM.matches||!el.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const cols=['#ffd23f','#ff4f9a','#3b6cff','#3ddc97','#ff8a2b'];
+  for(let i=0;i<count;i++){const d=document.createElement('span');d.className='confetti';const sh=i%3;d.style.cssText+=`left:${cx}px;top:${cy}px;background:${cols[i%5]};${sh===1?'border-radius:50%;':sh===2?'clip-path:polygon(50% 0,100% 100%,0 100%);border:0;':''}`;document.body.appendChild(d);
+    const a=Math.random()*Math.PI*2,dist=60+Math.random()*120;d.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist+60}px)) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()}}
+
+/* ---------- glossary sheet ---------- */
+let shOpener=null;
+function openSheet(title,html,from){$('#shT').textContent=title;$('#shB').innerHTML=html;$('#sheet').hidden=false;shOpener=from||null;$('#shX').focus({preventScroll:true})}
+function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;if(shOpener)shOpener.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){const g=GLOSS[t.dataset.g];openSheet(g[0],`<p>${g[1]}</p>`,t);return}
+  if(e.target.closest('#termsBtn')){openSheet('Poker terms','<p>These lessons assume you know the hand rankings (pair, two pair, straight, flush…). Everything else is here.</p><dl class="gl">'+Object.values(GLOSS).map(([n,d])=>`<dt>${n}</dt><dd>${d}</dd>`).join('')+'</dl>',e.target.closest('#termsBtn'));return}
+  if(e.target.closest('#shX')||(!$('#sheet').hidden&&!e.target.closest('#sheet')))closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ---------- home ---------- */
+function drawHome(){const d=T.done.length;
+  $('#hT').textContent=d?`${d} of 15 lessons done`:'Not started yet';
+  $('#hTgo').textContent=d===0?'Start lesson 1 →':d>=15?'Review the lessons →':`Continue with lesson ${T.i+1} →`;
+  $('#hQ').textContent=ST.n?`${ST.c} of ${ST.n} correct · best streak ${ST.best}`:'No questions answered yet';
+  const ev=Math.round(GS.ev);$('#hG').textContent=GS.hands?`${GS.hands} hands · ${Math.round(100*GS.right/GS.hands)}% correct · EV ${ev>=0?'+':'−'}$${Math.abs(ev)}`:'No hands played yet';}
+/* ---------- routing ---------- */
+function route(){const h=location.hash.slice(1),v=['learn','train','play'].includes(h)?h:'home';$('#v-home').hidden=v!=='home';if(v==='home')drawHome();$('#v-learn').hidden=v!=='learn';$('#v-train').hidden=v!=='train';$('#v-play').hidden=v!=='play';
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='train'&&!Q)newQ();if(v==='play'&&!H)newHand()}
+addEventListener('hashchange',route);
+drawLesson();drawCats();drawStats();drawGameCtl();drawGStats();route();
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body>
+</html>
