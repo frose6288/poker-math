@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="A loud, sticker-style poker math app: a fifteen-lesson tutorial on outs, pot odds, implied odds, expected value, minimum defense frequency and bluff ratios, an endless multiple-choice trainer, and a Call or Fold game that deals real hands to decide on. Neo-brutalist look with thick black outlines, hard shadows and bright flat colors. Like poker math flashcards or a pot odds quiz.">
+<meta name="claude:search" content="A loud, sticker-style poker math app: a fifteen-lesson tutorial in two tracks, the basics (outs and pot odds) and optional advanced lessons (implied odds, expected value, minimum defense frequency and bluff ratios), an endless multiple-choice trainer, and a Call or Fold game that deals real hands to decide on. Neo-brutalist look with thick black outlines, hard shadows and bright flat colors. Like poker math flashcards or a pot odds quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,8 @@ nav.tabs a[aria-current]{background:var(--dk);color:var(--y)}
 .shx{position:absolute;right:12px;top:12px;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--p);color:var(--dk);font:700 22px/1 'Space Mono',monospace;display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink)}
 .gl{margin:0}.gl dt{font-weight:700;margin-top:12px}.gl dd{margin:2px 0 0}
 </style>
-<header>
+<div class="topbar"><div class="wrap tbin"><a class="logo" href="#home">Poker math <span>lab</span></a><nav class="tabs" aria-label="Sections"><a href="#home" data-v="home"><i style="background:var(--y)"></i>Home</a><a href="#learn" data-v="learn"><i style="background:var(--p)"></i>Learn</a><a href="#train" data-v="train"><i style="background:var(--b)"></i>Drill</a><a href="#play" data-v="play"><i style="background:var(--m)"></i>Play</a></nav><button type="button" class="termsbtn" id="termsBtn">Terms</button></div></div>
+<header id="hero">
   <svg class="deco star" aria-hidden="true" style="right:4%;top:18px;width:90px" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38" fill="#ff4f9a" stroke="#151515" stroke-width="5"/></svg>
   <svg class="deco big" aria-hidden="true" style="right:16%;bottom:26px;width:64px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#3b6cff" stroke="#151515" stroke-width="6"/></svg>
   <svg class="deco big" aria-hidden="true" style="right:2%;bottom:10px;width:150px" viewBox="0 0 150 30"><polyline points="2,26 20,4 38,26 56,4 74,26 92,4 110,26 128,4 146,26" fill="none" stroke="#151515" stroke-width="6"/></svg>
@@ -74,7 +75,6 @@ nav.tabs a[aria-current]{background:var(--dk);color:var(--y)}
     <span class="badge mono">OUTS ● POT ODDS ● EV</span>
     <h1>Poker math <span>lab</span></h1>
     <p>Poker math for live players: learn it, drill it, then use it on real hands.</p>
-    <nav class="tabs" aria-label="Sections"><a href="#home" data-v="home">Home</a><a href="#learn" data-v="learn">Tutorial</a><a href="#train" data-v="train">Trainer</a><a href="#play" data-v="play">Call or Fold</a><button type="button" class="termsbtn" id="termsBtn">Terms</button></nav>
   </div>
 </header>
 
@@ -215,46 +215,43 @@ main{padding:26px 0 70px}
   <div class="why">
     <div>
       <h2>Make the <span class="hl">right call</span> at the table</h2>
-      <p>Every time you face a bet with a drawing hand, the math says call or fold. This app teaches that math in plain English, drills it until it's quick, and then has you use it on real hands, so you can do it in your head in the few seconds you get at a live table.</p>
-      <p class="mono" style="margin-top:10px;font-size:13px">UPDATED DEC 18, 2026 · V3</p>
+      <p>Facing a bet with a draw, the math says call or fold. Learn it in plain English, drill it until it's quick, then use it on real hands.</p>
+      <a class="btn big" href="#learn" id="hNext">Start lesson 1 →</a>
+      <p class="mono upd">UPDATED DEC 18, 2026 · V4</p>
     </div>
     <div class="qs"><span class="mono">THE DECISION IN 3 QUESTIONS</span><ol><li><b>How many outs do I have?</b> Cards that make my hand.</li><li><b>How often will I hit?</b> Outs × 2 or × 4.</li><li><b>What's the price?</b> The break-even % from the bet. If my chance is higher, I call.</li></ol></div>
   </div>
   <div>
-    <h2 style="margin-bottom:18px">Three tools</h2>
-    <div class="tools">
-      <article class="tool" style="--c:var(--p)"><header><span class="mono">1 · LEARN</span><h3>Tutorial</h3></header><div class="tb">
-        <p>15 short lessons in 4 modules: outs, pot odds, implied odds, and EV and bluffing. Each takes a few minutes.</p>
-        <h4>How to use it</h4><ul><li>Read the lesson and its worked example.</li><li>Answer the quick check at the bottom.</li><li>Tap any <span style="text-decoration:underline dotted 3px var(--p);text-underline-offset:4px">underlined word</span> for a definition.</li><li>Jump to any lesson from the lesson map.</li></ul>
-        <p class="prog3" id="hT"></p><a class="go" href="#learn" id="hTgo">Start lesson 1 →</a></div></article>
-      <article class="tool" style="--c:var(--b)"><header><span class="mono" >2 · DRILL</span><h3 style="color:#fff">Trainer</h3></header><div class="tb">
-        <p>Quick multiple-choice questions that never run out: count outs, convert odds, find the break-even %, implied odds, EV, MDF and bluffs.</p>
-        <h4>How to use it</h4><ul><li>Turn topics on or off with the chips at the top.</li><li>Pick an answer. A wrong pick tells you the likely mistake, then shows the worked solution.</li><li>Use keys 1–4 and Enter on a computer.</li></ul>
-        <p class="prog3" id="hQ"></p><a class="go" href="#train" style="color:#fff">Start drilling →</a></div></article>
-      <article class="tool" style="--c:var(--m)"><header><span class="mono">3 · PLAY</span><h3>Call or Fold</h3></header><div class="tb">
-        <p>Real deals: your cards, the board, the pot and villain's bet. Work out the math and make the decision.</p>
-        <h4>How to use it</h4><ul><li><b>Guided steps</b> walks you through outs, equity and price before you decide. <b>Decision only</b> is the real thing.</li><li>Each hand tells you what villain has (top pair, two pair, a set, a flush or a straight). Your outs are the cards that beat it. Some cards that improve you are <b>dead</b>.</li><li>Choose which spots get dealt: turn, flop all-in or flop facing a bet, plus implied-odds hands.</li><li><b>EV won</b> scores the decision, not the luck: a good call earns its average value even if the card never comes.</li></ul>
-        <p class="prog3" id="hG"></p><a class="go" href="#play">Deal a hand →</a></div></article>
+    <h2 class="sh">Two tracks</h2>
+    <div class="tracks">
+      <article class="track core">
+        <div class="trh"><span class="stk">START HERE</span><h3>The basics</h3><p>Outs, the rule of 2 and 4, and pot odds. This is most of the math you'll use at a live $1/$2 table.</p></div>
+        <ol class="steps3"><li><b>Learn</b> lessons 1–9</li><li><b>Drill</b> outs and pot odds</li><li><b>Play</b> Call or Fold, guided first</li></ol>
+        <div class="trf"><span class="prog3" id="hB"></span><a class="go" href="#learn" data-track="0" id="hBgo">Start →</a></div>
+      </article>
+      <article class="track adv">
+        <div class="trh"><span class="stk">ADVANCED · OPTIONAL</span><h3>Go deeper</h3><p>Implied odds, EV, MDF and bluffing. Good to know, but if you're new you can skip these until the basics feel automatic.</p></div>
+        <ol class="steps3"><li><b>Learn</b> lessons 10–15</li><li><b>Drill</b> turn on the Advanced topics</li><li><b>Play</b> turn on implied-odds hands</li></ol>
+        <div class="trf"><span class="prog3" id="hA"></span><a class="go" href="#learn" data-track="1" id="hAgo">Open →</a></div>
+      </article>
     </div>
   </div>
   <div>
-    <h2 style="margin-bottom:22px">Suggested path</h2>
-    <div class="path">
-      <div><b>Learn the basics</b><p>Tutorial modules 1 and 2: outs, the rule of 2 and 4, and pot odds.</p></div>
-      <div><b>Drill them</b><p>Trainer with just “Outs &amp; equity” and “Pot odds” turned on, until you're getting most right.</p></div>
-      <div><b>Play guided</b><p>Call or Fold in Guided steps, then switch to Decision only when it feels easy.</p></div>
-      <div><b>Go deeper</b><p>Modules 3 and 4 (implied odds, EV, bluffing), then turn those topics on in the Trainer.</p></div>
+    <h2 class="sh">The tools</h2>
+    <div class="tools">
+      <a class="tool" href="#learn" style="--c:var(--p)"><span class="tn mono">LEARN</span><span class="tt"><b>Tutorial</b><span>15 short lessons with a worked example and a quick check.</span><span class="prog3" id="hT"></span></span><span class="ta">→</span></a>
+      <a class="tool" href="#train" style="--c:var(--b)"><span class="tn mono" style="color:#fff">DRILL</span><span class="tt"><b>Trainer</b><span>Endless multiple-choice questions that tell you the likely mistake.</span><span class="prog3" id="hQ"></span></span><span class="ta">→</span></a>
+      <a class="tool" href="#play" style="--c:var(--m)"><span class="tn mono">PLAY</span><span class="tt"><b>Call or Fold</b><span>Real deals: count your outs, check the price, make the decision.</span><span class="prog3" id="hG"></span></span><span class="ta">→</span></a>
     </div>
   </div>
-  <div class="note2"><span class="tag">!</span><p>This app assumes you know the hand rankings (pair, straight, flush…). Everything else is explained, and the <b>Terms</b> button at the top lists every poker word used. Progress and scores are saved on this device, and once it's installed the app works offline.</p></div>
+  <div class="note2"><span class="tag">!</span><p>Assumes you know the hand rankings. Every other poker word is in <b>Terms</b> at the top. Progress is saved on this device, and the installed app works offline.</p></div>
 </section>
 <section id="v-learn" hidden>
+  <div class="vhead"><h2>Tutorial</h2><button type="button" class="how" data-how="learn">How it works</button></div>
+  <button type="button" class="lpick" id="lpick" aria-haspopup="dialog"></button>
   <div class="tut">
     <div class="mapwrap">
-      <p class="swipe mono" id="swipe">SWIPE FOR ALL 15 LESSONS <span>→</span></p>
       <aside class="map" id="map" aria-label="Lessons"></aside>
-      <button class="arr l" id="arrL" aria-label="Scroll lessons left" hidden>←</button>
-      <button class="arr r" id="arrR" aria-label="Scroll lessons right" hidden>→</button>
     </div>
     <div>
       <article class="lesson" id="lesson"></article>
@@ -288,9 +285,10 @@ main{padding:26px 0 70px}
 .confetti{position:fixed;width:14px;height:14px;border:2px solid #151515;z-index:20;pointer-events:none}
 </style>
 <section id="v-train" hidden>
-  <p class="mono chiplab">DRILL THESE TOPICS · TAP TO TURN ON OR OFF</p>
+  <div class="vhead"><h2>Trainer</h2><button type="button" class="how" data-how="train">How it works</button></div>
   <div class="chips" id="cats"></div>
   <div class="tr">
+    <div><div class="srow"><span>CORRECT <b id="sC">0 / 0</b></span><span>STREAK · BEST <b id="sS">0 · 0</b></span></div>
     <div class="qcard" id="qcard">
       <div class="qtop"><span class="mono" id="qcat"></span><span class="mono" id="qnum"></span></div>
       <div class="qbody">
@@ -298,10 +296,8 @@ main{padding:26px 0 70px}
         <div class="opts" id="qopts"></div>
         <div id="qfb"></div>
       </div>
-    </div>
+    </div></div>
     <aside class="side">
-      <div class="stat"><span class="mono">CORRECT</span><b id="sC">0 / 0</b></div>
-      <div class="stat"><span class="mono">STREAK · BEST</span><b id="sS">0 · 0</b></div>
       <div class="tip" aria-live="polite"><b id="tipT">Live table tip</b><span id="tipB"></span></div>
       <a class="cta" href="#play">Play real hands: Call or Fold →</a>
       <button class="reset" id="reset">Reset score</button>
@@ -392,9 +388,11 @@ main{padding:26px 0 70px}
 #gmode{display:flex;margin-bottom:14px}#gmode button{flex:1}.bc{width:50px;height:70px;font-size:22px}.bc i{font-size:20px}.bcards.hero .bc{width:56px;height:78px}#felt{padding:14px 10px 18px}}
 </style>
 <section id="v-play" hidden>
+  <div class="vhead"><h2>Call or Fold</h2><button type="button" class="how" data-how="play">How it works</button></div>
+  <details class="setp" id="setp"><summary><span class="mono">TABLE SETTINGS</span><span id="setsum"></span><span class="pl" aria-hidden="true">+</span></summary><div class="setin">
+  <p class="mono chiplab">MODE</p>
   <div class="seg" id="gmode" role="group" aria-label="Game mode"><button type="button" data-g="guided" aria-pressed="true">Guided steps</button><button type="button" data-g="fast" aria-pressed="false">Decision only</button></div>
-  <p class="mono chiplab">DEAL THESE SPOTS · TAP TO TURN ON OR OFF</p>
-  <div class="chips" id="gst"></div>
+  <div class="chips" id="gst"></div></div></details>
   <div class="pgrid">
     <div>
       <div class="gstats"><div><span>HANDS</span><b id="gH">0</b></div><div><span>CORRECT</span><b id="gR">—</b></div><div><span>EV WON</span><b id="gE">$0</b></div><div><span>STEPS</span><b id="gS">—</b></div></div>
@@ -448,6 +446,103 @@ main.wrap{padding:32px 16px 84px}
   .stat b{font-size:30px}
   .stat:nth-child(2){transform:rotate(1deg)}
 }
+</style>
+<style>
+/* ---- v4 reorganization ---- */
+html{scroll-padding-top:80px}
+.topbar{position:sticky;top:0;z-index:25;background:var(--bg);border-bottom:3px solid var(--ink)}
+.tbin{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{font:400 21px/1 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo span{background:var(--p);color:var(--dk);border:2.5px solid var(--ink);padding:0 .15em;display:inline-block;transform:rotate(-2deg)}
+body[data-v=home] .logo{visibility:hidden}
+body:not([data-v=home]) #hero{display:none}
+nav.tabs{display:flex;gap:10px;margin:0 0 0 auto;flex-wrap:nowrap}
+nav.tabs a{min-height:44px;padding:0 16px;font-size:16px;gap:8px;border:3px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+nav.tabs a i{width:12px;height:12px;border:2px solid var(--ink);flex:none}
+nav.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+.termsbtn{min-height:44px;padding:0 14px;font-size:15px;transform:none;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#hero .wrap{padding-top:22px;padding-bottom:26px}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+.vhead h2{font-size:clamp(28px,5vw,40px);text-transform:uppercase}
+.how{min-height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:15px}
+.how:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.stk{display:inline-block;font:700 11px/1.5 'Space Mono',monospace;background:#fff;color:var(--dk);border:2px solid var(--dk);border-radius:4px;padding:1px 8px;transform:rotate(-2deg);vertical-align:middle;letter-spacing:0;text-transform:none}
+.adv .stk{background:var(--o)}
+@media(max-width:719px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .tbin{min-height:56px}.logo{font-size:18px}.termsbtn{margin-left:auto}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:26;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:3px solid var(--ink)}
+  nav.tabs a{flex-direction:column;justify-content:center;gap:4px;min-height:56px;padding:0 4px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+  .sheet{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .shin{max-height:calc(100vh - 170px)}
+}
+/* home */
+.why .btn.big{display:inline-flex;align-items:center;min-height:56px;font-size:18px;margin-top:20px;text-decoration:none;background:var(--p)}
+.why p.upd{margin-top:16px;font-size:12px;color:var(--mut)}
+.hm .sh{margin-bottom:18px}
+.tracks{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:760px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.track{border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.track.core{--c:var(--p)}.track.adv{--c:var(--o);transform:rotate(.5deg)}
+.trh{background:var(--c);color:var(--dk);border-bottom:4px solid var(--ink);padding:16px 18px}
+.trh h3{font-size:30px;text-transform:uppercase;margin:10px 0 6px}
+.trh p{margin:0;font-size:16px}
+.track .stk{background:#fff}
+.steps3{list-style:none;margin:0;padding:16px 18px 0;display:grid;gap:10px;counter-reset:s}
+.steps3 li{display:flex;align-items:center;gap:10px;font-size:16px}
+.steps3 li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);background:var(--y);color:var(--dk);display:grid;place-items:center;font:400 14px 'Archivo Black',sans-serif}
+.trf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px 18px}
+.track .go{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:3px solid var(--ink);border-radius:6px;background:var(--c);color:var(--dk);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.track .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.track .go:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tool,.tool:nth-child(2){display:grid;grid-template-columns:78px minmax(0,1fr) 40px;flex-direction:row;transform:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.tool:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.tool:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.tool .tn{background:var(--c);color:var(--dk);border-right:3px solid var(--ink);display:grid;place-items:center;font-size:12px}
+.tool .tt{padding:12px 14px;display:grid;gap:3px;font-size:15px;line-height:1.4}
+.tool .tt b{font:400 19px 'Archivo Black',sans-serif;text-transform:uppercase}
+.tool .ta{display:grid;place-items:center;font:400 22px 'Archivo Black',sans-serif}
+/* tutorial */
+.lpick{display:none}
+@media(max-width:959px){
+  .mapwrap{display:none}
+  .lpick{display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;gap:2px 10px;width:100%;text-align:start;margin:0 0 20px;padding:10px 14px;min-height:64px;border:3px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:4px 4px 0 var(--ink)}
+  .lpick .mono{color:var(--mut);grid-column:1}
+  .lpick b{font:400 17px 'Archivo Black',sans-serif;text-transform:uppercase;grid-column:1}
+  .lpick .pl{grid-column:2;grid-row:1/3;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:50%;background:var(--y);color:var(--dk);display:grid;place-items:center;font-size:14px}
+  .lpick:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+}
+.trk2{display:grid;gap:10px}
+.trk2+.trk2{border-top:3px dashed var(--ink);padding-top:14px;margin-top:4px}
+.trkh{font-size:18px;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trkn{margin:-4px 0 0;font-size:14px;color:var(--mut)}
+.trk2.adv .unit{border-style:dashed}
+#shB h3{margin:0 0 8px}#shB .trkh{font-size:18px}
+#shB .trk2{margin-top:12px}
+#shB .dots{flex-wrap:wrap}#shB .unit{flex:initial;padding:10px 12px}#shB .unit h3{font-size:13px}
+#shB .prog{margin-top:12px;width:auto}
+.lband .advs{display:inline-block;margin-left:8px;background:var(--dk);color:#fff;border:2.5px solid var(--dk);border-radius:999px;padding:2px 12px;transform:rotate(1.5deg)}
+.advn{background:var(--bg);border:3px dashed var(--ink);border-radius:6px;padding:10px 14px;font-size:15px;max-width:none!important}
+.advn a{color:inherit;font-weight:700}
+/* trainer + play controls */
+#cats,#gst{display:flex;flex-wrap:wrap;gap:14px 30px;overflow:visible;padding:0}
+.cg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cg>.mono{flex-basis:100%;color:var(--mut)}
+.cg.adv .chip[aria-pressed=false]{border-style:dashed;box-shadow:none}
+.srow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.srow span{border:3px solid var(--ink);border-radius:6px;background:var(--card);padding:4px 12px;font:700 12px 'Space Mono',monospace;color:var(--mut);display:inline-flex;align-items:center;gap:8px}
+.srow b{font:400 18px 'Archivo Black',sans-serif;color:var(--ink)}
+@media(max-width:599px){.side{grid-template-columns:minmax(0,1fr)}.side .cta{justify-self:start}}
+.setp{border:3px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:4px 4px 0 var(--ink);margin:0 0 20px}
+.setp summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) 30px;gap:12px;align-items:center;padding:8px 14px;min-height:54px;cursor:pointer}
+.setp summary::-webkit-details-marker{display:none}
+#setsum{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setp .pl{width:28px;height:28px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 18px/1 'Space Mono',monospace;background:var(--y);color:var(--dk);transition:transform .15s}
+.setp[open] .pl{transform:rotate(45deg);background:var(--p)}
+.setin{border-top:2.5px dashed var(--ink);padding:12px 14px 16px}
+.setin .seg{margin:0 0 16px}
+.gstats{margin-bottom:14px}.gstats div{padding:5px 10px}.gstats b{font-size:20px}
 </style>
 <div class="sheet" id="sheet" hidden role="dialog" aria-labelledby="shT"><div class="shin"><button type="button" class="shx" id="shX" aria-label="Close">×</button><h3 id="shT"></h3><div id="shB"></div></div></div>
 <script>
@@ -579,22 +674,30 @@ const SIZES=[['¼ pot',.25],['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['¾ p
 
 let T=Object.assign({i:0,done:[]},LS.get('po.tut',{}));
 const saveT=()=>LS.set('po.tut',T);
+const TRACKS=[['The basics','START HERE',[0,1]],['Advanced','OPTIONAL',[2,3]]];
+const isAdv=i=>L[i].u>=2;
+const unitHTML=ui=>{const u=UNITS[ui];return `<div class="unit" style="--c:${u.c}"><h3><i style="background:${u.c}"></i>Module ${ui+1} · ${u.n}</h3><div class="dots">${L.map((l,i)=>l.u===ui?`<button class="dot${T.done.includes(i)?' done':''}${i===T.i?' cur':''}" data-i="${i}" aria-label="Lesson ${i+1}: ${l.t.join(' ')}">${i+1}</button>`:'').join('')}</div></div>`};
+function mapHTML(){return TRACKS.map(([n,tag,us],k)=>`<div class="trk2${k?' adv':''}"><h3 class="trkh">${n} <span class="stk">${tag}</span></h3>${k?'<p class="trkn">Skip these until the basics feel automatic.</p>':''}${us.map(unitHTML).join('')}</div>`).join('')+`<p class="prog"><b>${T.done.length} of ${L.length}</b> lessons checked off</p>`}
 function drawMap(){
-  $('#map').innerHTML='<h2 class="maph">Lessons</h2>'+UNITS.map((u,ui)=>`<div class="unit" style="--c:${u.c}"><h3><i style="background:${u.c}"></i>${u.n}</h3><div class="dots">${L.map((l,i)=>l.u===ui?`<button class="dot${T.done.includes(i)?' done':''}${i===T.i?' cur':''}" data-i="${i}" aria-label="Lesson ${i+1}: ${l.t.join(' ')}">${i+1}</button>`:'').join('')}</div></div>`).join('')+`<p class="prog"><b>${T.done.length} of ${L.length}</b> lessons checked off</p>`;
+  $('#map').innerHTML='<h2 class="maph">Lessons</h2>'+mapHTML();
+  const l=L[T.i];$('#lpick').innerHTML=`<span class="mono">LESSON ${T.i+1} OF ${L.length}${isAdv(T.i)?' · ADVANCED':''}</span><b>${l.t.join(' ')}</b><span class="pl" aria-hidden="true">▾</span>`;
+  if(!$('#sheet').hidden&&$('#shB .trk2'))$('#shB').innerHTML=mapHTML();
 }
+function goLesson(i){T.i=i;saveT();drawLesson();const lp=$('#lpick');(lp.offsetParent?lp:$('#lesson')).scrollIntoView({block:'start',behavior:'smooth'})}
 function drawLesson(){
   const l=L[T.i],u=UNITS[l.u];
   $('#lesson').style.setProperty('--c',u.c);
-  $('#lesson').innerHTML=`<div class="lband"><span class="mono">MODULE ${l.u+1}<span class="un"> · ${u.n.toUpperCase()}</span></span><h2>${l.t[0]} <span class="hl" style="background:#fff">${l.t[1]}</span></h2><span class="num">${T.i+1}</span></div>
-  <div class="lbody">${l.b}<div class="ticket"><div class="tag mono">EXAMPLE</div><div class="tb">${l.ex}</div></div></div>
+  const adv=isAdv(T.i);
+  $('#lesson').innerHTML=`<div class="lband"><span class="mono">MODULE ${l.u+1}<span class="un"> · ${u.n.toUpperCase()}</span></span>${adv?'<span class="advs mono">ADVANCED · OPTIONAL</span>':''}<h2>${l.t[0]} <span class="hl" style="background:#fff">${l.t[1]}</span></h2><span class="num">${T.i+1}</span></div>
+  <div class="lbody">${adv?`<p class="advn"><b>Advanced topic.</b> If you're new, you can skip lessons 10–15 for now. The basics (lessons 1–9) cover most decisions at a live table. <a href="#home">See the two tracks</a></p>`:''}${l.b}<div class="ticket"><div class="tag mono">EXAMPLE</div><div class="tb">${l.ex}</div></div></div>
   <div class="check"><span class="mono">QUICK CHECK</span><p class="qq">${l.q.p}</p><div class="opts">${l.q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div id="lfb"></div></div>`;
   const dr=$('#drawRows');if(dr)dr.innerHTML=DRAWS.map(([n,v,aka,def,h,b,why])=>`<details><summary><span>${n}</span><div class="trk"><span style="width:${v/15*100}%"></span></div><b>${v}</b><span class="pl" aria-hidden="true">+</span></summary><div class="dx"><span class="aka">ALSO CALLED: ${aka.toUpperCase()}</span><p>${def}</p><p>Example: ${C(h)} on ${C(b)}</p><p><b>${why}</b></p></div></details>`).join('');
   const orw=$('#oddsRows');if(orw)orw.innerHTML=[1,2,3,4,5,9].map(x=>`<div><span>${x} : 1</span><div class="trk"><span style="width:${100/(x+1)/50*100}%"></span></div><b>${Math.round(100/(x+1))}%</b></div>`).join('');
   const rt=$('#ruleTbl');if(rt)rt.innerHTML='<tr><th>Draw</th><th>Flop ×4</th><th>Exact</th><th>Turn ×2</th><th>Exact</th></tr>'+[['Gutshot',4],['Open-ender',8],['Flush draw',9],['Flush + gutshot',12],['Flush + open-ender',15]].map(([nm,n])=>{const est=n>8?4*n-(n-8):4*n,ex=1-(47-n)*(46-n)/2162;return `<tr><td>${nm} (${n})</td><td>${est}%</td><td class="x">${(ex*100).toFixed(1)}%</td><td>${2*n}%</td><td class="x">${(n/46*100).toFixed(1)}%</td></tr>`}).join('');
   const sr=$('#sizeRows');if(sr)sr.innerHTML=SIZES.map(([n,b])=>{const v=b/(1+2*b);return `<div><span>${n}</span><div class="trk"><span style="width:${v/.4*100}%"></span></div><b>${pct(v)}</b></div>`}).join('');
   $('#prev').disabled=T.i===0;
-  $('#next').textContent=T.i===L.length-1?'Go to the trainer →':'Next lesson →';
-  drawMap();centerCur();
+  $('#next').textContent=T.i===L.length-1?'Go to the trainer →':T.i===8?'Advanced lessons →':'Next lesson →';
+  drawMap();
 }
 $('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const l=L[T.i],i=+b.dataset.o,ok=i===l.q.a;
   document.querySelectorAll('#lesson .opt').forEach((x,j)=>{x.disabled=true;if(j===l.q.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
@@ -602,16 +705,9 @@ $('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-o]');i
   if(ok)confetti(b);
   if(!T.done.includes(T.i)){T.done.push(T.i);saveT();drawMap()}
 });
-function arrows(){const m=$('#map'),max=m.scrollWidth-m.clientWidth;const can=max>4&&getComputedStyle(m).display==='flex';
-  $('#arrL').hidden=!can||m.scrollLeft<8;$('#arrR').hidden=!can||m.scrollLeft>max-8;$('#swipe').style.visibility=can?'visible':'hidden'}
-function centerCur(){const m=$('#map'),d=m.querySelector('.dot.cur');if(d&&getComputedStyle(m).display==='flex')m.scrollTo({left:Math.max(0,d.offsetLeft-m.clientWidth/2+22)});arrows()}
-$('#map').addEventListener('scroll',arrows,{passive:true});
-addEventListener('resize',arrows);
-$('#arrL').addEventListener('click',()=>{const m=$('#map');m.scrollBy({left:-m.clientWidth*.7})});
-$('#arrR').addEventListener('click',()=>{const m=$('#map');m.scrollBy({left:m.clientWidth*.7})});
-$('#map').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;T.i=+b.dataset.i;saveT();drawLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})});
-$('#prev').addEventListener('click',()=>{if(T.i>0){T.i--;saveT();drawLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})}});
-$('#next').addEventListener('click',()=>{if(T.i===L.length-1){location.hash='train';return}T.i++;saveT();drawLesson();$('#lesson').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#map').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)goLesson(+b.dataset.i)});
+$('#prev').addEventListener('click',()=>{if(T.i>0)goLesson(T.i-1)});
+$('#next').addEventListener('click',()=>{if(T.i===L.length-1){location.hash='train';return}goLesson(T.i+1)});
 
 /* ---------- trainer ---------- */
 const SPOTS=[
@@ -703,10 +799,12 @@ function prep(q){
   shuffle(out);q.opts=out.map(o=>fmt(o.v));q.vals=out.map(o=>o.v);q.msgs=out.map(o=>o.m);q.a=out.findIndex(o=>o.c);return q;
 }
 const CATS=[['Outs & equity',0,['outs','eq','odds']],['Pot odds',1,['ratio','be','decide']],['Implied odds',2,['implied']],['EV & bluffs',3,['ev','bluff','mdf','share']]];
-const S=Object.assign({on:[true,true,true,true]},LS.get('po.set',{}));
+const S=Object.assign({on:[true,true,false,false]},LS.get('po.set',{}));
+if(!S.v4){S.on[2]=false;S.on[3]=false;S.v4=1;LS.set('po.set',S)}
 const ST=Object.assign({n:0,c:0,s:0,best:0},LS.get('po.stats',{}));
 let Q=null,qn=0,done=false;
-function drawCats(){$('#cats').innerHTML=CATS.map(([n,u],i)=>`<button class="chip" style="--c:${UNITS[u].c}" data-c="${i}" aria-pressed="${!!S.on[i]}">${n}</button>`).join('')}
+const chipC=(i)=>{const [n,u]=CATS[i];return `<button class="chip" style="--c:${UNITS[u].c}" data-c="${i}" aria-pressed="${!!S.on[i]}">${n}</button>`};
+function drawCats(){$('#cats').innerHTML=`<div class="cg"><span class="mono">BASICS</span>${chipC(0)}${chipC(1)}</div><div class="cg adv"><span class="mono">ADVANCED · OPTIONAL</span>${chipC(2)}${chipC(3)}</div>`}
 function drawStats(){$('#sC').textContent=`${ST.c} / ${ST.n}`;$('#sS').textContent=`${ST.s} · ${ST.best}`}
 function newQ(){const pool=CATS.filter((c,i)=>S.on[i]).flatMap(c=>c[2]);Q=prep(GEN[pick(pool.length?pool:['be'])]());qn++;done=false;
   $('#qcard').style.setProperty('--c',UNITS[Q.u].c);$('#qcat').textContent=Q.cat.toUpperCase();$('#qnum').textContent='Q'+qn;
@@ -798,7 +896,8 @@ function analyze(hero,board,read){
   o.names=names;return o;
 }
 const STREETS={turn:['Turn','One card to come'],allin:['Flop · all-in','Two cards to come, no more betting'],flopbet:['Flop','Facing a bet, more betting can follow']};
-const G=Object.assign({mode:'guided',st:{turn:true,allin:true,flopbet:true},imp:true},LS.get('po.game',{}));
+const G=Object.assign({mode:'guided',st:{turn:true,allin:true,flopbet:true},imp:false},LS.get('po.game',{}));
+if(!G.v4){G.imp=false;G.v4=1;LS.set('po.game',G)}
 const GS=Object.assign({hands:0,right:0,ev:0,steps:0,stepsRight:0},LS.get('po.gstats',{}));
 const r5=x=>Math.max(5,Math.round(x/5)*5);
 const FAM=[['draw',50],['pair',30],['set',10],['two',10]];
@@ -878,7 +977,9 @@ let H=null,steps=[],si=0;
 const SC=[['turn','Turn'],['allin','Flop all-in'],['flopbet','Flop, facing a bet']];
 function drawGameCtl(){
   document.querySelectorAll('#gmode [data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.mode));
-  $('#gst').innerHTML=SC.map(([k,l])=>`<button class="chip" style="--c:var(--b)" data-s="${k}" aria-pressed="${!!G.st[k]}">${l}</button>`).join('')+`<button class="chip" style="--c:var(--m)" data-imp="1" aria-pressed="${!!G.imp}">Implied odds hands</button>`;
+  $('#gst').innerHTML=`<div class="cg"><span class="mono">SPOTS TO DEAL</span>${SC.map(([k,l])=>`<button class="chip" style="--c:var(--b)" data-s="${k}" aria-pressed="${!!G.st[k]}">${l}</button>`).join('')}</div><div class="cg adv"><span class="mono">ADVANCED · OPTIONAL</span><button class="chip" style="--c:var(--m)" data-imp="1" aria-pressed="${!!G.imp}">Implied odds hands</button></div>`;
+  const on=SC.filter(([k])=>G.st[k]).map(([,l])=>l.replace(', facing a bet',' bet'));
+  $('#setsum').textContent=`${G.mode==='guided'?'Guided':'Decision only'} · ${on.join(', ')}${G.imp?' · implied odds':''}`;
 }
 let shownEV=null;
 const evTxt=v=>(v>0?'+':v<0?'−':'')+'$'+Math.abs(v);
@@ -968,14 +1069,26 @@ document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){co
   if(e.target.closest('#shX')||(!$('#sheet').hidden&&!e.target.closest('#sheet')))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
+const HOW={
+learn:['How the tutorial works','<ul><li>Read the lesson and its worked example, then answer the quick check at the bottom.</li><li>Tap any <span style="text-decoration:underline dotted 3px var(--p);text-underline-offset:4px">underlined word</span> for a definition.</li><li>Lessons 1–9 are <b>the basics</b>. Lessons 10–15 are <b>advanced</b> and optional: skip them until the basics feel automatic.</li><li>Jump to any lesson from the lesson list.</li></ul>'],
+train:['How the trainer works','<ul><li>Turn topics on or off with the chips at the top. The Advanced topics start off.</li><li>Pick an answer. A wrong pick tells you the likely mistake, then shows the worked solution. Off by rounding counts as “so close”.</li><li>Use keys 1–4 and Enter on a computer.</li></ul>'],
+play:['How Call or Fold works','<ul><li><b>Guided steps</b> walks you through outs, equity and price before you decide. <b>Decision only</b> is the real thing. Switch in Table settings.</li><li>Each hand tells you what villain has (top pair, two pair, a set, a flush or a straight). Your outs are the cards that beat it. Some cards that improve you are <b>dead</b>.</li><li>Table settings also choose which spots get dealt: turn, flop all-in or flop facing a bet. Implied-odds hands are advanced and start off.</li><li><b>EV won</b> scores the decision, not the luck: a good call earns its average value even if the card never comes.</li></ul>']};
+document.addEventListener('click',e=>{const h=e.target.closest('[data-how]');if(h){const [t,b]=HOW[h.dataset.how];openSheet(t,b,h)}
+  const lp=e.target.closest('#lpick');if(lp)openSheet('All lessons',mapHTML(),lp);
+  const sb=e.target.closest('#shB [data-i]');if(sb){closeSheet();goLesson(+sb.dataset.i)}});
 /* ---------- home ---------- */
-function drawHome(){const d=T.done.length;
+const firstOpen=(a,b)=>{for(let i=a;i<=b;i++)if(!T.done.includes(i))return i;return a};
+function drawHome(){const d=T.done.length,db=T.done.filter(i=>i<9).length,da=T.done.filter(i=>i>=9).length;
   $('#hT').textContent=d?`${d} of 15 lessons done`:'Not started yet';
-  $('#hTgo').textContent=d===0?'Start lesson 1 →':d>=15?'Review the lessons →':`Continue with lesson ${T.i+1} →`;
+  $('#hNext').textContent=d===0?'Start lesson 1 →':d>=15?'Review the lessons →':`Continue with lesson ${T.i+1} →`;
+  $('#hB').textContent=`${db} of 9 lessons done`;$('#hA').textContent=`${da} of 6 lessons done`;
+  $('#hBgo').textContent=db===0?'Start lesson 1 →':db>=9?'Review →':`Lesson ${firstOpen(0,8)+1} →`;
+  $('#hAgo').textContent=da===0?'Lesson 10 →':da>=6?'Review →':`Lesson ${firstOpen(9,14)+1} →`;
   $('#hQ').textContent=ST.n?`${ST.c} of ${ST.n} correct · best streak ${ST.best}`:'No questions answered yet';
   const ev=Math.round(GS.ev);$('#hG').textContent=GS.hands?`${GS.hands} hands · ${Math.round(100*GS.right/GS.hands)}% correct · EV ${ev>=0?'+':'−'}$${Math.abs(ev)}`:'No hands played yet';}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(!a)return;const k=+a.dataset.track;T.i=k?firstOpen(9,14):firstOpen(0,8);saveT();drawLesson()});
 /* ---------- routing ---------- */
-function route(){const h=location.hash.slice(1),v=['learn','train','play'].includes(h)?h:'home';$('#v-home').hidden=v!=='home';if(v==='home')drawHome();$('#v-learn').hidden=v!=='learn';$('#v-train').hidden=v!=='train';$('#v-play').hidden=v!=='play';
+function route(){const h=location.hash.slice(1),v=['learn','train','play'].includes(h)?h:'home';document.body.dataset.v=v;closeSheet();$('#v-home').hidden=v!=='home';if(v==='home')drawHome();$('#v-learn').hidden=v!=='learn';$('#v-train').hidden=v!=='train';$('#v-play').hidden=v!=='play';
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='train'&&!Q)newQ();if(v==='play'&&!H)newHand()}
 addEventListener('hashchange',route);
