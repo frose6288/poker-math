@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="claude:search" content="A loud, sticker-style poker math app: a fifteen-lesson tutorial in two tracks, the basics (outs and pot odds) and optional advanced lessons (implied odds, expected value, minimum defense frequency and bluff ratios), an endless multiple-choice trainer, and a Call or Fold game that deals real hands to decide on. Neo-brutalist look with thick black outlines, hard shadows and bright flat colors. Like poker math flashcards or a pot odds quiz.">
+<meta name="claude:search" content="A loud, sticker-style poker math app: an eighteen-lesson tutorial in two tracks, the basics (position, starting hands, outs and pot odds) and optional advanced lessons (implied odds, expected value, minimum defense frequency and bluff ratios), an endless multiple-choice trainer, and a Call or Fold game that deals real hands to decide on. Neo-brutalist look with thick black outlines, hard shadows and bright flat colors. Like poker math flashcards or a pot odds quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +72,7 @@ nav.tabs a[aria-current]{background:var(--dk);color:var(--y)}
   <svg class="deco big" aria-hidden="true" style="right:2%;bottom:10px;width:150px" viewBox="0 0 150 30"><polyline points="2,26 20,4 38,26 56,4 74,26 92,4 110,26 128,4 146,26" fill="none" stroke="#151515" stroke-width="6"/></svg>
   <svg class="deco big" aria-hidden="true" style="right:28%;top:22px;width:46px" viewBox="0 0 100 100"><polygon points="50,6 94,90 6,90" fill="#3ddc97" stroke="#151515" stroke-width="7"/></svg>
   <div class="wrap">
-    <span class="badge mono">OUTS ● POT ODDS ● EV</span>
+    <span class="badge mono">PREFLOP ● OUTS ● POT ODDS ● EV</span>
     <h1>Poker math <span>lab</span></h1>
     <p>Poker math for live players: learn it, drill it, then use it on real hands.</p>
   </div>
@@ -217,7 +217,7 @@ main{padding:26px 0 70px}
       <h2>Make the <span class="hl">right call</span> at the table</h2>
       <p>Facing a bet with a draw, the math says call or fold. Learn it in plain English, drill it until it's quick, then use it on real hands.</p>
       <a class="btn big" href="#learn" id="hNext">Start lesson 1 →</a>
-      <p class="mono upd">UPDATED DEC 18, 2026 · V4</p>
+      <p class="mono upd">UPDATED DEC 18, 2026 · V5</p>
     </div>
     <div class="qs"><span class="mono">THE DECISION IN 3 QUESTIONS</span><ol><li><b>How many outs do I have?</b> Cards that make my hand.</li><li><b>How often will I hit?</b> Outs × 2 or × 4.</li><li><b>What's the price?</b> The break-even % from the bet. If my chance is higher, I call.</li></ol></div>
   </div>
@@ -225,13 +225,13 @@ main{padding:26px 0 70px}
     <h2 class="sh">Two tracks</h2>
     <div class="tracks">
       <article class="track core">
-        <div class="trh"><span class="stk">START HERE</span><h3>The basics</h3><p>Outs, the rule of 2 and 4, and pot odds. This is most of the math you'll use at a live $1/$2 table.</p></div>
-        <ol class="steps3"><li><b>Learn</b> lessons 1–9</li><li><b>Drill</b> outs and pot odds</li><li><b>Play</b> Call or Fold, guided first</li></ol>
+        <div class="trh"><span class="stk">START HERE</span><h3>The basics</h3><p>Position and starting hands, then outs, the rule of 2 and 4, and pot odds. This is most of what you'll use at a live $1/$2 table.</p></div>
+        <ol class="steps3"><li><b>Learn</b> lessons 1–12</li><li><b>Drill</b> preflop, outs and pot odds</li><li><b>Play</b> Call or Fold, guided first</li></ol>
         <div class="trf"><span class="prog3" id="hB"></span><a class="go" href="#learn" data-track="0" id="hBgo">Start →</a></div>
       </article>
       <article class="track adv">
         <div class="trh"><span class="stk">ADVANCED · OPTIONAL</span><h3>Go deeper</h3><p>Implied odds, EV, MDF and bluffing. Good to know, but if you're new you can skip these until the basics feel automatic.</p></div>
-        <ol class="steps3"><li><b>Learn</b> lessons 10–15</li><li><b>Drill</b> turn on the Advanced topics</li><li><b>Play</b> turn on implied-odds hands</li></ol>
+        <ol class="steps3"><li><b>Learn</b> lessons 13–18</li><li><b>Drill</b> turn on the Advanced topics</li><li><b>Play</b> turn on implied-odds hands</li></ol>
         <div class="trf"><span class="prog3" id="hA"></span><a class="go" href="#learn" data-track="1" id="hAgo">Open →</a></div>
       </article>
     </div>
@@ -239,7 +239,7 @@ main{padding:26px 0 70px}
   <div>
     <h2 class="sh">The tools</h2>
     <div class="tools">
-      <a class="tool" href="#learn" style="--c:var(--p)"><span class="tn mono">LEARN</span><span class="tt"><b>Tutorial</b><span>15 short lessons with a worked example and a quick check.</span><span class="prog3" id="hT"></span></span><span class="ta">→</span></a>
+      <a class="tool" href="#learn" style="--c:var(--p)"><span class="tn mono">LEARN</span><span class="tt"><b>Tutorial</b><span>18 short lessons with a worked example and a quick check.</span><span class="prog3" id="hT"></span></span><span class="ta">→</span></a>
       <a class="tool" href="#train" style="--c:var(--b)"><span class="tn mono" style="color:#fff">DRILL</span><span class="tt"><b>Trainer</b><span>Endless multiple-choice questions that tell you the likely mistake.</span><span class="prog3" id="hQ"></span></span><span class="ta">→</span></a>
       <a class="tool" href="#play" style="--c:var(--m)"><span class="tn mono">PLAY</span><span class="tt"><b>Call or Fold</b><span>Real deals: count your outs, check the price, make the decision.</span><span class="prog3" id="hG"></span></span><span class="ta">→</span></a>
     </div>
@@ -525,6 +525,17 @@ nav.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
 .lband .advs{display:inline-block;margin-left:8px;background:var(--dk);color:#fff;border:2.5px solid var(--dk);border-radius:999px;padding:2px 12px;transform:rotate(1.5deg)}
 .advn{background:var(--bg);border:3px dashed var(--ink);border-radius:6px;padding:10px 14px;font-size:15px;max-width:none!important}
 .advn a{color:inherit;font-weight:700}
+/* preflop lessons */
+.seats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+@media(max-width:700px){.seats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st{display:grid;justify-items:center;gap:0;border:2.5px solid var(--ink);border-radius:6px;background:var(--sc);color:var(--dk);padding:6px 2px;font:700 13px/1.3 'Space Mono',monospace;box-shadow:2px 2px 0 var(--ink)}
+.st b{font:400 15px 'Archivo Black',sans-serif}
+.ocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:8px 0 16px}
+.oc{border:3px solid var(--ink);border-radius:6px;background:var(--card);box-shadow:3px 3px 0 var(--ink);overflow:hidden}
+.oc h4{margin:0;background:var(--sc);color:var(--dk);border-bottom:3px solid var(--ink);padding:6px 10px;font:400 16px 'Archivo Black',sans-serif;text-transform:uppercase}
+.oc h4 span{font:700 13px 'Space Mono',monospace;text-transform:none}
+.oc p{margin:0;padding:5px 10px;font:700 14px/1.45 'Space Mono',monospace}
+.oc p b{font:700 12px 'Work Sans',sans-serif;text-transform:uppercase;color:var(--mut);display:block}
 /* trainer + play controls */
 #cats,#gst{display:flex;flex-wrap:wrap;gap:14px 30px;overflow:visible;padding:0}
 .cg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -581,13 +592,69 @@ catcher:['Bluff-catcher','A hand that only beats bluffs. It loses to any real va
 value:['Value bet','A bet you make because you expect worse hands to call it.'],
 bluff:['Bluff','A bet with a weak hand, hoping better hands fold.'],
 dead:['Dead out','A card that improves your hand but still loses, like a flush card that gives villain a full house. It counts as zero.'],
-pool:['Player pool','The typical players in your games, taken as a group.']};
+pool:['Player pool','The typical players in your games, taken as a group.'],
+position:['Position','Where you sit compared with the button. It sets the order you act in. “In position” means you act after your opponent.'],
+btn:['Button','The dealer seat, marked with a disc. It acts last on every street after the flop, which makes it the best seat at the table.'],
+utg:['Under the gun (UTG)','The seat just left of the big blind. It acts first before the flop.'],
+blinds:['Blinds','The two forced bets posted before the cards are dealt: the small blind and the big blind. At $1/$2 they’re $1 and $2.'],
+suited:['Suited','Both of your hole cards are the same suit, like A♥K♥. Written with an “s”: AKs.'],
+offsuit:['Offsuit','Your two hole cards are different suits, like A♥K♣. Written with an “o”: AKo.'],
+combo:['Combo','One exact two-card hand. A♥K♣ and A♠K♣ are two different combos of AK.'],
+blocker:['Blocker','A card in your hand that makes certain hands less likely for villain, because he can’t hold it too.'],
+setmine:['Set mining','Calling preflop with a small pair mainly to flop a set and win a big pot.'],
+limp:['Limp','Entering the pot by just calling the big blind instead of raising.'],
+open:['Open-raise','The first raise before the flop, when everyone before you folded or limped.'],
+effective:['Effective stack','The smaller of the two stacks in a hand. It’s the most either player can win from the other.'],
+dominated:['Dominated','When your hand shares a card with a better hand, like A9 against AK. You win little when you’re ahead and lose a lot when you’re behind.']};
 const TM=(k,txt)=>`<button type="button" class="term" data-g="${k}">${txt||GLOSS[k][0].toLowerCase()}</button>`;
-const UNITS=[{n:'Outs & drawing odds',c:'var(--p)'},{n:'Pot odds',c:'var(--b)'},{n:'Implied odds',c:'var(--m)'},{n:'EV, MDF & bluffs',c:'var(--o)'}];
+const UNITS=[{n:'Outs & drawing odds',c:'var(--p)'},{n:'Pot odds',c:'var(--b)'},{n:'Implied odds',c:'var(--m)'},{n:'EV, MDF & bluffs',c:'var(--o)'},{n:'Before the flop',c:'var(--y)'}];
+const ORD=[4,0,1,2,3],modNum=u=>ORD.indexOf(u)+1;
+/* ---------- preflop data (lessons + trainer) ---------- */
+const RK='23456789TJQKA';
+const SEATS=[['UTG','early'],['UTG+1','early'],['MP','early'],['LJ','middle'],['HJ','middle'],['CO','late'],['BTN','late'],['SB','blind'],['BB','blind']];
+const SEATN={UTG:'under the gun (UTG)','UTG+1':'in UTG+1',MP:'in middle position (MP)',LJ:'in the lojack (LJ)',HJ:'in the hijack (HJ)',CO:'in the cutoff (CO)',BTN:'on the button (BTN)'};
+const SCOL={early:'var(--p)',middle:'var(--b)',late:'var(--m)',blind:'#b9b4aa'};
+const OPEN=[
+ {g:'Early',seats:['UTG','UTG+1','MP'],p:'66+',s:'ATs+ KJs+ QJs',o:'AQo+'},
+ {g:'Middle',seats:['LJ','HJ'],p:'22+',s:'A8s+ KTs+ QTs+ JTs T9s',o:'AJo+ KQo'},
+ {g:'Late',seats:['CO','BTN'],p:'22+',s:'A2s+ K9s+ Q9s+ J9s+ T9s 98s 87s 76s 65s',o:'ATo+ KJo+ QJo'}];
+const expand=t=>{const r=t.replace('+',''),plus=t.endsWith('+');
+  if(r.length===2)return plus?RK.slice(RK.indexOf(r[0])).split('').map(x=>x+x):[r];
+  const x=RK.indexOf(r[0]),y=RK.indexOf(r[1]),k=r[2];if(!plus)return[r];
+  const out=[];for(let i=y;i<x;i++)out.push(r[0]+RK[i]+k);return out};
+OPEN.forEach(o=>{o.set=new Set([o.p,o.s,o.o].join(' ').split(' ').flatMap(expand))});
+const seatHTML=()=>`<div class="seats">${SEATS.map(([n,g])=>`<span class="st" style="--sc:${SCOL[g]}"><b>${n}</b>${g}</span>`).join('')}</div>`;
+const openHTML=()=>`<div class="ocs">${OPEN.map(o=>`<div class="oc" style="--sc:${SCOL[o.g.toLowerCase()]}"><h4>${o.g} <span>${o.seats.join(' · ')}</span></h4><p><b>Pairs</b> ${o.p}</p><p><b>Suited</b> ${o.s}</p><p><b>Offsuit</b> ${o.o}</p></div>`).join('')}</div>`;
 
 /* ---------- tutorial content ---------- */
 const L=[
-{u:0,t:['What counts as an','out'],b:`<p class="newb">New to the lingo? Tap any underlined word for a quick definition, or open <b>Terms</b> at the top.</p><p>An <b>out</b> is an unseen card that turns your hand into the likely winner. Most of the time you're counting the cards that complete a ${TM('draw')}.</p><p>Count unseen cards from your point of view: on the ${TM('flop')} you've seen 5 (your 2 + the 3 on the ${TM('board')}), so <b>47</b> are unseen. On the ${TM('turn')} it's <b>46</b>. Cards in other players' hands still count as unseen, because you don't know what they are.</p>`,
+{u:4,t:['Why position','matters'],b:`<p class="newb">New to the lingo? Tap any underlined word for a quick definition, or open <b>Terms</b> at the top.</p><p>Your ${TM('position')} is where you sit compared with the ${TM('btn','button')}. It decides when you act, and acting last is worth real money.</p>
+<h3>The seats at a 9-handed table</h3>${seatHTML()}
+<p><b>Before the flop</b>, the player just left of the big blind (${TM('utg','under the gun')}) acts first, and the ${TM('blinds','big blind')} acts last.</p>
+<p><b>After the flop</b>, the first player still in the hand to the left of the button acts first, and the <b>button acts last on every street</b>. That's the seat you want.</p>
+<h3>Why acting last makes money</h3><ul><li><b>You see what they do first.</b> A check often means weakness, and a bet tells you something too.</li><li><b>You get free cards.</b> If villain checks to you with your draw, you can check behind and see the next card for nothing.</li><li><b>You control the pot.</b> Bet for value when they check, or keep the pot small with a medium hand.</li><li><b>Your bluffs work better.</b> You know they've shown weakness before you put chips in.</li></ul>
+<p>Early seats have the most players still to act behind them, so they need stronger hands. Late seats can play more hands, because they'll act last after the flop.</p>`,
+ex:`<p>You hold ${C('Kh Js')}. Under the gun, eight players still act behind you, and any of them could have AK, AJ or a big pair. On the button, only the blinds are left, and you'll act last on every street.</p><p>Same two cards, very different hand.</p>`,
+q:{p:`After the flop, which seat acts last?`,o:['Big blind','Under the gun','Button','Small blind'],a:2,w:`The button acts last on every street after the flop. The big blind acts last only before the flop.`}},
+{u:4,t:['Starting hands','by seat'],b:`<p>Hands are written in shorthand. AKs is ace-king ${TM('suited')}, AKo is ace-king ${TM('offsuit')}, and 77 is a pair of sevens. T stands for a ten, so JTs is jack-ten suited. A “+” means “and better”: 66+ is 66 through AA, and ATs+ is ATs, AJs, AQs and AKs.</p>
+<h3>When it's folded to you</h3><p>A simple starting point for a live $1/$2 game. Raise these hands and fold the rest:</p>${openHTML()}
+<p>The button can play a little wider than this. The blinds are their own topic: you get a discount to play, but you'll act first after the flop.</p>
+<h3>Raise, don't limp</h3><p>Come in with an ${TM('open','open-raise')}, not by just calling the big blind (a ${TM('limp')}). At $1/$2, about $8–$10 is a normal open, plus about $2 more for each player who limped in before you.</p>
+<h3>Hands that cost you money</h3><p>Weak offsuit aces and kings like A9o, A5o and KTo look playable but are often ${TM('dominated')}. When they make top pair, they run into a better ${TM('kicker')}. Live players call raises with AK, AQ and AJ a lot, so these hands win small pots and lose big ones.</p>`,
+ex:`<p>Folded to you in the cutoff with ${C('Qs 9s')}: Q9s is in the late-position range, so raise to about $10.</p><p>Same hand under the gun: fold. Too many players act behind you, and Q9 suited doesn't hold up against the hands that call an early raise.</p>`,
+q:{p:`You're under the gun with ${C('Kd Jc')}. Raise or fold?`,o:['Raise','Fold'],a:1,w:`Fold. From early position, the only offsuit hands to open are AQo and AKo. KJo is a fine open from the cutoff or the button.`}},
+{u:4,t:['Preflop','math'],b:`<h3>Combos: how many ways a hand can be dealt</h3><p>A ${TM('combo')} is one exact two-card hand. Counting combos tells you how likely a hand really is:</p>
+<div class="rows">${[['Pair (77)',6],['Suited (AKs)',4],['Offsuit (AKo)',12],['Any AK',16]].map(([n,v])=>`<div><span>${n}</span><div class="trk"><span style="width:${v/16*100}%"></span></div><b>${v}</b></div>`).join('')}</div>
+<div class="eq">A pair: ${F('4 × 3','2')} = 6 &nbsp;·&nbsp; AK: 4 × 4 = 16</div>
+<p>So AK (16 combos) is dealt more than twice as often as QQ (6). When a tight player shows big strength, count the combos before you assume the worst.</p>
+<h3>Blockers</h3><p>Cards in your hand can't be in villain's. If you hold an ace, only 3 aces are left for villain to make AA with: ${F('3 × 2','2')} = 3 combos instead of 6. Your ace is a ${TM('blocker')}.</p>
+<h3>Set mining</h3><p>With a small pair, you're mostly hoping to flop a ${TM('set')}. Without one, a small pair rarely wins a big pot. You flop a set (or better) about 1 time in 8.5:</p>
+<div class="eq">1 − ${F('48 × 47 × 46','50 × 49 × 48')} ≈ 11.8% ≈ 7.5&nbsp;:&nbsp;1</div>
+<p>So just to break even calling a raise, you need to win about <b>7.5 times your call</b> when you hit. Sets don't always get paid, and sometimes they lose, so the live rule is to ${TM('setmine','set-mine')} only when the ${TM('effective','effective stack')} is at least <b>15 to 20 times the call</b>.</p>
+<h3>Suited vs. offsuit</h3><p>Being suited only adds about 2–3% equity. It's a nice bonus, not a reason to play a hand you'd otherwise fold.</p>`,
+ex:`<p>You hold ${C('5c 5d')}. Villain raises to $12, and you each have $300 behind.</p><p>Break-even: 7.5 × $12 = $90 won when you flop a set. Live rule: ${F('$300','$12')} = 25 times the call, comfortably over 15–20. Call and set-mine.</p>`,
+q:{p:`You hold ${C('As Qd')}. How many combos of AK can villain have?`,o:['16','12','9','8'],a:1,w:`You hold one ace, so villain has 3 aces × 4 kings = 12 combos instead of 16.`}},
+{u:0,t:['What counts as an','out'],b:`<p>An <b>out</b> is an unseen card that turns your hand into the likely winner. Most of the time you're counting the cards that complete a ${TM('draw')}.</p><p>Count unseen cards from your point of view: on the ${TM('flop')} you've seen 5 (your 2 + the 3 on the ${TM('board')}), so <b>47</b> are unseen. On the ${TM('turn')} it's <b>46</b>. Cards in other players' hands still count as unseen, because you don't know what they are.</p>`,
 ex:`<p>You hold ${C('9h 8h')} on ${C('Kh 4h 2c')}.</p><p>There are 13 hearts. You can see 4 of them, so <b>9 hearts</b> are left. That's 9 outs to a flush.</p>`,
 q:{p:`You hold ${C('9c 8d')} on ${C('7h 6s 2c')}. How many outs to a straight?`,o:['4','6','8','9'],a:2,w:`Any 5 or any 10 makes a straight. There are 4 of each, so 8 outs. This is an open-ended straight draw.`}},
 {u:0,t:['Draws to know','cold'],b:`<p>You'll see the same draws over and over. Know these counts instantly:</p><span class="tapme mono">TAP A DRAW TO SEE WHAT IT LOOKS LIKE</span><div class="draws" id="drawRows"></div><p>When you have two draws at once, <b>don't count a card twice</b>. With a flush draw plus an open-ender, two of the eight straight cards are also flush cards: 9 + 6 = 15, not 17.</p>`,
@@ -672,11 +739,14 @@ const DRAWS=[
 ['Flush + open-ender',15,'Combo draw · monster draw','A flush draw and an open-ended straight draw together. On the flop it’s often a favorite even against a made hand.','Jh Th','9h 8c 2h','9 hearts, plus the six 7s and queens that aren’t hearts = 15 outs.']];
 const SIZES=[['¼ pot',.25],['⅓ pot',1/3],['½ pot',.5],['⅔ pot',2/3],['¾ pot',.75],['Pot',1],['1½ pot',1.5],['2× pot',2]];
 
-let T=Object.assign({i:0,done:[]},LS.get('po.tut',{}));
+const NB=L.filter(l=>l.u!==2&&l.u!==3).length,NL=L.length;
+const rawT=LS.get('po.tut',null);
+let T=Object.assign({i:0,done:[],v5:1},rawT||{});
+if(rawT&&!rawT.v5){T.i=Math.min(NL-1,(+T.i||0)+3);T.done=(T.done||[]).map(x=>x+3).filter(x=>x<NL);T.v5=1;LS.set('po.tut',T)}
 const saveT=()=>LS.set('po.tut',T);
-const TRACKS=[['The basics','START HERE',[0,1]],['Advanced','OPTIONAL',[2,3]]];
-const isAdv=i=>L[i].u>=2;
-const unitHTML=ui=>{const u=UNITS[ui];return `<div class="unit" style="--c:${u.c}"><h3><i style="background:${u.c}"></i>Module ${ui+1} · ${u.n}</h3><div class="dots">${L.map((l,i)=>l.u===ui?`<button class="dot${T.done.includes(i)?' done':''}${i===T.i?' cur':''}" data-i="${i}" aria-label="Lesson ${i+1}: ${l.t.join(' ')}">${i+1}</button>`:'').join('')}</div></div>`};
+const TRACKS=[['The basics','START HERE',[4,0,1]],['Advanced','OPTIONAL',[2,3]]];
+const isAdv=i=>L[i].u===2||L[i].u===3;
+const unitHTML=ui=>{const u=UNITS[ui];return `<div class="unit" style="--c:${u.c}"><h3><i style="background:${u.c}"></i>Module ${modNum(ui)} · ${u.n}</h3><div class="dots">${L.map((l,i)=>l.u===ui?`<button class="dot${T.done.includes(i)?' done':''}${i===T.i?' cur':''}" data-i="${i}" aria-label="Lesson ${i+1}: ${l.t.join(' ')}">${i+1}</button>`:'').join('')}</div></div>`};
 function mapHTML(){return TRACKS.map(([n,tag,us],k)=>`<div class="trk2${k?' adv':''}"><h3 class="trkh">${n} <span class="stk">${tag}</span></h3>${k?'<p class="trkn">Skip these until the basics feel automatic.</p>':''}${us.map(unitHTML).join('')}</div>`).join('')+`<p class="prog"><b>${T.done.length} of ${L.length}</b> lessons checked off</p>`}
 function drawMap(){
   $('#map').innerHTML='<h2 class="maph">Lessons</h2>'+mapHTML();
@@ -688,15 +758,15 @@ function drawLesson(){
   const l=L[T.i],u=UNITS[l.u];
   $('#lesson').style.setProperty('--c',u.c);
   const adv=isAdv(T.i);
-  $('#lesson').innerHTML=`<div class="lband"><span class="mono">MODULE ${l.u+1}<span class="un"> · ${u.n.toUpperCase()}</span></span>${adv?'<span class="advs mono">ADVANCED · OPTIONAL</span>':''}<h2>${l.t[0]} <span class="hl" style="background:#fff">${l.t[1]}</span></h2><span class="num">${T.i+1}</span></div>
-  <div class="lbody">${adv?`<p class="advn"><b>Advanced topic.</b> If you're new, you can skip lessons 10–15 for now. The basics (lessons 1–9) cover most decisions at a live table. <a href="#home">See the two tracks</a></p>`:''}${l.b}<div class="ticket"><div class="tag mono">EXAMPLE</div><div class="tb">${l.ex}</div></div></div>
+  $('#lesson').innerHTML=`<div class="lband"><span class="mono">MODULE ${modNum(l.u)}<span class="un"> · ${u.n.toUpperCase()}</span></span>${adv?'<span class="advs mono">ADVANCED · OPTIONAL</span>':''}<h2>${l.t[0]} <span class="hl" style="background:#fff">${l.t[1]}</span></h2><span class="num">${T.i+1}</span></div>
+  <div class="lbody">${adv?`<p class="advn"><b>Advanced topic.</b> If you're new, you can skip lessons ${NB+1}–${NL} for now. The basics (lessons 1–${NB}) cover most decisions at a live table. <a href="#home">See the two tracks</a></p>`:''}${l.b}<div class="ticket"><div class="tag mono">EXAMPLE</div><div class="tb">${l.ex}</div></div></div>
   <div class="check"><span class="mono">QUICK CHECK</span><p class="qq">${l.q.p}</p><div class="opts">${l.q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div id="lfb"></div></div>`;
   const dr=$('#drawRows');if(dr)dr.innerHTML=DRAWS.map(([n,v,aka,def,h,b,why])=>`<details><summary><span>${n}</span><div class="trk"><span style="width:${v/15*100}%"></span></div><b>${v}</b><span class="pl" aria-hidden="true">+</span></summary><div class="dx"><span class="aka">ALSO CALLED: ${aka.toUpperCase()}</span><p>${def}</p><p>Example: ${C(h)} on ${C(b)}</p><p><b>${why}</b></p></div></details>`).join('');
   const orw=$('#oddsRows');if(orw)orw.innerHTML=[1,2,3,4,5,9].map(x=>`<div><span>${x} : 1</span><div class="trk"><span style="width:${100/(x+1)/50*100}%"></span></div><b>${Math.round(100/(x+1))}%</b></div>`).join('');
   const rt=$('#ruleTbl');if(rt)rt.innerHTML='<tr><th>Draw</th><th>Flop ×4</th><th>Exact</th><th>Turn ×2</th><th>Exact</th></tr>'+[['Gutshot',4],['Open-ender',8],['Flush draw',9],['Flush + gutshot',12],['Flush + open-ender',15]].map(([nm,n])=>{const est=n>8?4*n-(n-8):4*n,ex=1-(47-n)*(46-n)/2162;return `<tr><td>${nm} (${n})</td><td>${est}%</td><td class="x">${(ex*100).toFixed(1)}%</td><td>${2*n}%</td><td class="x">${(n/46*100).toFixed(1)}%</td></tr>`}).join('');
   const sr=$('#sizeRows');if(sr)sr.innerHTML=SIZES.map(([n,b])=>{const v=b/(1+2*b);return `<div><span>${n}</span><div class="trk"><span style="width:${v/.4*100}%"></span></div><b>${pct(v)}</b></div>`}).join('');
   $('#prev').disabled=T.i===0;
-  $('#next').textContent=T.i===L.length-1?'Go to the trainer →':T.i===8?'Advanced lessons →':'Next lesson →';
+  $('#next').textContent=T.i===L.length-1?'Go to the trainer →':T.i===NB-1?'Advanced lessons →':'Next lesson →';
   drawMap();
 }
 $('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const l=L[T.i],i=+b.dataset.o,ok=i===l.q.a;
@@ -733,6 +803,7 @@ pct:{fmt:x=>Math.round(x)+'%',ok:1.5,close:4,suf:'%'},
 ratio:{fmt:fr,ok:.15,close:.5,suf:': 1'},
 usd:{fmt:x=>'$'+Math.round(x),pre:'$'},
 ev:{fmt:x=>sign(x),ok:2.5,close:8,pre:'$',signed:true},
+combo:{fmt:x=>String(Math.round(x)),ok:0,close:0},
 count:{fmt:x=>String(Math.round(x)),ok:0,close:1,suf:'outs'}};
 const TIPS={
 outs:['Count your outs on every flop you call. Most players guess; you won’t.','Count risky outs as half: a straight card that also puts three of a suit on the board isn’t clean.','Know these by heart: gutshot 4, open-ender 8, flush draw 9, flush + open-ender 15.'],
@@ -745,8 +816,50 @@ implied:['Implied odds are best when your draw is hidden (a gutshot) and worst w
 ev:['Judge a call by its EV, not by whether it won this time.','A losing-EV call that gets there is still a bad call.'],
 bluff:['A ⅓-pot bluff only needs to work 25% of the time. Small bluffs are cheap.','Low-stakes players fold too little to big bluffs. Pick spots where their range is weak.'],
 mdf:['Live players rarely bluff big river bets, so folding more than MDF is usually fine.','Against small bets, defend closer to MDF. Those are the bets people bluff with.'],
-share:['Pot-size river bet: 1 bluff for every 2 value hands. Half-pot: 1 for every 3.','Low-stakes pools call too much: bluff less, value-bet more.']};
+share:['Pot-size river bet: 1 bluff for every 2 value hands. Half-pot: 1 for every 3.','Low-stakes pools call too much: bluff less, value-bet more.'],
+open:['First one in? Raise or fold. Limping invites the whole table into your pot.','Same cards, different seat, different decision: tight up front, wider on the button.','At $1/$2, open to about $8–$10, plus about $2 for each limper.'],
+combos:['AK (16 combos) is dealt more than twice as often as QQ (6).','Holding an ace cuts villain’s AA combos in half, from 6 to 3.'],
+setmine:['You flop a set about 1 time in 8.5. Most of the time a small pair misses.','Set-mine only when the effective stack is 15–20 times the raise or more.']};
+const SUITS='shdc';
+const handCards=code=>{const sh=shuffle(SUITS.split(''));if(code.length===2)return code[0]+sh[0]+' '+code[1]+sh[1];return code.endsWith('s')?code[0]+sh[0]+' '+code[1]+sh[0]:code[0]+sh[0]+' '+code[1]+sh[1]};
+const NEAR=['A9o','A8o','A5o','KTo','K9o','QTo','JTo','T9o','J8o','K8s','Q8s','T8s','97s','86s','54s','K7s','A4o','Q9o'];
+const ALLC=RK.split('').flatMap(r=>SUITS.split('').map(x=>r+x));
+const cls=(a,b)=>{const ra=RK.indexOf(a[0]),rb=RK.indexOf(b[0]);const[h,l]=ra>=rb?[a,b]:[b,a];return h[0]===l[0]?h[0]+l[0]:h[0]+l[0]};
+const countCombos=(code,held)=>{const deck=ALLC.filter(c=>!held.includes(c));let n=0;for(let i=0;i<deck.length;i++)for(let j=i+1;j<deck.length;j++)if(cls(deck[i],deck[j])===code)n++;return n};
+const gen_open=()=>{const o=pick(OPEN),seat=pick(o.seats),inR=Math.random()<.5;
+  const pool=inR?[...o.set]:[...new Set([...OPEN[2].set,...NEAR])].filter(h=>!o.set.has(h));const h=pick(pool),raise=o.set.has(h);
+  const nm=h.length===2?`${h} (a pair)`:h,list=`pairs ${o.p}, suited ${o.s}, offsuit ${o.o}`;
+  return{k:'open',u:4,cat:'Raise or fold',kind:'choice',opts:['Raise','Fold'],a:raise?0:1,
+  msgs:[`${nm} isn't in the ${o.g.toLowerCase()}-position range. Too many players act behind you for this hand.`,`${nm} is in the ${o.g.toLowerCase()}-position range. Folding it gives up a profitable open.`],
+  q:`You're ${SEATN[seat]}, ${o.g.toLowerCase()} position, and no one has raised yet. You hold ${C(handCards(h))}. Raise or fold?`,
+  ex:`${raise?'Raise':'Fold'}. From ${o.g.toLowerCase()} position, open ${list}. Fold the rest.`}};
+const gen_combos=()=>{if(Math.random()<.5){const t=pick(['pair','s','o','any']),hi=pick('AKQJT98'.split('')),lo=pick(RK.slice(0,RK.indexOf(hi)).split('').slice(-5));
+    const name=t==='pair'?hi+hi:t==='any'?hi+lo:hi+lo+t,ans={pair:6,s:4,o:12,any:16}[t];
+    const M={pair:[[12,'12 is an offsuit hand. A pair picks 2 of the 4 cards of one rank: 4 × 3, halved, = 6.'],[16,'16 is every combo of an unpaired hand like AK. A pair has only 6.'],[4,null]],
+      s:[[16,'16 is every combo, suited or not. Suited means both cards share a suit: one combo per suit, so 4.'],[12,'12 is the offsuit count. Suited is one per suit: 4.'],[6,null]],
+      o:[[16,'16 includes the 4 suited combos. Offsuit only: 16 − 4 = 12.'],[4,'4 is the suited count. Offsuit is 4 × 4 − 4 = 12.'],[6,null]],
+      any:[[12,'12 is only the offsuit ones. Add the 4 suited combos: 16.'],[4,'4 is only the suited ones. Any AK-type hand is 4 × 4 = 16.'],[6,null]]}[t];
+    return{k:'combos',u:4,cat:'Count the combos',kind:'combo',ans,cands:M,q:`How many ${TM('combo','combos')} of <b>${name}</b>${t==='any'?' (suited or offsuit)':''} are there in a full deck?`,
+    ex:t==='pair'?`Pick 2 of the 4 ${hi}s: ${F('4 × 3','2')} = 6.`:t==='any'?`4 × 4 = 16: 4 suited and 12 offsuit.`:t==='s'?`One per suit: 4.`:`4 × 4 = 16 in all, minus the 4 suited = 12.`}}
+  const r1=pick('AKQJ'.split('')),r2=pick(RK.slice(RK.indexOf('T'),RK.indexOf(r1)).split('')),sh=shuffle(SUITS.split('')),held=[r1+sh[0],r2+sh[1]];
+  const others=RK.slice(RK.indexOf('9'),RK.length).split('').filter(r=>r!==r1&&r!==r2);
+  const tgt=pick([r1+r1,r2+r2,r1+r2,cls(r1+'s',pick(others)+'h')]);
+  const ans=countCombos(tgt,held),full=tgt[0]===tgt[1]?6:16;
+  return{k:'combos',u:4,cat:'Blockers',kind:'combo',ans,cands:[[full,'That ignores your own cards. Cards in your hand can’t be in villain’s.'],[tgt[0]===tgt[1]?1:ans===9?12:9,null],[tgt[0]===tgt[1]?4:4,null]],
+  q:`You hold ${C(held.join(' '))}. How many combos of <b>${tgt}</b> can villain have?`,
+  ex:tgt[0]===tgt[1]?`You hold one ${tgt[0]}, so 3 are left: ${F('3 × 2','2')} = 3 combos instead of 6.`:`${tgt.split('').map(r=>held.some(c=>c[0]===r)?3:4).join(' × ')} = ${ans} combos instead of 16, because your cards ${TM('blocker','block')} some of them.`}};
+const gen_setmine=()=>{const R=pick([8,10,12,15,18,20,25]);
+  if(Math.random()<.5){const ans=R*7.5;
+    return{k:'setmine',u:4,cat:'Set mining',kind:'usd',ans,ok:Math.max(2,R*.3),close:R*1.2,cands:[[R*8.5,'“1 in 8.5” means 7.5 misses for every hit, so you need 7.5 times your call, not 8.5.'],[R*15,'15–20 times is the live rule, with a cushion for sets that don’t get paid. Break-even alone is 7.5 times.'],[R*4,null]],
+    q:`You call a raise to ${$m(R)} with a small pair to ${TM('setmine','set-mine')}. You flop a set about 1 time in 8.5. About how much must you win, when you hit, just to break even?`,
+    ex:`1 hit for every 7.5 misses, so you need about 7.5 × $${R} = $${ans} when you hit. Because sets don’t always get paid, the live rule asks for 15–20 times the call.`}}
+  const call=Math.random()<.5,k=call?pick([25,30,40]):pick([6,8,10]),S=R*k,pr=pick(['22','33','44','55','66']);
+  return{k:'setmine',u:4,cat:'Set mining',kind:'choice',opts:['Call','Fold'],a:call?0:1,
+  msgs:[`Only ${k} times the raise is behind. Even when you flop a set you can’t win enough to make up for all the misses.`,`${k} times the raise is behind, well over 15–20. That’s a profitable set-mine.`],
+  q:`You hold ${C(handCards(pr))} in position. Villain raises to ${$m(R)}, and the ${TM('effective','effective stack')} is ${$m(S)}. Call to set-mine or fold?`,
+  ex:`${F('$'+S,'$'+R)} = ${k} times the raise. ${call?'That’s over the 15–20 live rule: call.':'That’s under the 15–20 live rule: fold.'}`}};
 const GEN={
+open:gen_open,combos:gen_combos,setmine:gen_setmine,
 outs(){const s=pick(SPOTS),p=shuffle(['s','h','d','c']),m={s:p[0],h:p[1],d:p[2],c:p[3]};
   return{k:'outs',u:0,cat:'Count the outs',kind:'count',ans:s.n,cands:s.miss.concat([[s.n+2,null],[s.n-2,null],[s.n+3,null]]).filter(c=>c[0]>0),q:`You hold ${C(remap(s.h,m))} on ${C(remap(s.b,m))}. ${s.ask}`,ex:s.w};},
 eq(){const n=pick([2,4,5,6,8,9,10,12,15]),flop=Math.random()<.5;
@@ -798,13 +911,14 @@ function prep(q){
   let k=1;while(out.length<4){const v=K.signed?q.ans+k*7*(k%2?1:-1):q.kind==='count'?q.ans+k+1:q.ans*(1+k*.37)+k;if((K.signed||v>0)&&!out.some(o=>fmt(o.v)===fmt(v)))out.push({v,m:null});k++}
   shuffle(out);q.opts=out.map(o=>fmt(o.v));q.vals=out.map(o=>o.v);q.msgs=out.map(o=>o.m);q.a=out.findIndex(o=>o.c);return q;
 }
-const CATS=[['Outs & equity',0,['outs','eq','odds']],['Pot odds',1,['ratio','be','decide']],['Implied odds',2,['implied']],['EV & bluffs',3,['ev','bluff','mdf','share']]];
-const S=Object.assign({on:[true,true,false,false]},LS.get('po.set',{}));
+const CATS=[['Outs & equity',0,['outs','eq','odds']],['Pot odds',1,['ratio','be','decide']],['Implied odds',2,['implied']],['EV & bluffs',3,['ev','bluff','mdf','share']],['Preflop',4,['open','combos','setmine']]];
+const S=Object.assign({on:[true,true,false,false,true]},LS.get('po.set',{}));
 if(!S.v4){S.on[2]=false;S.on[3]=false;S.v4=1;LS.set('po.set',S)}
+if(!S.v5){S.on[4]=true;S.v5=1;LS.set('po.set',S)}
 const ST=Object.assign({n:0,c:0,s:0,best:0},LS.get('po.stats',{}));
 let Q=null,qn=0,done=false;
 const chipC=(i)=>{const [n,u]=CATS[i];return `<button class="chip" style="--c:${UNITS[u].c}" data-c="${i}" aria-pressed="${!!S.on[i]}">${n}</button>`};
-function drawCats(){$('#cats').innerHTML=`<div class="cg"><span class="mono">BASICS</span>${chipC(0)}${chipC(1)}</div><div class="cg adv"><span class="mono">ADVANCED · OPTIONAL</span>${chipC(2)}${chipC(3)}</div>`}
+function drawCats(){$('#cats').innerHTML=`<div class="cg"><span class="mono">BASICS</span>${chipC(4)}${chipC(0)}${chipC(1)}</div><div class="cg adv"><span class="mono">ADVANCED · OPTIONAL</span>${chipC(2)}${chipC(3)}</div>`}
 function drawStats(){$('#sC').textContent=`${ST.c} / ${ST.n}`;$('#sS').textContent=`${ST.s} · ${ST.best}`}
 function newQ(){const pool=CATS.filter((c,i)=>S.on[i]).flatMap(c=>c[2]);Q=prep(GEN[pick(pool.length?pool:['be'])]());qn++;done=false;
   $('#qcard').style.setProperty('--c',UNITS[Q.u].c);$('#qcat').textContent=Q.cat.toUpperCase();$('#qnum').textContent='Q'+qn;
@@ -833,7 +947,6 @@ addEventListener('keydown',e=>{if($('#v-train').hidden||e.target.closest('input,
   else if(e.key==='Enter'&&done&&document.activeElement!==$('#qnext')){newQ();e.preventDefault()}});
 
 /* ---------- call or fold game ---------- */
-const RK='23456789TJQKA';
 const rv=c=>RK.indexOf(c[0]);
 const DECK=[...RK].flatMap(r=>[...'shdc'].map(s=>r+s));
 function straightIn(cards){const s=new Set(cards.map(rv));if(s.has(12))s.add(-1);for(let lo=-1;lo<=8;lo++){let ok=true;for(let k=0;k<5;k++)if(!s.has(lo+k)){ok=false;break}if(ok)return true}return false}
@@ -1070,23 +1183,23 @@ document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){co
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 const HOW={
-learn:['How the tutorial works','<ul><li>Read the lesson and its worked example, then answer the quick check at the bottom.</li><li>Tap any <span style="text-decoration:underline dotted 3px var(--p);text-underline-offset:4px">underlined word</span> for a definition.</li><li>Lessons 1–9 are <b>the basics</b>. Lessons 10–15 are <b>advanced</b> and optional: skip them until the basics feel automatic.</li><li>Jump to any lesson from the lesson list.</li></ul>'],
-train:['How the trainer works','<ul><li>Turn topics on or off with the chips at the top. The Advanced topics start off.</li><li>Pick an answer. A wrong pick tells you the likely mistake, then shows the worked solution. Off by rounding counts as “so close”.</li><li>Use keys 1–4 and Enter on a computer.</li></ul>'],
+learn:['How the tutorial works','<ul><li>Read the lesson and its worked example, then answer the quick check at the bottom.</li><li>Tap any <span style="text-decoration:underline dotted 3px var(--p);text-underline-offset:4px">underlined word</span> for a definition.</li><li>Lessons 1–12 are <b>the basics</b>, starting with position and starting hands. Lessons 13–18 are <b>advanced</b> and optional: skip them until the basics feel automatic.</li><li>Jump to any lesson from the lesson list.</li></ul>'],
+train:['How the trainer works','<ul><li>Turn topics on or off with the chips at the top. Preflop covers raise-or-fold by seat, combos and set mining. The Advanced topics start off.</li><li>Pick an answer. A wrong pick tells you the likely mistake, then shows the worked solution. Off by rounding counts as “so close”.</li><li>Use keys 1–4 and Enter on a computer.</li></ul>'],
 play:['How Call or Fold works','<ul><li><b>Guided steps</b> walks you through outs, equity and price before you decide. <b>Decision only</b> is the real thing. Switch in Table settings.</li><li>Each hand tells you what villain has (top pair, two pair, a set, a flush or a straight). Your outs are the cards that beat it. Some cards that improve you are <b>dead</b>.</li><li>Table settings also choose which spots get dealt: turn, flop all-in or flop facing a bet. Implied-odds hands are advanced and start off.</li><li><b>EV won</b> scores the decision, not the luck: a good call earns its average value even if the card never comes.</li></ul>']};
 document.addEventListener('click',e=>{const h=e.target.closest('[data-how]');if(h){const [t,b]=HOW[h.dataset.how];openSheet(t,b,h)}
   const lp=e.target.closest('#lpick');if(lp)openSheet('All lessons',mapHTML(),lp);
   const sb=e.target.closest('#shB [data-i]');if(sb){closeSheet();goLesson(+sb.dataset.i)}});
 /* ---------- home ---------- */
 const firstOpen=(a,b)=>{for(let i=a;i<=b;i++)if(!T.done.includes(i))return i;return a};
-function drawHome(){const d=T.done.length,db=T.done.filter(i=>i<9).length,da=T.done.filter(i=>i>=9).length;
-  $('#hT').textContent=d?`${d} of 15 lessons done`:'Not started yet';
-  $('#hNext').textContent=d===0?'Start lesson 1 →':d>=15?'Review the lessons →':`Continue with lesson ${T.i+1} →`;
-  $('#hB').textContent=`${db} of 9 lessons done`;$('#hA').textContent=`${da} of 6 lessons done`;
-  $('#hBgo').textContent=db===0?'Start lesson 1 →':db>=9?'Review →':`Lesson ${firstOpen(0,8)+1} →`;
-  $('#hAgo').textContent=da===0?'Lesson 10 →':da>=6?'Review →':`Lesson ${firstOpen(9,14)+1} →`;
+function drawHome(){const d=T.done.length,db=T.done.filter(i=>i<NB).length,da=T.done.filter(i=>i>=NB).length;
+  $('#hT').textContent=d?`${d} of ${NL} lessons done`:'Not started yet';
+  $('#hNext').textContent=d===0?'Start lesson 1 →':d>=NL?'Review the lessons →':`Continue with lesson ${T.i+1} →`;
+  $('#hB').textContent=`${db} of ${NB} lessons done`;$('#hA').textContent=`${da} of ${NL-NB} lessons done`;
+  $('#hBgo').textContent=db===0?'Start lesson 1 →':db>=NB?'Review →':`Lesson ${firstOpen(0,NB-1)+1} →`;
+  $('#hAgo').textContent=da===0?`Lesson ${NB+1} →`:da>=NL-NB?'Review →':`Lesson ${firstOpen(NB,NL-1)+1} →`;
   $('#hQ').textContent=ST.n?`${ST.c} of ${ST.n} correct · best streak ${ST.best}`:'No questions answered yet';
   const ev=Math.round(GS.ev);$('#hG').textContent=GS.hands?`${GS.hands} hands · ${Math.round(100*GS.right/GS.hands)}% correct · EV ${ev>=0?'+':'−'}$${Math.abs(ev)}`:'No hands played yet';}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(!a)return;const k=+a.dataset.track;T.i=k?firstOpen(9,14):firstOpen(0,8);saveT();drawLesson()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(!a)return;const k=+a.dataset.track;T.i=k?firstOpen(NB,NL-1):firstOpen(0,NB-1);saveT();drawLesson()});
 /* ---------- routing ---------- */
 function route(){const h=location.hash.slice(1),v=['learn','train','play'].includes(h)?h:'home';document.body.dataset.v=v;closeSheet();$('#v-home').hidden=v!=='home';if(v==='home')drawHome();$('#v-learn').hidden=v!=='learn';$('#v-train').hidden=v!=='train';$('#v-play').hidden=v!=='play';
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
