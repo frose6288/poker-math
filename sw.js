@@ -1,5 +1,5 @@
 // Poker math lab offline helper. Change VERSION when you upload a new index.html.
-const VERSION = 'pml-v5';
+const VERSION = 'pml-v6';
 const FONTS = VERSION + '-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 

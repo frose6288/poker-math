@@ -65,7 +65,7 @@ nav.tabs a[aria-current]{background:var(--dk);color:var(--y)}
 .shx{position:absolute;right:12px;top:12px;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--p);color:var(--dk);font:700 22px/1 'Space Mono',monospace;display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--ink)}
 .gl{margin:0}.gl dt{font-weight:700;margin-top:12px}.gl dd{margin:2px 0 0}
 </style>
-<div class="topbar"><div class="wrap tbin"><a class="logo" href="#home">Poker math <span>lab</span></a><nav class="tabs" aria-label="Sections"><a href="#home" data-v="home"><i style="background:var(--y)"></i>Home</a><a href="#learn" data-v="learn"><i style="background:var(--p)"></i>Learn</a><a href="#train" data-v="train"><i style="background:var(--b)"></i>Drill</a><a href="#play" data-v="play"><i style="background:var(--m)"></i>Play</a></nav><button type="button" class="termsbtn" id="termsBtn">Terms</button></div></div>
+<div class="topbar"><div class="wrap tbin"><a class="logo" href="#home">Poker math <span>lab</span></a><nav class="tabs" aria-label="Sections"><a href="#home" data-v="home"><i style="background:var(--y)"></i>Home</a><a href="#learn" data-v="learn"><i style="background:var(--p)"></i>Learn</a><a href="#train" data-v="train"><i style="background:var(--b)"></i>Drill</a><a href="#play" data-v="play"><i style="background:var(--m)"></i>Play</a><a href="#review" data-v="review"><i style="background:var(--o)"></i>Review</a></nav><button type="button" class="termsbtn" id="termsBtn">Terms</button></div></div>
 <header id="hero">
   <svg class="deco star" aria-hidden="true" style="right:4%;top:18px;width:90px" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38" fill="#ff4f9a" stroke="#151515" stroke-width="5"/></svg>
   <svg class="deco big" aria-hidden="true" style="right:16%;bottom:26px;width:64px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#3b6cff" stroke="#151515" stroke-width="6"/></svg>
@@ -217,7 +217,7 @@ main{padding:26px 0 70px}
       <h2>Make the <span class="hl">right call</span> at the table</h2>
       <p>Facing a bet with a draw, the math says call or fold. Learn it in plain English, drill it until it's quick, then use it on real hands.</p>
       <a class="btn big" href="#learn" id="hNext">Start lesson 1 →</a>
-      <p class="mono upd">UPDATED DEC 18, 2026 · V5</p>
+      <p class="mono upd">UPDATED DEC 18, 2026 · V6</p>
     </div>
     <div class="qs"><span class="mono">THE DECISION IN 3 QUESTIONS</span><ol><li><b>How many outs do I have?</b> Cards that make my hand.</li><li><b>How often will I hit?</b> Outs × 2 or × 4.</li><li><b>What's the price?</b> The break-even % from the bet. If my chance is higher, I call.</li></ol></div>
   </div>
@@ -242,6 +242,7 @@ main{padding:26px 0 70px}
       <a class="tool" href="#learn" style="--c:var(--p)"><span class="tn mono">LEARN</span><span class="tt"><b>Tutorial</b><span>18 short lessons with a worked example and a quick check.</span><span class="prog3" id="hT"></span></span><span class="ta">→</span></a>
       <a class="tool" href="#train" style="--c:var(--b)"><span class="tn mono" style="color:#fff">DRILL</span><span class="tt"><b>Trainer</b><span>Endless multiple-choice questions that tell you the likely mistake.</span><span class="prog3" id="hQ"></span></span><span class="ta">→</span></a>
       <a class="tool" href="#play" style="--c:var(--m)"><span class="tn mono">PLAY</span><span class="tt"><b>Call or Fold</b><span>Real deals: count your outs, check the price, make the decision.</span><span class="prog3" id="hG"></span></span><span class="ta">→</span></a>
+      <a class="tool" href="#review" style="--c:var(--o)"><span class="tn mono">REVIEW</span><span class="tt"><b>Hand Review</b><span>Enter a hand you played at the table and see if your call or fold was right.</span></span><span class="ta">→</span></a>
     </div>
   </div>
   <div class="note2"><span class="tag">!</span><p>Assumes you know the hand rankings. Every other poker word is in <b>Terms</b> at the top. Progress is saved on this device, and the installed app works offline.</p></div>
@@ -404,9 +405,92 @@ main{padding:26px 0 70px}
     </div>
   </div>
 </section>
+<section id="v-review" hidden>
+  <div class="vhead"><h2>Hand Review</h2><button type="button" class="how" data-how="review">How it works</button></div>
+  <div class="pgrid">
+    <div>
+      <div id="rfelt">
+        <div class="rgrp"><span class="who mono">YOU</span><div class="rslots" id="rsHero"></div></div>
+        <div class="rgrp"><span class="who mono">BOARD</span><div class="rslots" id="rsBoard"></div><span class="mono rhint" id="rsStreet"></span></div>
+        <div class="rgrp"><span class="who mono">VILLAIN</span>
+          <div class="seg rseg" id="rvmode" role="group" aria-label="Villain's hand"><button type="button" data-vm="pick" aria-pressed="true">What I put him on</button><button type="button" data-vm="exact" aria-pressed="false">Exact cards</button></div>
+          <div id="rvbox"></div>
+        </div>
+      </div>
+      <div id="rpick" class="rpick" aria-label="Card picker"></div>
+    </div>
+    <div>
+      <div id="rspot">
+        <h3 class="steph">The betting</h3>
+        <div class="rmoney"><label><span class="mono">POT BEFORE HIS BET</span><span class="rin"><b>$</b><input id="rP" type="number" inputmode="decimal" min="1" step="1" placeholder="60"></span></label><label><span class="mono">HIS BET</span><span class="rin"><b>$</b><input id="rB" type="number" inputmode="decimal" min="1" step="1" placeholder="40"></span></label></div>
+        <div id="rallinw"><p class="mono chiplab">ON THE FLOP</p><div class="seg rseg" id="rallin" role="group" aria-label="Flop situation"><button type="button" data-ai="0" aria-pressed="true">More betting to come</button><button type="button" data-ai="1" aria-pressed="false">He's all-in</button></div></div>
+        <p class="mono chiplab">WHAT DID YOU DO?</p>
+        <div class="seg rseg" id="ract" role="group" aria-label="Your decision"><button type="button" data-a="call" aria-pressed="false">I called</button><button type="button" data-a="fold" aria-pressed="false">I folded</button></div>
+        <button type="button" class="btn rgo" id="rgo">Review my decision →</button>
+        <p class="rmiss" id="rmiss"></p>
+        <button type="button" class="greset" id="rclear">Clear and start over</button>
+      </div>
+      <div id="rout"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <style>
+/* ---- hand review ---- */
+#rfelt{background:var(--o);color:var(--dk);border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);padding:16px 14px 18px;display:grid;gap:16px;justify-items:center;text-align:center}
+.rgrp{display:grid;gap:8px;justify-items:center;width:100%}
+.rslots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rslot{width:54px;height:74px;border-radius:7px;border:3px dashed var(--dk);background:rgba(255,255,255,.35);color:var(--dk);display:grid;place-content:center;justify-items:center;font:700 22px/1 'Space Mono',monospace;padding:0;box-shadow:none;transition:transform .08s}
+.rslot.on{background:#fff;border-style:solid;box-shadow:3px 3px 0 var(--dk)}
+.rslot.r{color:#d3142d}
+.rslot i{font-style:normal;font-size:20px}
+.rslot small{font:700 10px/1.2 'Space Mono',monospace;color:var(--dk)}
+.rslot.act{outline:4px solid var(--b);outline-offset:3px;transform:translateY(-3px)}
+.rslot.gap{margin-left:10px}
+.rhint{font-size:12px;background:#fff;border:2px solid var(--dk);border-radius:999px;padding:1px 10px;transform:rotate(-1deg)}
+.rseg{display:flex;width:100%;max-width:440px;margin:0}
+.rseg button{flex:1;padding:0 8px;font-size:14px}
+#rfelt .rseg{background:#fff;color:var(--dk);box-shadow:3px 3px 0 var(--dk);border-color:var(--dk)}
+#rfelt .rseg button{color:var(--dk)}#rfelt .rseg button+button{border-color:var(--dk)}
+#rfelt .rseg button[aria-pressed=true]{background:var(--dk);color:#fff}
+#rvbox{display:grid;gap:8px;justify-items:center;width:100%}
+.rreads{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rreads .chip{--c:var(--y);min-height:44px;font-size:15px;background:#fff;color:var(--dk);border-color:var(--dk);box-shadow:3px 3px 0 var(--dk)}
+.rreads .chip[aria-pressed=true]{background:var(--y)}
+.rnote{margin:0;font-size:14px;max-width:30em}
+.rpick{margin-top:22px;border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:14px}
+.rpick .mono{color:var(--mut);margin:0 0 8px;display:block}
+.rranks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.rsuits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.rk,.rsu{min-height:46px;border:3px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 18px 'Space Mono',monospace;padding:0;transition:transform .08s,box-shadow .08s}
+.rsu{font-size:24px;background:#fff;color:#151515}.rsu.r{color:#d3142d}
+.rk[aria-pressed=true]{background:var(--y);color:var(--dk)}
+.rk:active,.rsu:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.rk:disabled,.rsu:disabled{opacity:.3;box-shadow:none;border-style:dashed}
+.rtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rtools button{min-height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:14px}
+#rspot{border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:18px;display:grid;gap:10px}
+#rspot .chiplab{margin:6px 0 0}
+.rmoney{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rmoney label{display:grid;gap:6px}
+.rmoney .mono{color:var(--mut);font-size:12px}
+.rin{display:flex;align-items:center;border:3px solid var(--ink);border-radius:6px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:0 10px;min-height:52px}
+.rin b{font:700 20px 'Space Mono',monospace}
+.rin input{border:0;background:transparent;color:var(--ink);font:700 22px 'Space Mono',monospace;width:100%;min-width:0;padding:8px 4px;outline:none}
+.rin:focus-within{outline:3px solid var(--b);outline-offset:2px}
+#rspot .seg{box-shadow:3px 3px 0 var(--ink)}
+.rgo{margin-top:8px;min-height:58px;font-size:18px;background:var(--o)}
+.rgo:disabled{opacity:.5;box-shadow:none;border-style:dashed}
+.rmiss{margin:0;color:var(--mut);font-size:14px;min-height:1em}
+#rout:empty{display:none}
+#rout{margin-top:24px;border:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:18px}
+#rout .fb.verdict{margin-top:0}
+.rsum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 4px;font-size:15px}
+.rsum .mono{color:var(--mut)}
+@media(max-width:719px){.rslot{width:46px;height:64px;font-size:19px}.rslot i{font-size:17px}.rslot.gap{margin-left:6px}#rfelt{padding:14px 8px 16px}.rmoney{gap:10px}}
+@media(prefers-reduced-motion:reduce){.rslot.act{transform:none}}
+
 /* ---- layout pass ---- */
 main.wrap{padding:32px 16px 84px}
 .maph{display:none;font-size:22px;text-transform:uppercase}
@@ -471,8 +555,8 @@ nav.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
 @media(max-width:719px){
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .tbin{min-height:56px}.logo{font-size:18px}.termsbtn{margin-left:auto}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:26;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:3px solid var(--ink)}
-  nav.tabs a{flex-direction:column;justify-content:center;gap:4px;min-height:56px;padding:0 4px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:26;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:3px solid var(--ink)}
+  nav.tabs a{flex-direction:column;justify-content:center;gap:4px;min-height:56px;padding:0 2px;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}
   .sheet{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .shin{max-height:calc(100vh - 170px)}
 }
@@ -554,6 +638,8 @@ nav.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
 .setin{border-top:2.5px dashed var(--ink);padding:12px 14px 16px}
 .setin .seg{margin:0 0 16px}
 .gstats{margin-bottom:14px}.gstats div{padding:5px 10px}.gstats b{font-size:20px}
+/* five tabs: keep the top bar on one line at tablet widths */
+@media(min-width:720px) and (max-width:1099px){nav.tabs{gap:6px}body nav.tabs a{padding:0 10px;font-size:14px;gap:6px}nav.tabs a i{display:none}.logo{font-size:17px}.termsbtn{padding:0 12px;font-size:14px}.tbin{gap:10px}}
 </style>
 <div class="sheet" id="sheet" hidden role="dialog" aria-labelledby="shT"><div class="shin"><button type="button" class="shx" id="shX" aria-label="Close">×</button><h3 id="shT"></h3><div id="shB"></div></div></div>
 <script>
@@ -1185,6 +1271,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const HOW={
 learn:['How the tutorial works','<ul><li>Read the lesson and its worked example, then answer the quick check at the bottom.</li><li>Tap any <span style="text-decoration:underline dotted 3px var(--p);text-underline-offset:4px">underlined word</span> for a definition.</li><li>Lessons 1–12 are <b>the basics</b>, starting with position and starting hands. Lessons 13–18 are <b>advanced</b> and optional: skip them until the basics feel automatic.</li><li>Jump to any lesson from the lesson list.</li></ul>'],
 train:['How the trainer works','<ul><li>Turn topics on or off with the chips at the top. Preflop covers raise-or-fold by seat, combos and set mining. The Advanced topics start off.</li><li>Pick an answer. A wrong pick tells you the likely mistake, then shows the worked solution. Off by rounding counts as “so close”.</li><li>Use keys 1–4 and Enter on a computer.</li></ul>'],
+review:['How Hand Review works','<ul><li>Tap a slot, then pick a rank and a suit. Enter your two cards and the flop. Add the turn if the decision was on the turn.</li><li><b>What I put him on</b> grades you against the hand you read him for (top pair, an overpair, a set, a flush…). Use <b>Exact cards</b> when he showed down, but remember you didn’t know them when you decided.</li><li>Enter the pot before his bet, his bet, and whether you called or folded. On the flop, say whether he was all-in (you see both cards) or more betting could come (you’re buying one card).</li><li>Heads-up only. It counts pot odds, not implied odds, and grades the decision, not whether you got there.</li></ul>'],
 play:['How Call or Fold works','<ul><li><b>Guided steps</b> walks you through outs, equity and price before you decide. <b>Decision only</b> is the real thing. Switch in Table settings.</li><li>Each hand tells you what villain has (top pair, two pair, a set, a flush or a straight). Your outs are the cards that beat it. Some cards that improve you are <b>dead</b>.</li><li>Table settings also choose which spots get dealt: turn, flop all-in or flop facing a bet. Implied-odds hands are advanced and start off.</li><li><b>EV won</b> scores the decision, not the luck: a good call earns its average value even if the card never comes.</li></ul>']};
 document.addEventListener('click',e=>{const h=e.target.closest('[data-how]');if(h){const [t,b]=HOW[h.dataset.how];openSheet(t,b,h)}
   const lp=e.target.closest('#lpick');if(lp)openSheet('All lessons',mapHTML(),lp);
@@ -1200,8 +1287,127 @@ function drawHome(){const d=T.done.length,db=T.done.filter(i=>i<NB).length,da=T.
   $('#hQ').textContent=ST.n?`${ST.c} of ${ST.n} correct · best streak ${ST.best}`:'No questions answered yet';
   const ev=Math.round(GS.ev);$('#hG').textContent=GS.hands?`${GS.hands} hands · ${Math.round(100*GS.right/GS.hands)}% correct · EV ${ev>=0?'+':'−'}$${Math.abs(ev)}`:'No hands played yet';}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(!a)return;const k=+a.dataset.track;T.i=k?firstOpen(NB,NL-1):firstOpen(0,NB-1);saveT();drawLesson()});
+/* ---------- hand review ---------- */
+const RSLOT={h0:'your 1st card',h1:'your 2nd card',b0:'flop card 1',b1:'flop card 2',b2:'flop card 3',b3:'the turn (optional)',v0:'villain’s 1st card',v1:'villain’s 2nd card'};
+const RV=(()=>{const d={hero:[null,null],board:[null,null,null,null],vm:'pick',vill:[null,null],read:null,P:'',B:'',allin:false,did:null,act:'h0'};
+  const s=Object.assign({},d,LS.get('po.rev',{}));
+  const ok=c=>typeof c==='string'&&DECK.includes(c)?c:null;
+  s.hero=[0,1].map(i=>ok((s.hero||[])[i]));s.board=[0,1,2,3].map(i=>ok((s.board||[])[i]));s.vill=[0,1].map(i=>ok((s.vill||[])[i]));
+  if(!['pick','exact'].includes(s.vm))s.vm='pick';if(!['call','fold'].includes(s.did))s.did=null;if(!(s.act in RSLOT))s.act=null;
+  s.P=String(s.P??'');s.B=String(s.B??'');s.allin=!!s.allin;return s})();
+let rRank=null;
+const saveRV=()=>LS.set('po.rev',RV);
+const rGet=k=>k[0]==='h'?RV.hero[+k[1]]:k[0]==='b'?RV.board[+k[1]]:RV.vill[+k[1]];
+const rSet=(k,c)=>{(k[0]==='h'?RV.hero:k[0]==='b'?RV.board:RV.vill)[+k[1]]=c};
+const rUsed=except=>new Set(Object.keys(RSLOT).filter(k=>k!==except&&(k[0]!=='v'||RV.vm==='exact')).map(rGet).filter(Boolean));
+const rOrder=()=>['h0','h1','b0','b1','b2'].concat(RV.vm==='exact'?['v0','v1']:[]);
+const rFlop=()=>RV.board.slice(0,3).every(Boolean);
+const rBoard=()=>RV.board.filter(Boolean);
+const rName=r=>r==='T'?'10':r;
+function rReads(){
+  if(!RV.hero.every(Boolean)||!rFlop())return null;
+  const hero=RV.hero,board=rBoard(),out=[],mk=makeReads(hero,board),cat=ph=>ev7([...ph,...board])[0];
+  const brs=[...new Set(board.map(c=>c[0]))].sort((a,b)=>RK.indexOf(b)-RK.indexOf(a));
+  if(mk.top&&cat(mk.top.ph)===1)out.push({k:'top',label:`Top pair (${rName(brs[0])})`,read:mk.top});
+  const tr=RK.indexOf(brs[0]);
+  if(tr<12){const r=RK[tr+1];if(hero.filter(h=>h[0]===r).length===0)out.push({k:'over',label:`Overpair (${rName(r)}${rName(r)})`,read:{k:'over',desc:`an overpair (${rName(r)}${rName(r)})`,ph:[r+'x',r+'x']}})}
+  if(mk.two&&cat(mk.two.ph)===2)out.push({k:'two',label:`Two pair (${rName(brs[0])}s & ${rName(brs[1])}s)`,read:mk.two});
+  for(const r of brs)if(board.filter(c=>c[0]===r).length===1&&!hero.some(h=>h[0]===r))out.push({k:'set'+r,label:`Set of ${PLR[r]}`,read:{k:'set',desc:`a set of ${PLR[r]}`,ph:[r+'x',r+'x']}});
+  if(mk.flush&&cat(mk.flush.ph)===5)out.push({k:'flush',label:'A made flush',read:mk.flush});
+  if(mk.straight&&cat(mk.straight.ph)===4)out.push({k:'straight',label:'A straight',read:mk.straight});
+  return out}
+const rSlot=(k,extra='')=>{const c=rGet(k),a=RV.act===k?' act':'';
+  if(!c)return `<button type="button" class="rslot${a}${extra}" data-slot="${k}" aria-label="Set ${RSLOT[k]}">${k==='b3'?'<small>TURN<br>(opt)</small>':'?'}</button>`;
+  return `<button type="button" class="rslot on${'hd'.includes(c[1])?' r':''}${a}${extra}" data-slot="${k}" aria-label="Change ${RSLOT[k]}">${rName(c[0])}<i>${SYM[c[1]]}</i></button>`};
+function drawReview(){
+  $('#rsHero').innerHTML=rSlot('h0')+rSlot('h1');
+  $('#rsBoard').innerHTML=rSlot('b0')+rSlot('b1')+rSlot('b2')+rSlot('b3',' gap');
+  const nb=rBoard().length;$('#rsStreet').textContent=RV.board[3]?'TURN · ONE CARD TO COME':rFlop()?'FLOP':'ADD THE FLOP';
+  document.querySelectorAll('#rvmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vm===RV.vm));
+  if(RV.vm==='exact')$('#rvbox').innerHTML=`<div class="rslots">${rSlot('v0')+rSlot('v1')}</div><p class="rnote">Use this when he showed down. Remember to judge the call on what you knew at the time.</p>`;
+  else{const rs=rReads();
+    if(!rs)$('#rvbox').innerHTML='<p class="rnote">Enter your cards and the flop first. Then pick what you put him on.</p>';
+    else{if(RV.read&&!rs.some(x=>x.k===RV.read))RV.read=null;
+      $('#rvbox').innerHTML=rs.length?`<div class="rreads">${rs.map(x=>`<button type="button" class="chip" data-read="${x.k}" aria-pressed="${RV.read===x.k}">${x.label}</button>`).join('')}</div><p class="rnote">Pairs are modeled with no kicker, so a tie or a better kicker doesn’t count as a win.</p>`:'<p class="rnote">No quick picks fit this board. Switch to Exact cards.</p>'}}
+  drawPicker();
+  $('#rP').value=RV.P;$('#rB').value=RV.B;
+  $('#rallinw').hidden=!!RV.board[3];
+  document.querySelectorAll('#rallin button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ai==='1')===RV.allin));
+  document.querySelectorAll('#ract button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===RV.did));
+  const m=rMissing();$('#rgo').disabled=!!m;$('#rmiss').textContent=m?'Still needed: '+m+'.':'';
+  saveRV()}
+function drawPicker(){const k=RV.act,used=rUsed(k);
+  if(!k){$('#rpick').innerHTML='<span class="mono">CARD PICKER</span><p class="rnote">Tap any card above to change it.</p>';return}
+  const ranks=[...RK].reverse(),full=r=>[...SUITS].every(s=>used.has(r+s));
+  $('#rpick').innerHTML=`<span class="mono">PICK ${RSLOT[k].toUpperCase()}</span>
+  <div class="rranks">${ranks.map(r=>`<button type="button" class="rk" data-rk="${r}" aria-pressed="${rRank===r}" ${full(r)?'disabled':''}>${rName(r)}</button>`).join('')}</div>
+  <div class="rsuits">${[...'shdc'].map(s=>`<button type="button" class="rsu${'hd'.includes(s)?' r':''}" data-su="${s}" aria-label="${{s:'spades',h:'hearts',d:'diamonds',c:'clubs'}[s]}" ${!rRank||used.has(rRank+s)?'disabled':''}>${SYM[s]}</button>`).join('')}</div>
+  <div class="rtools">${rGet(k)?'<button type="button" data-rt="clr">Clear this card</button>':''}${k==='b3'&&!rGet(k)?'<button type="button" data-rt="skip">No turn: it was the flop</button>':''}</div>`}
+function rMissing(){const m=[];
+  if(!RV.hero.every(Boolean))m.push('your two cards');
+  if(!rFlop())m.push('the flop');
+  if(RV.vm==='exact'?!RV.vill.every(Boolean):!RV.read)m.push(RV.vm==='exact'?'villain’s two cards':'what you put him on');
+  if(!(+RV.P>0))m.push('the pot');if(!(+RV.B>0))m.push('his bet');
+  if(!RV.did)m.push('what you did');return m.join(', ')}
+function rAdvance(from){const o=rOrder(),i=o.indexOf(from);RV.act=o.slice(i+1).concat(o.slice(0,Math.max(i,0))).find(k=>!rGet(k))||null}
+function rStale(){$('#rout').innerHTML=''}
+$('#v-review').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.slot){RV.act=b.dataset.slot;rRank=null;drawReview();return}
+  if(b.dataset.rk){rRank=rRank===b.dataset.rk?null:b.dataset.rk;drawPicker();return}
+  if(b.dataset.su&&RV.act&&rRank){const k=RV.act;rSet(k,rRank+b.dataset.su);rRank=null;if(k==='b3')RV.act=null;else rAdvance(k);rStale();drawReview();return}
+  if(b.dataset.rt==='clr'){rSet(RV.act,null);rRank=null;rStale();drawReview();return}
+  if(b.dataset.rt==='skip'){RV.act=null;rRank=null;drawReview();return}
+  if(b.dataset.vm){RV.vm=b.dataset.vm;if(RV.act&&RV.act[0]==='v'&&RV.vm!=='exact')RV.act=null;if(RV.vm==='exact'&&!RV.act)rAdvance('b2');rStale();drawReview();return}
+  if(b.dataset.read){RV.read=b.dataset.read;rStale();drawReview();return}
+  if(b.dataset.ai){RV.allin=b.dataset.ai==='1';rStale();drawReview();return}
+  if(b.dataset.a){RV.did=b.dataset.a;rStale();drawReview();return}
+  if(b.id==='rgo'){rReview();return}
+  if(b.id==='rclear'||b.id==='ragain'){Object.assign(RV,{hero:[null,null],board:[null,null,null,null],vill:[null,null],read:null,P:'',B:'',allin:false,did:null,act:'h0'});rRank=null;rStale();drawReview();$('#v-review').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(b.id==='redit'){$('#v-review').scrollIntoView({block:'start',behavior:'smooth'})}
+});
+['rP','rB'].forEach(id=>$('#'+id).addEventListener('input',e=>{RV[id[1]]=e.target.value;rStale();const m=rMissing();$('#rgo').disabled=!!m;$('#rmiss').textContent=m?'Still needed: '+m+'.':'';saveRV()}));
+function rEnum(hero,board,ph,n){const seen=new Set([...hero,...board,...ph]),cand=DECK.filter(c=>!seen.has(c));let w=0,t=0,l=0;const vo=[];
+  const one=extra=>{const h=ev7([...hero,...board,...extra]),v=ev7([...ph,...board,...extra]);return beats(h,v)?1:beats(v,h)?-1:0};
+  if(n===1)for(const c of cand){const r=one([c]);if(r>0)w++;else if(r<0){l++;vo.push(c)}else t++}
+  else for(let i=0;i<cand.length;i++)for(let j=i+1;j<cand.length;j++){const r=one([cand[i],cand[j]]);if(r>0)w++;else if(r<0)l++;else t++}
+  const N=w+t+l;return{eq:(w+t/2)/N,w,t,l,N,vo}}
+const rMoney=x=>{const v=Math.round(x*100)/100;return '$'+(Number.isInteger(v)?v:v.toFixed(2))};
+function rReview(){if(rMissing())return;
+  const hero=RV.hero,board=rBoard(),P=+RV.P,B=+RV.B,street=board.length===4?'turn':RV.allin?'allin':'flopbet';
+  const exact=RV.vm==='exact';let read;
+  if(exact)read={k:'exact',desc:`<span class="nw">${C(RV.vill.join(' '))}</span>`,ph:RV.vill.slice()};
+  else read=rReads().find(x=>x.k===RV.read).read;
+  const Hc=ev7([...hero,...board]),Vc=ev7([...read.ph,...board]),behind=beats(Vc,Hc);
+  if(exact)read.desc=`his ${read.desc} (${CATN[Vc[0]]})`;
+  const need=B/(P+2*B);let eqx,body,o=null;
+  if(behind){o=analyze(hero,board,read);
+    if(exact&&o.taint.length){o.clean=o.clean.concat(o.taint);o.taint=[];o.eff=o.clean.length}
+    const e=o.eff;eqx=street==='allin'?1-(47-e)*(46-e)/2162:street==='turn'?e/46:e/47;
+    const est=street==='allin'?(e>8?4*e-(e-8):4*e):2*e,Hx={o,street,est,eqx,P,B,need};
+    body=`<h4>Your hand</h4><p>${o.names.length?o.names.map(n=>n[0].toUpperCase()+n.slice(1)).join(' + '):'Drawing hand'}, behind ${read.desc.replace(/ \(the top two cards on the board\)/,'')} right now.</p>${outsGroups(Hx)}
+    <h4>Outs</h4><p>${outsLine(Hx)}${exact?' You know his exact cards, so none of your outs are tainted.':''}</p><h4>Equity</h4><p>${eqLine(Hx)}</p><h4>Break-even</h4><p>${beLine(Hx)}</p>`}
+  else{const n=street==='allin'?2:1,r=rEnum(hero,board,read.ph,n);eqx=r.eq;
+    const tie=!beats(Hc,Vc);
+    body=`<h4>Where you stand</h4><p>${tie?`You’re tied with ${read.desc} right now.`:`You’re <b>ahead</b> of ${read.desc} right now: ${CATN[Hc[0]]} against ${CATN[Vc[0]]}. He’s the one drawing.`}</p>
+    ${n===1?`<div class="outs"><div><span class="mono og dd">HIS OUTS · ${r.vo.length}</span><div class="cards">${r.vo.map((c,i)=>C(c).replace('class="pc','style="--i:'+i+'" class="pc')).join('')||'<span class="empty">None</span>'}</div></div></div>
+    <h4>Equity</h4><p>He wins on ${r.vo.length} of ${r.N} cards${r.t?` and ${r.t} chop`:''}. Your equity: <b>${pct1(eqx)}</b>.</p>`
+    :`<h4>Equity</h4><p>Checking every turn and river: you win ${pct1(r.w/r.N)}${r.t?`, chop ${pct1(r.t/r.N)}`:''}. Your equity: <b>${pct1(eqx)}</b>.</p>`}
+    <h4>Break-even</h4><p>${beLine({P,B,need})}</p>`}
+  const shouldCall=eqx>=need,close=Math.abs(eqx-need)<.025,EV=eqx*(P+B)-(1-eqx)*B,abs=Math.round(Math.abs(EV)),called=RV.did==='call',ok=called===shouldCall;
+  const cls=close?'close':ok?'ok':'no';
+  const verdict=close?'Close spot':ok?(called?'Good call':'Good fold'):(called?'Should’ve folded':'Should’ve called');
+  const evline=close?`Your ${pct1(eqx)} equity is within a few points of the ${Math.round(100*need)}% you need. Calling or folding are both fine here: the difference is about $${abs} on average.`
+    :shouldCall?`Calling here is worth about <b>+$${abs}</b> on average.${called?'':' Folding gave that up.'}`:`Calling here loses about <b>$${abs}</b> on average.${called?'':' You saved it.'}`;
+  const impL=L.findIndex(l=>l.u===2)+1;
+  const dec=`Your equity (${pct1(eqx)}) is ${shouldCall?'higher':'lower'} than the ${Math.round(100*need)}% you need: <b>${shouldCall?'call':'fold'}</b>.${!shouldCall&&behind&&street!=='allin'?` This counts pot odds only. If he’d pay you off when you hit, implied odds can close a small gap (lesson ${impL}).`:''}`+(close?' It’s close enough that either play is fine.':'');
+  const sum=`<p class="rsum"><span class="mono">YOU</span>${C(hero.join(' '))}<span class="mono">BOARD</span>${C(board.join(' '))}</p><p class="rsum"><span class="mono">VS</span>${exact?read.desc:esc(read.desc)}<span class="mono">POT</span>${rMoney(P)}<span class="mono">BET</span>${rMoney(B)}<span class="mono">YOU</span>${called?'called':'folded'}</p>`;
+  $('#rout').innerHTML=`<div class="fb ${cls} verdict"><h3>${verdict}</h3><p>${evline}</p></div>
+  <div class="bd">${sum}${body}<h4>Decision</h4><p>${dec}</p><p class="rnote" style="margin-top:12px">${exact?'Judged against his exact cards.':`Judged against what you put him on: ${esc(read.desc)}.`} Whether the card came doesn’t matter: this grades the decision, not the result.</p></div>
+  <div class="lnav"><button class="btn" id="redit" style="background:var(--card);color:var(--ink)">↑ Change something</button><button class="btn" id="ragain" style="background:var(--o)">New hand →</button></div>`;
+  if(ok&&!close)confetti($('#rgo'),14);
+  $('#rout').scrollIntoView({block:'start',behavior:'smooth'})}
 /* ---------- routing ---------- */
-function route(){const h=location.hash.slice(1),v=['learn','train','play'].includes(h)?h:'home';document.body.dataset.v=v;closeSheet();$('#v-home').hidden=v!=='home';if(v==='home')drawHome();$('#v-learn').hidden=v!=='learn';$('#v-train').hidden=v!=='train';$('#v-play').hidden=v!=='play';
+function route(){const h=location.hash.slice(1),v=['learn','train','play','review'].includes(h)?h:'home';document.body.dataset.v=v;closeSheet();$('#v-home').hidden=v!=='home';if(v==='home')drawHome();$('#v-learn').hidden=v!=='learn';$('#v-train').hidden=v!=='train';$('#v-play').hidden=v!=='play';$('#v-review').hidden=v!=='review';if(v==='review')drawReview();
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='train'&&!Q)newQ();if(v==='play'&&!H)newHand()}
 addEventListener('hashchange',route);
